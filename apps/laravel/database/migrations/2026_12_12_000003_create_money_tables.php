@@ -14,7 +14,7 @@ return new class extends Migration
             $table->string('kind')->index();
             $table->string('record_key');
             $table->string('period')->default('');
-            $table->text('title');
+            $table->string('title');
             $table->text('source_url');
             $table->string('source_name');
             $table->json('payload');

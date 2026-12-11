@@ -8,7 +8,6 @@ import hashlib
 import io
 import ipaddress
 import json
-import os
 import re
 import socket
 import sqlite3
@@ -27,13 +26,6 @@ ROOT=Path(__file__).resolve().parents[1]
 CATALOG=ROOT/'apps/laravel/resources/data/brandmarks.json'
 REPORT=ROOT/'apps/laravel/resources/data/brandmark-health.json'
 ASSETS=ROOT/'apps/laravel/public/assets/institutions'
-ASSET_PREFIX='/assets/institutions/'
-if os.environ.get('PESOLENS_BRANDMARK_DIR'):
-    persistent=Path(os.environ['PESOLENS_BRANDMARK_DIR'])
-    CATALOG=persistent/'brandmarks.json'
-    REPORT=persistent/'brandmark-health.json'
-    ASSETS=persistent/'assets'
-    ASSET_PREFIX='/identity/'
 SNAPSHOT=ROOT/'outputs/pesolens-2026-12-12/money-data.json'
 NEWS=ROOT/'services/ingestion/news_sources.json'
 CURATED={
@@ -167,12 +159,10 @@ def candidates(body,base):
         if 'icon' in rel and node.get('href'):result.append((12 if 'apple' in rel else 15,urljoin(base,node['href']),'site icon'))
     return [(u,t) for _,u,t in sorted(set(result)) if u.startswith('https://')][:5]
 
-def build_tasks(records_path=None):
+def build_tasks():
     previous=json.loads(CATALOG.read_text(encoding='utf-8'))
     database=ROOT/'apps/laravel/database/database.sqlite'
-    if records_path:
-        records=json.loads(Path(records_path).read_text(encoding='utf-8'))['records']
-    elif database.exists():
+    if database.exists():
         with sqlite3.connect(database.as_uri()+'?mode=ro',uri=True) as conn:
             records=[json.loads(r[0]) for r in conn.execute("select payload from money_records where kind in ('bank_fee','institution')")]
     else:records=json.loads(SNAPSHOT.read_text(encoding='utf-8'))['records']
@@ -218,15 +208,15 @@ def inspect(task):
                         if rejected({'name':task['name'],'remote_url':remote}):continue
                         filename=hashlib.sha256(normalize(task['name']).encode()).hexdigest()[:20]+'.'+ext
                         (ASSETS/filename).write_bytes(asset)
-                        return {**row,'status':'ok','asset_type':kind,'url':ASSET_PREFIX+filename,'remote_url':remote,'sha256':hashlib.sha256(asset).hexdigest()}
+                        return {**row,'status':'ok','asset_type':kind,'url':'/assets/institutions/'+filename,'remote_url':remote,'sha256':hashlib.sha256(asset).hexdigest()}
                     except Exception:pass
                 if attempt==0:
                     body,base=get(client,task['site'],5_000_000);options=candidates(body,base)
         raise ValueError('No validated logo or site icon in official page')
     except Exception as error:return {**row,'status':'unavailable','message':type(error).__name__+': '+str(error)[:150]}
 
-def main(limit,names=None,records_path=None):
-    ASSETS.mkdir(parents=True,exist_ok=True);tasks,previous=build_tasks(records_path)
+def main(limit,names=None):
+    ASSETS.mkdir(parents=True,exist_ok=True);tasks,previous=build_tasks()
     health=json.loads(REPORT.read_text(encoding='utf-8')) if REPORT.exists() else []
     health_by_name={normalize(r['name']):r for r in health};catalog={normalize(r['name']):r for r in previous if not rejected(r)}
     due=[t for t in tasks if (names and t['name'] in names) or (not names and (not (old:=health_by_name.get(normalize(t['name']))) or datetime.now(timezone.utc)-datetime.fromisoformat(old['checked_at'])>=timedelta(days=7)))]
@@ -246,8 +236,8 @@ def main(limit,names=None,records_path=None):
                 if normalize(alias)!=identity:catalog.pop(normalize(alias),None)
     # Git normalizes text assets to LF; keep recorded SVG hashes portable too.
     for identity,row in catalog.items():
-        if not row['url'].startswith(ASSET_PREFIX) or not row['url'].endswith('.svg'):continue
-        asset=ASSETS/Path(row['url']).name
+        if not row['url'].startswith('/assets/institutions/') or not row['url'].endswith('.svg'):continue
+        asset=ROOT/'apps/laravel/public'/row['url'].lstrip('/')
         if not asset.is_file() or asset.resolve().parent!=ASSETS.resolve():continue
         original=asset.read_bytes();normalized,_=image_asset(original)
         if original!=normalized:asset.write_bytes(normalized)
@@ -258,4 +248,4 @@ def main(limit,names=None,records_path=None):
     print(json.dumps({'attempted':len(updates),'verified_local_assets':sum(str(r['url']).startswith('/assets/') for r in catalog.values()),'unavailable':sum(r['status']!='ok' for r in updates),'remaining_due':max(0,len(due)-limit)}))
 
 if __name__=='__main__':
-    parser=argparse.ArgumentParser();parser.add_argument('--limit',type=int,default=40);parser.add_argument('--records',help='Public institution records exported by Laravel, including managed SQL deployments');parser.add_argument('--review-names',nargs='+',help='Explicit operator review of changed identity markup, bypassing TTL for named sites only');args=parser.parse_args();main(max(1,min(args.limit,600)),args.review_names,args.records)
+    parser=argparse.ArgumentParser();parser.add_argument('--limit',type=int,default=40);parser.add_argument('--review-names',nargs='+',help='Explicit operator review of changed identity markup, bypassing TTL for named sites only');args=parser.parse_args();main(max(1,min(args.limit,600)),args.review_names)
