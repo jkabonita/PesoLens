@@ -84,6 +84,7 @@ jobs:
           fi
           bash scripts/refresh_hosted.sh "$mode"
       - name: Validate public changes and merge successful update into main
+        id: publish
         env:
           RUN_ID: ${{ github.run_id }}
           RUN_ATTEMPT: ${{ github.run_attempt }}
@@ -112,10 +113,12 @@ jobs:
           python scripts/validate_public_data.py
           php apps/laravel/artisan test
           git push origin main
+          echo "revision=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
           echo "Validated $branch and merged it into main. Render automatically deploys main." >> "$GITHUB_STEP_SUMMARY"
       - name: Verify the public deployment after the update
         env:
           DEPLOYMENT_URL: ${{ vars.DEPLOYMENT_URL }}
+          EXPECTED_REVISION: ${{ steps.publish.outputs.revision }}
         run: |
           test -n "$DEPLOYMENT_URL"
-          python scripts/smoke_deployment.py "$DEPLOYMENT_URL" --wait 180
+          python scripts/smoke_deployment.py "$DEPLOYMENT_URL" --wait 900 --revision "$EXPECTED_REVISION"
