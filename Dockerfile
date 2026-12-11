@@ -1,12 +1,16 @@
+FROM python:3.13-slim-bookworm AS ingestion
+COPY services/ingestion/requirements.lock /tmp/requirements.lock
+RUN python -m venv /opt/venv && /opt/venv/bin/pip install --no-cache-dir -r /tmp/requirements.lock
+
 FROM php:8.4-fpm-bookworm
 RUN apt-get update && apt-get install -y --no-install-recommends \
     nginx supervisor python3 python3-venv libpq-dev libsqlite3-dev libonig-dev libicu-dev libzip-dev unzip git \
     && docker-php-ext-install -j2 pdo_pgsql pdo_sqlite mbstring intl zip bcmath opcache \
     && rm -rf /var/lib/apt/lists/*
 COPY --from=composer:2 /usr/bin/composer /usr/local/bin/composer
+COPY --from=ingestion /usr/local/ /usr/local/
+COPY --from=ingestion /opt/venv /opt/venv
 WORKDIR /app
-COPY services/ingestion/requirements.lock /tmp/requirements.lock
-RUN python3 -m venv /opt/venv && /opt/venv/bin/pip install --no-cache-dir -r /tmp/requirements.lock
 COPY apps/laravel/composer.json apps/laravel/composer.lock /app/apps/laravel/
 RUN cd apps/laravel && composer install --no-dev --no-scripts --no-autoloader --no-interaction --prefer-dist
 COPY . /app
