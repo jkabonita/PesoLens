@@ -48,7 +48,7 @@ def smoke(url, wait):
         assert mapped.status_code == 200 and mapped.json()['region'] == 'VII'
         device = client.post('/api/v1/location/device', json={'latitude': 1.35, 'longitude': 103.82})
         assert device.status_code == 200 and device.json()['region'] is None
-        assert client.post('/api/v1/taxes/calculate', json={'gross': -1}).status_code == 422
+        assert client.post('/api/v1/taxes/calculate', json={'gross': -1}, headers={'Accept': 'application/json'}).status_code == 422
         for path in ['/exports/money.csv', '/exports/regional-data.csv']:
             response = client.get(path)
             assert response.status_code == 200 and 'text/csv' in response.headers.get('content-type', '')
