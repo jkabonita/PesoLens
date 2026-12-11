@@ -20,7 +20,7 @@ class ExportPublicSnapshots extends Command
         $withoutId = fn ($row) => array_diff_key((array) $row, ['id' => true]);
         $research = [
             'compiled_as_of' => DB::table('dataset_versions')->max('compiled_as_of'),
-            'rates' => DB::table('wage_rates')->orderBy('region')->orderBy('category')->orderBy('effective_date')->get()->map($withoutId)->all(),
+            'rates' => DB::table('wage_rates')->orderBy('id')->get()->map($withoutId)->all(),
             'thresholds' => DB::table('thresholds')->orderBy('region')->orderBy('year')->orderBy('kind')->get()->map($withoutId)->all(),
             'cpi' => DB::table('cpi_observations')->orderBy('region')->orderBy('component')->orderBy('period')->get()->map($withoutId)->all(),
         ];
