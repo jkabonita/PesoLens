@@ -22,7 +22,7 @@ class RefreshSources extends Command
 
             return self::SUCCESS;
         }
-        if (! $this->option('fixtures') && DB::table('update_runs')->where('status', '!=', 'fixture')->where('started_at', '>', now()->subDays(7))->exists()) {
+        if (! $this->option('fixtures') && DB::table('update_runs')->whereIn('status', ['success', 'partial'])->where('started_at', '>', now()->subDays(7))->exists()) {
             $lock->release();
             $this->info('Weekly wage/statistics check is not due. Retained the last verified data.');
 

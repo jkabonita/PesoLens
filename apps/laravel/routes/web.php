@@ -4,7 +4,18 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ExportController;
 use App\Http\Controllers\MoneyController;
 use App\Http\Controllers\MoneyExportController;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
+
+Route::get('/healthz', function () {
+    try {
+        $ready = DB::table('wage_rates')->exists() && DB::table('money_records')->exists();
+
+        return response()->json(['status' => $ready ? 'ok' : 'initializing', 'database' => DB::connection()->getDriverName()], $ready ? 200 : 503);
+    } catch (Throwable $e) {
+        return response()->json(['status' => 'unavailable'], 503);
+    }
+});
 
 Route::get('/', MoneyController::class);
 Route::get('/wages', DashboardController::class);

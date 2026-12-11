@@ -159,10 +159,12 @@ def candidates(body,base):
         if 'icon' in rel and node.get('href'):result.append((12 if 'apple' in rel else 15,urljoin(base,node['href']),'site icon'))
     return [(u,t) for _,u,t in sorted(set(result)) if u.startswith('https://')][:5]
 
-def build_tasks():
+def build_tasks(records_path=None):
     previous=json.loads(CATALOG.read_text(encoding='utf-8'))
     database=ROOT/'apps/laravel/database/database.sqlite'
-    if database.exists():
+    if records_path:
+        records=json.loads(Path(records_path).read_text(encoding='utf-8'))
+    elif database.exists():
         with sqlite3.connect(database.as_uri()+'?mode=ro',uri=True) as conn:
             records=[json.loads(r[0]) for r in conn.execute("select payload from money_records where kind in ('bank_fee','institution')")]
     else:records=json.loads(SNAPSHOT.read_text(encoding='utf-8'))['records']
@@ -215,8 +217,8 @@ def inspect(task):
         raise ValueError('No validated logo or site icon in official page')
     except Exception as error:return {**row,'status':'unavailable','message':type(error).__name__+': '+str(error)[:150]}
 
-def main(limit,names=None):
-    ASSETS.mkdir(parents=True,exist_ok=True);tasks,previous=build_tasks()
+def main(limit,names=None,records_path=None):
+    ASSETS.mkdir(parents=True,exist_ok=True);tasks,previous=build_tasks(records_path)
     health=json.loads(REPORT.read_text(encoding='utf-8')) if REPORT.exists() else []
     health_by_name={normalize(r['name']):r for r in health};catalog={normalize(r['name']):r for r in previous if not rejected(r)}
     due=[t for t in tasks if (names and t['name'] in names) or (not names and (not (old:=health_by_name.get(normalize(t['name']))) or datetime.now(timezone.utc)-datetime.fromisoformat(old['checked_at'])>=timedelta(days=7)))]
@@ -248,4 +250,4 @@ def main(limit,names=None):
     print(json.dumps({'attempted':len(updates),'verified_local_assets':sum(str(r['url']).startswith('/assets/') for r in catalog.values()),'unavailable':sum(r['status']!='ok' for r in updates),'remaining_due':max(0,len(due)-limit)}))
 
 if __name__=='__main__':
-    parser=argparse.ArgumentParser();parser.add_argument('--limit',type=int,default=40);parser.add_argument('--review-names',nargs='+',help='Explicit operator review of changed identity markup, bypassing TTL for named sites only');args=parser.parse_args();main(max(1,min(args.limit,600)),args.review_names)
+    parser=argparse.ArgumentParser();parser.add_argument('--limit',type=int,default=40);parser.add_argument('--records',help='JSON records exported by Laravel from its configured database');parser.add_argument('--review-names',nargs='+',help='Explicit operator review of changed identity markup, bypassing TTL for named sites only');args=parser.parse_args();main(max(1,min(args.limit,600)),args.review_names,args.records)

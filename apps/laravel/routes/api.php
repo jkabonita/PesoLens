@@ -6,8 +6,8 @@ use App\Http\Controllers\MoneyController;
 use App\Http\Controllers\TaxController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/v1/dashboard', DashboardController::class)->middleware('throttle:60,1');
-Route::get('/v1/money', MoneyController::class)->middleware('throttle:60,1');
-Route::post('/v1/taxes/calculate', TaxController::class)->middleware('throttle:30,1');
-Route::post('/v1/location/map', [LocationController::class, 'map'])->middleware('throttle:10,1');
-Route::post('/v1/location/device', [LocationController::class, 'device'])->middleware('throttle:5,1');
+Route::get('/v1/dashboard', DashboardController::class)->middleware('throttle:60,1,dashboard');
+Route::get('/v1/money', MoneyController::class)->middleware('throttle:60,1,money');
+Route::post('/v1/taxes/calculate', TaxController::class)->middleware('throttle:30,1,taxes');
+Route::post('/v1/location/map', [LocationController::class, 'map'])->middleware('throttle:10,1,location-map');
+Route::post('/v1/location/device', [LocationController::class, 'device'])->middleware('throttle:5,1,location-device');

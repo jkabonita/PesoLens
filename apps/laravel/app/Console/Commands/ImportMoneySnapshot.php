@@ -26,11 +26,15 @@ class ImportMoneySnapshot extends Command
             'records.*.key' => 'required|string', 'records.*.title' => 'required|string', 'records.*.source_url' => 'required|url:https',
             'records.*.source_name' => 'required|string', 'records.*.checked_at' => 'required|date', 'sources' => 'required|array'])->validate();
         DB::transaction(function () use ($data) {
+            $records = [];
             foreach ($data['records'] as $r) {
                 $fingerprint = hash('sha256', json_encode([$r['kind'], $r['key'], $r['period'] ?? '', $r['source_name']]));
-                DB::table('money_records')->insertOrIgnore(['fingerprint' => $fingerprint, 'kind' => $r['kind'], 'record_key' => $r['key'],
+                $records[] = ['fingerprint' => $fingerprint, 'kind' => $r['kind'], 'record_key' => $r['key'],
                     'period' => $r['period'] ?? '', 'title' => $r['title'], 'source_url' => $r['source_url'], 'source_name' => $r['source_name'],
-                    'payload' => json_encode($r), 'checked_at' => Carbon::parse($r['checked_at'], 'UTC')->utc()]);
+                    'payload' => json_encode($r), 'checked_at' => Carbon::parse($r['checked_at'], 'UTC')->utc()];
+            }
+            foreach (array_chunk($records, 100) as $rows) {
+                DB::table('money_records')->insertOrIgnore($rows);
             }
             foreach ($data['sources'] as $r) {
                 DB::table('money_sources')->insertOrIgnore(['fingerprint' => hash('sha256', $r['url']), 'name' => $r['name'], 'url' => $r['url'],
