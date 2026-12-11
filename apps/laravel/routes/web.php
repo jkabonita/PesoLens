@@ -11,7 +11,8 @@ Route::get('/healthz', function () {
     try {
         $ready = DB::table('wage_rates')->exists() && DB::table('money_records')->exists();
 
-        return response()->json(['status' => $ready ? 'ok' : 'initializing', 'database' => DB::connection()->getDriverName()], $ready ? 200 : 503);
+        return response()->json(['status' => $ready ? 'ok' : 'initializing', 'database' => DB::connection()->getDriverName(),
+            'revision' => config('sahodcheck.revision')], $ready ? 200 : 503);
     } catch (Throwable $e) {
         return response()->json(['status' => 'unavailable'], 503);
     }

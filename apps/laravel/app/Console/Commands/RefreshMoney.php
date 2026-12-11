@@ -68,6 +68,7 @@ class RefreshMoney extends Command
                         'checked_at' => Carbon::parse($check['checked_at']), 'next_check_at' => Carbon::parse($check['next_check_at']),
                     ]);
                 }
+                $records = [];
                 foreach ($data['records'] as $row) {
                     $source = collect($data['checks'])->firstWhere('name', $row['source_name']);
                     if (! $source || $source['status'] !== 'ok') {
@@ -83,11 +84,16 @@ class RefreshMoney extends Command
                         $row['observed_at'] = $source['checked_at'];
                         $row['period'] = Carbon::parse($source['checked_at'])->timezone('Asia/Manila')->toDateString();
                     }
-                    DB::table('money_records')->updateOrInsert(['fingerprint' => hash('sha256', json_encode([$row['kind'], $row['key'], $row['period'] ?? '', $row['source_name']]))], [
+                    $fingerprint = hash('sha256', json_encode([$row['kind'], $row['key'], $row['period'] ?? '', $row['source_name']]));
+                    $records[$fingerprint] = [
+                        'fingerprint' => $fingerprint,
                         'kind' => $row['kind'], 'record_key' => $row['key'], 'period' => $row['period'] ?? '', 'title' => $row['title'],
                         'source_url' => $row['source_url'], 'source_name' => $row['source_name'], 'payload' => json_encode($row),
                         'checked_at' => Carbon::parse($source['checked_at']),
-                    ]);
+                    ];
+                }
+                foreach (array_chunk(array_values($records), 100) as $rows) {
+                    DB::table('money_records')->upsert($rows, ['fingerprint'], ['kind', 'record_key', 'period', 'title', 'source_url', 'source_name', 'payload', 'checked_at']);
                 }
             });
             $issues = collect($data['checks'])->where('status', '!=', 'ok')->count();

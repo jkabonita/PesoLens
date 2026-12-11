@@ -1,6 +1,7 @@
 <?php
 
 return [
+    'revision' => env('RENDER_GIT_COMMIT'),
     'python' => env('SAHOD_PYTHON', base_path('../../.venv/Scripts/python.exe')),
     'scraper' => base_path('../../services/ingestion/refresh.py'),
     'weekly_timezone' => 'Asia/Manila',

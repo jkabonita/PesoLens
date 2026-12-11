@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PAGES = ['/', '/wages', '/economy', '/exchange', '/budgets', '/banks', '/fuel', '/news', '/taxes', '/location', '/sources']
 
 
-def smoke(url, wait):
+def smoke(url, wait, revision=None):
     with httpx.Client(base_url=url.rstrip('/'), timeout=90, follow_redirects=True) as client:
         deadline = time.monotonic() + wait
         while True:
@@ -21,6 +21,7 @@ def smoke(url, wait):
                 response = client.get('/healthz')
                 assert response.status_code == 200 and response.json()['status'] == 'ok'
                 assert response.json()['database'] == 'pgsql'
+                assert not revision or response.json().get('revision') == revision
                 break
             except (httpx.HTTPError, AssertionError, ValueError):
                 if time.monotonic() >= deadline:
@@ -68,5 +69,6 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('url')
     parser.add_argument('--wait', type=int, default=120)
+    parser.add_argument('--revision', help='Wait for this exact deployed Git commit before exercising the app')
     args = parser.parse_args()
-    smoke(args.url, args.wait)
+    smoke(args.url, args.wait, args.revision)

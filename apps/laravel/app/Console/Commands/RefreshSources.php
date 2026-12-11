@@ -7,6 +7,7 @@ use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Process;
 use Illuminate\Support\Facades\Validator;
+use Illuminate\Validation\Rule;
 
 class RefreshSources extends Command
 {
@@ -50,12 +51,13 @@ class RefreshSources extends Command
                 throw new \RuntimeException('Python update failed. Check Python installation and requirements; source data retained.');
             }
             $data = json_decode(file_get_contents($directory.'/result.json'), true, 512, JSON_THROW_ON_ERROR);
+            $regions = DB::table('wage_rates')->distinct()->pluck('region')->all();
             Validator::make($data, [
                 'checks' => 'required|array', 'checks.*.name' => 'required|string', 'checks.*.url' => 'required|url',
                 'checks.*.status' => 'required|in:ok,changed,failed', 'cpi' => 'present|array', 'thresholds' => 'present|array',
-                'cpi.*.region' => 'required|exists:wage_rates,region', 'cpi.*.period' => 'required|date_format:Y-m-d',
+                'cpi.*.region' => ['required', Rule::in($regions)], 'cpi.*.period' => 'required|date_format:Y-m-d',
                 'cpi.*.component' => 'required|in:0 - ALL ITEMS,01.1 - FOOD', 'cpi.*.value' => 'nullable|numeric|gt:0|lt:1000000',
-                'cpi.*.source_url' => 'required|url', 'thresholds.*.region' => 'required|exists:wage_rates,region',
+                'cpi.*.source_url' => 'required|url', 'thresholds.*.region' => ['required', Rule::in($regions)],
                 'thresholds.*.kind' => 'required|in:food,poverty', 'thresholds.*.year' => 'required|integer|min:1989|max:2100',
                 'thresholds.*.annual_per_capita_php' => 'nullable|numeric|gt:0|lt:1000000',
                 'thresholds.*.source_label' => 'required|string', 'thresholds.*.source_url' => 'required|url',
@@ -71,29 +73,43 @@ class RefreshSources extends Command
                 if (! empty($data['fixture_replay'])) {
                     return;
                 }
+                $cpi = [];
                 foreach ($data['cpi'] as $row) {
                     if ($row['value'] === null) {
                         continue;
                     } // never erase an observed value on a transient missing response
-                    DB::table('cpi_observations')->updateOrInsert(array_intersect_key($row, array_flip(['region', 'component', 'period'])), $row);
+                    $cpi[json_encode([$row['region'], $row['component'], $row['period']])] = $row;
                     $count++;
                 }
+                foreach (array_chunk(array_values($cpi), 100) as $rows) {
+                    DB::table('cpi_observations')->upsert($rows, ['region', 'component', 'period'], ['value', 'source_url']);
+                }
+                $thresholds = [];
                 foreach ($data['thresholds'] as $row) {
                     if ($row['annual_per_capita_php'] === null) {
                         continue;
                     }
-                    DB::table('thresholds')->updateOrInsert(array_intersect_key($row, array_flip(['region', 'year', 'kind'])), $row);
+                    $thresholds[json_encode([$row['region'], $row['year'], $row['kind']])] = $row;
                     $count++;
                 }
+                foreach (array_chunk(array_values($thresholds), 100) as $rows) {
+                    DB::table('thresholds')->upsert($rows, ['region', 'year', 'kind'], ['annual_per_capita_php', 'source_label', 'source_url']);
+                }
+                $rice = [];
                 foreach ($data['rice'] ?? [] as $row) {
                     if (! $row['value']) {
                         continue;
                     }
                     $payload = ['Commodity' => $row['commodity'], 'value' => $row['value'], 'source_url' => $row['source_url'], 'period_date' => $row['period']];
-                    DB::table('research_observations')->updateOrInsert(['fingerprint' => hash('sha256', json_encode([$row['region'], $row['commodity'], $row['period']]))], [
+                    $fingerprint = hash('sha256', json_encode([$row['region'], $row['commodity'], $row['period']]));
+                    $rice[$fingerprint] = [
+                        'fingerprint' => $fingerprint,
                         'kind' => 'rice', 'region' => $row['region'], 'period' => $row['period'], 'payload' => json_encode($payload),
-                    ]);
+                    ];
                     $count++;
+                }
+                foreach (array_chunk(array_values($rice), 100) as $rows) {
+                    DB::table('research_observations')->upsert($rows, ['fingerprint'], ['kind', 'region', 'period', 'payload']);
                 }
                 foreach ($data['wages'] ?? [] as $row) {
                     DB::table('wage_candidates')->updateOrInsert(['fingerprint' => $row['fingerprint']], [
