@@ -1,0 +1,121 @@
+name: Refresh public data and merge to main
+on:
+  schedule:
+    - cron: '0 0 * * 2'
+    - cron: '15 0 * * *'
+    - cron: '30 2 * * 1-5'
+    - cron: '20 0 * * 2'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Sources to refresh
+        required: true
+        default: all
+        type: choice
+        options: [all, weekly, fx, news, brandmarks]
+permissions:
+  contents: write
+concurrency:
+  group: public-data-refresh
+  cancel-in-progress: false
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: pdo_pgsql, pdo_sqlite, mbstring, intl, zip
+          coverage: none
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: services/ingestion/requirements.lock
+      - run: pip install -r services/ingestion/requirements.lock
+      - run: composer install --no-interaction --prefer-dist
+        working-directory: apps/laravel
+      - name: Generate isolated test application key
+        run: echo "APP_KEY=base64:$(openssl rand -base64 32)" >> "$GITHUB_ENV"
+      - name: Test parsers and application before publication
+        run: |
+          python -m pytest services/ingestion -q
+          cd apps/laravel && php artisan test
+      - uses: actions/cache@v4
+        with:
+          path: |
+            apps/laravel/storage/app/private/money-cache
+            apps/laravel/storage/app/private/updates/source_hashes.json
+            apps/laravel/storage/app/private/updates/llm_attempt_hashes.json
+          key: source-cache-${{ github.run_id }}
+          restore-keys: source-cache-
+      - name: Crawl sources, validate observations and update Neon
+        env:
+          EVENT_SCHEDULE: ${{ github.event.schedule }}
+          INPUT_MODE: ${{ inputs.mode }}
+          APP_ENV: production
+          APP_KEY: ${{ secrets.APP_KEY }}
+          APP_DEBUG: 'false'
+          DB_CONNECTION: pgsql
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+          CACHE_STORE: database
+          SESSION_DRIVER: database
+          QUEUE_CONNECTION: sync
+          LOG_CHANNEL: stderr
+          SAHOD_PYTHON: python
+          GROK_ENABLED: 'false'
+        run: |
+          mode="$INPUT_MODE"
+          if [[ -z "$mode" ]]; then
+            case "$EVENT_SCHEDULE" in
+              '0 0 * * 2') mode=weekly ;;
+              '15 0 * * *') mode=news ;;
+              '30 2 * * 1-5') mode=fx ;;
+              '20 0 * * 2') mode=brandmarks ;;
+              *) echo 'Unknown schedule'; exit 1 ;;
+            esac
+          fi
+          bash scripts/refresh_hosted.sh "$mode"
+      - name: Validate public changes and merge successful update into main
+        env:
+          RUN_ID: ${{ github.run_id }}
+          RUN_ATTEMPT: ${{ github.run_attempt }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          branch="codex/data-refresh-$RUN_ID-$RUN_ATTEMPT"
+          git switch -c "$branch"
+          git add apps/laravel/database/data/research.json \
+            outputs/pesolens-2026-12-12/money-data.json \
+            outputs/pesolens-2026-12-12/PesoLens_Money_Data.csv \
+            outputs/pesolens-2026-12-12/PesoLens_Regional_Data.csv \
+            apps/laravel/resources/data/brandmarks.json \
+            apps/laravel/resources/data/brandmark-health.json \
+            apps/laravel/public/assets/institutions
+          if git diff --cached --quiet; then
+            echo 'No public snapshot changes; Neon source checks completed.' >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          python scripts/verify_staged_files.py
+          git commit -m 'data: refresh verified public observations'
+          git push origin "$branch"
+          git fetch origin main
+          git switch -C main origin/main
+          git merge --no-ff "$branch" -m "Merge validated public data refresh $RUN_ID"
+          python scripts/validate_public_data.py
+          php apps/laravel/artisan test
+          git push origin main
+          echo "Validated $branch and merged it into main. Render automatically deploys main." >> "$GITHUB_STEP_SUMMARY"
+      - name: Verify the public deployment after the update
+        env:
+          DEPLOYMENT_URL: ${{ vars.DEPLOYMENT_URL }}
+        run: |
+          test -n "$DEPLOYMENT_URL"
+          python scripts/smoke_deployment.py "$DEPLOYMENT_URL" --wait 180

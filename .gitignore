@@ -27,3 +27,6 @@ outputs/**/screenshots/
 outputs/**/*.png
 outputs/**/*.webp
 outputs/**/preview*.svg
+.neon
+node_modules/
+.env.local

@@ -1,0 +1,33 @@
+PesoLens runs as one Render Docker web service with Laravel, nginx and native Python. Neon project tiny-moon-46309142 (organization org-orange-sun-54648310) holds persistent PostgreSQL data. The existing Neon Realtime and private uploads configuration is preserved in neon.ts.
+
+Render deploys main. Deployment changes were developed on codex/neon-render-deploy. Use the repository's Verify application and deployment workflow before merging code: it runs Laravel and Python tests, builds the Docker image, starts it against PostgreSQL 18, checks all pages, calculators, APIs, exports and visible assets, and repeats initialization to check safe startup.
+
+Required Render environment variables:
+
+- APP_KEY: a persistent Laravel encryption key.
+- APP_ENV=production, APP_DEBUG=false, APP_URL=https://your-service.onrender.com.
+- DB_CONNECTION=pgsql, DATABASE_URL: pooled Neon URL, DATABASE_URL_UNPOOLED: direct Neon URL.
+- DB_SSLMODE=require, TRUST_PROXIES=true, LOG_CHANNEL=stderr.
+- CACHE_STORE=database, SESSION_DRIVER=database, QUEUE_CONNECTION=sync.
+- SAHOD_PYTHON=/opt/venv/bin/python (also provided by the image).
+
+Set the Render health check to /healthz. It checks both the database connection and seeded public datasets. /up is process liveness. Migrations use the direct connection under a PostgreSQL advisory lock. Startup imports bundled datasets only into empty corresponding tables. It never resets the live database. Published data, caches and sessions survive Render restarts in Neon; source caches and generated reports on the container filesystem are disposable.
+
+GitHub repository secrets APP_KEY, DATABASE_URL and DATABASE_URL_UNPOOLED are used by Refresh public data and merge to main. The DEPLOYMENT_URL repository variable points to the Render URL. Secrets must remain in encrypted settings, never public snapshots or workflow files. LLM extraction is disabled in scheduled jobs; deterministic parsers perform the source refresh. The local optional LLM configuration remains supported.
+
+GitHub Actions runs these schedules (UTC; Philippine time is UTC+8):
+
+| Mode | UTC | Asia/Manila |
+| --- | --- | --- |
+| Wages/statistics and weekly money | Tuesday 00:00 | Tuesday 08:00 |
+| News and confirmed fuel reports | Daily 00:15 | Daily 08:15 |
+| Official exchange rates | Weekdays 02:30 | Weekdays 10:30 |
+| Institution images, at most 40 due sites | Tuesday 00:20 | Tuesday 08:20 |
+
+Run the refresh workflow manually with all, weekly, fx, news or brandmarks. Jobs serialize, reuse source caches and validate records before writing them to Neon. Unavailable or changed source formats retain existing verified observations and show their source status; a run fails if every source for a mode fails. Wage changes remain candidates for human legal review and are never automatically published.
+
+After a successful refresh, the job exports allowlisted public JSON/CSVs and institution assets, validates their content and hashes, pushes a codex/data-refresh-<run>-<attempt> branch, merges it into the latest main, reruns validation and tests, and pushes main. Conflicts or branch protection fail the job without overwriting main. A GitHub Actions push does not recursively trigger another Actions workflow; the refresh job runs its own tests. Render's GitHub integration deploys main updates. No Render cron or always-running worker is required.
+
+Free Render services can sleep when idle. GitHub schedules can be delayed or disabled after prolonged repository inactivity; review the Actions run history and source-health page. No scheduler can guarantee that an upstream publisher remains accessible. Source failures are visible and never replaced with invented observations.
+
+Local SQLite use remains unchanged: install the normal Python requirements and Laravel dependencies, then run php artisan sahod:setup from apps/laravel. Hosted startup intentionally requires PostgreSQL. Tests force SQLite :memory: and clear hosted URLs so RefreshDatabase cannot reset Neon.
