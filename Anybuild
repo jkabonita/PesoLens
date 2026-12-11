@@ -39,13 +39,13 @@ serve(
     ],
     commands = {
         "start": "bash /app/deploy/wasmer/start.sh",
-        "after_deploy": "bash /app/deploy/wasmer/command.sh pesolens:deploy",
         "refresh_wages": "bash /app/deploy/wasmer/command.sh sahod:refresh",
         "refresh_money": "bash /app/deploy/wasmer/command.sh pesolens:refresh",
         "refresh_fx": "bash /app/deploy/wasmer/command.sh pesolens:refresh --fx",
         "refresh_news": "bash /app/deploy/wasmer/command.sh pesolens:refresh --news",
         "refresh_brandmarks": "bash /app/deploy/wasmer/command.sh pesolens:refresh-brandmarks",
         "verify_runtime": "python /app/deploy/wasmer/verify_runtime.py",
+        "verify_deployment": "bash /app/deploy/wasmer/command.sh pesolens:verify-hosted",
     },
     extra_env = {
         "APP_NAME": "PesoLens", "APP_ENV": "production", "APP_DEBUG": "false",

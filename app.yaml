@@ -12,6 +12,12 @@ capabilities:
   memory:
     limit: 2Gb
 jobs:
+  - name: deployment-verification
+    trigger: post-deployment
+    timeout: 45m
+    action:
+      execute:
+        command: verify_deployment
   - name: weekly-wages
     trigger: '0 0 * * 2'
     timeout: 20m
