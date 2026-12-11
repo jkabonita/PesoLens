@@ -2,3 +2,101 @@
 
 .news-source{display:flex;align-items:center;gap:10px}.news-source .institution-logo{width:30px;height:30px;flex-shrink:0}.logo-initial{display:inline-grid;place-items:center;font-size:12px;font-weight:700;color:#425f45}.tax-source>.institution-logo{margin-bottom:10px}.trust-ribbon .institution-logo{width:48px;height:48px;flex-shrink:0}.tax-result>strong{font-size:clamp(30px,4vw,46px)}.economy-card>strong small{font-size:16px;letter-spacing:0}.site-header .nav-shell{gap:16px}.nav-actions{flex-shrink:0}.budget-stages{grid-template-columns:repeat(5,1fr)}@media(max-width:900px){.budget-stages{grid-template-columns:1fr 1fr}}@media(prefers-reduced-motion:reduce){.topic-card{transition:none}.topic-card:hover{transform:none}}
 .indicator-trend{margin:16px 0}.indicator-trend svg{display:block;width:100%;height:80px}.indicator-trend>div{display:flex;justify-content:space-between;font-size:9px;color:#69775e}.indicator-trend>small{display:block;margin-top:7px;font-size:9px;color:#69775e}.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* Shared readable scale and navigation across every topic, including wages. */
+:root{--muted:#526354;--ink:#203c33}
+body.money-page{font-size:16px;line-height:1.65;color:var(--ink)}
+.money-page .nav-shell{max-width:1340px;gap:24px}
+.money-page .site-header nav{gap:20px}
+.money-page .site-header nav a{font-size:14px;font-weight:600;padding:12px 0}
+.money-page .site-header nav a[aria-current=page]{color:#204c35;border-bottom:3px solid #6b874e}
+.money-page .location-pill{font-size:12px;max-width:145px}
+.money-page a:focus-visible,.money-page button:focus-visible,.money-page input:focus-visible,.money-page select:focus-visible,.table-wrap:focus-visible{outline:3px solid #487d65;outline-offset:4px}
+.money-page button,.money-page select{cursor:pointer}
+.money-page .page-breadcrumb{padding:0;max-width:none;font-size:14px;margin-top:30px;color:#526354}
+.money-page .page-lead{font-size:17px;line-height:1.8;color:#526354;max-width:780px}
+.money-page .eyebrow{font-size:11px;letter-spacing:1.6px}
+.money-page .money-section{padding-top:46px}
+.money-page h2{scroll-margin-top:125px}
+.money-page .small-print,.money-page .note,.money-page .footnote,.money-page .panel-caption,.money-page .budget-label{font-size:13px;line-height:1.75;color:#526354}
+.money-page .subtext,.money-page .page-lead~p,.money-page .savings-heading p{font-size:14px;line-height:1.7;color:#526354}
+.money-page .money-heading p,.money-page .topic-card p,.money-page .economy-card p,.money-page .bank-card p,.money-page .savings-card p,.money-page .location-consent{font-size:14px;line-height:1.75}
+.money-page .filter-bar{gap:18px;padding:24px;background:#edf2e7;border:1px solid #dce5d5}
+.money-page .filter-bar label,.money-page .tax-form label,.money-page .bank-controls>label{font-size:14px;gap:8px}
+.money-page .filter-bar input,.money-page .filter-bar select{font-size:15px;min-height:48px;min-width:180px}
+.money-page .filter-bar input{min-width:270px}
+.money-page .count-chip{font-size:13px;background:#dfe9d5;color:#2f4b31}
+.section-nav{display:flex;gap:8px;flex-wrap:wrap;padding:14px 0;margin:20px 0 30px;border-block:1px solid #d8e2d2}
+.section-nav a{padding:9px 14px;border-radius:9px;font-size:14px;font-weight:600;text-decoration:none;background:#edf2e7;color:#344d36;min-height:42px;display:inline-flex;align-items:center}
+.section-nav a:hover,.section-nav a[aria-current=location]{background:#203c33;color:#fff}
+.guide-banner{display:flex;align-items:center;gap:18px;border:1px solid #d3dfc8;background:#edf4e5;border-radius:16px;padding:20px 24px;margin:24px 0 38px}
+.guide-banner p{margin:0;max-width:900px;font-size:15px;line-height:1.75}
+.guide-banner strong{display:block;color:#203c33}
+.guide-number{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#203c33;color:#fff;flex-shrink:0;font-weight:700}
+.money-page .institution-logo{width:96px;height:48px;max-width:100%;padding:7px;border:1px solid #e1e6de;border-radius:10px;object-fit:contain;background:#fff;flex-shrink:0;box-sizing:content-box}
+.money-page .institution-name{align-items:center;gap:16px;min-width:250px}
+.money-page .institution-name .institution-logo{width:74px;height:42px}
+.money-page .institution-name strong{font-size:14px;line-height:1.55;display:block}
+.money-page .logo-initial{font-size:16px;color:#526d51;background:#f0f4ea;letter-spacing:1px}
+.money-page .institution-logo.logo-on-dark{background:#142e42;border-color:#294456}
+.money-page .news-source .institution-logo{width:50px;height:30px;padding:4px}
+.money-page .trust-ribbon .institution-logo{width:60px;height:40px}
+.money-page .fee-matrix{min-width:1100px;width:100%}
+.money-page .fee-matrix th{font-size:13px;color:#344b36;background:#edf2e7;padding:18px;text-align:left}
+.money-page .fee-matrix td{font-size:14px;padding:22px 18px;line-height:1.7;vertical-align:top}
+.money-page .fee-matrix td small{font-size:12px;color:#526354;line-height:1.7}
+.money-page .fee-matrix .fee-value{font-size:14px;white-space:normal;min-width:95px;display:block}
+.money-page .fee-matrix .fee-value[hidden]{display:none}
+.money-page .fee-conditions{min-width:240px;max-width:310px}
+.money-page .fee-conditions details{margin-top:10px}
+.money-page .fee-conditions summary{font-size:13px;cursor:pointer;color:#2a6747;font-weight:600}
+.money-page .fee-conditions details p{font-size:12px;line-height:1.7}
+.money-page .fee-matrix .source-date{font-size:12px;color:#354c38}
+.money-page .fee-matrix tbody tr:hover{background:#f5f8f1}
+.table-hint{font-size:13px;color:#526354;margin:20px 0 12px}
+.pagination{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 0;margin-top:12px;font-size:14px;color:#526354}
+.pagination button{border:1px solid #cbd8c2;border-radius:10px;padding:12px 18px;background:#fff;color:#244b34;font:inherit;font-weight:600;min-height:46px}
+.pagination button:hover:enabled{background:#e8f0df}
+.pagination button:disabled{opacity:.45;cursor:default}
+.money-page .directory-card{padding:24px}
+.money-page .directory-card h3{font-size:16px;line-height:1.6;margin:18px 0 10px}
+.money-page .directory-card p{font-size:14px;line-height:1.7;color:#526354}
+.money-page .directory-card small,.money-page .directory-card a{font-size:13px;line-height:1.7}
+.money-page .savings-card>small,.money-page .bank-card .source-date{font-size:13px}
+.money-page .savings-top h3{font-size:19px;line-height:1.5}
+.money-page .savings-top>span{font-size:12px;white-space:normal}
+.money-page .news-card{padding:26px;display:flex;flex-direction:column;gap:14px;border-radius:18px}
+.money-page .news-source{font-size:11px;line-height:1.5;letter-spacing:.3px;color:#526354;min-height:44px}
+.money-page .news-card h3{font-size:19px;line-height:1.55;margin:2px 0 10px;color:#203c33;letter-spacing:-.25px}
+.money-page .news-card>small{font-size:12px;line-height:1.7;color:#526354;margin-top:auto}
+.publisher-directory{margin:34px 0;border:1px solid #d7e1d0;border-radius:16px;padding:20px 24px;background:#fff}
+.publisher-directory>summary{font-size:15px;font-weight:700;cursor:pointer}
+.publisher-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:20px}
+.publisher-card{padding:18px;border:1px solid #e0e7da;border-radius:12px;font-size:13px;line-height:1.7}
+.publisher-card h3{font-size:16px;margin:12px 0 8px}
+.publisher-card time,.publisher-card small{display:block;color:#526354;font-size:12px}
+.publisher-status{display:inline-block;padding:4px 9px;border-radius:8px;font-size:12px;background:#ecf4e2;color:#36542d}
+.publisher-status.issue{background:#fff0d9;color:#7c4f18}
+.money-page .tax-source{font-size:14px;line-height:1.75}
+.money-page .tax-source h3{font-size:17px;line-height:1.5}
+.money-page .indicator-trend>div,.money-page .indicator-trend>small{font-size:12px;color:#526354}
+.money-page .money-footer{font-size:14px;line-height:1.8}
+.money-page .money-footer small{font-size:12px}
+.money-page .money-footer a{font-size:14px}
+.wages-page .section-nav{margin-bottom:0}
+.wages-page .hero{padding-top:45px;min-height:auto}
+.wages-page .scenario-form label{font-size:14px}
+.wages-page .scenario-form small,.wages-page .step-description,.wages-page .form-disclaimer{font-size:13px;line-height:1.7;color:#526354}
+.wages-page .scenario-form input,.wages-page .scenario-form select{font-size:15px}
+.wages-page .metric-foot{font-size:12px;line-height:1.7}
+.wages-page .metric-top{font-size:13px}
+.wages-page .detail-row,.wages-page .detail-row strong{font-size:14px;line-height:1.7}
+.wages-page .chip,.wages-page .data-count{font-size:12px}
+.wages-page .legend{font-size:12px;line-height:1.7}
+.wages-page th,.wages-page td{font-size:14px;line-height:1.7;padding:18px}
+.wages-page .source-item,.wages-page .source-item small,.wages-page .source-grid a{font-size:13px;line-height:1.75}
+.wages-page .schedule-box p{font-size:14px;line-height:1.75}
+.money-page [hidden]{display:none!important}
+@media(max-width:1180px){.money-page .site-header .nav-shell>nav{display:none}.money-page .menu-toggle{display:flex}.money-page .site-header .mobile-nav{position:fixed;top:88px;left:0;right:0;padding:20px 30px;background:var(--paper);box-shadow:0 16px 25px #203c3318;flex-direction:column;align-items:stretch;gap:2px;max-height:calc(100dvh - 88px);overflow-y:auto}.money-page .site-header .mobile-nav a{font-size:16px;padding:12px 8px}.money-page .mobile-nav a[aria-current=page]{background:#e6eedd;border-radius:8px;border:0}.publisher-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.money-page .site-header .mobile-nav{top:75px;max-height:calc(100dvh - 75px)}.money-page .page-title{font-size:42px;letter-spacing:-1.7px}.money-page .page-lead{font-size:16px}.money-page .money-section{padding-top:32px}.money-page .filter-bar{padding:18px}.money-page .filter-bar input,.money-page .filter-bar select{min-width:0;width:100%}.money-page .filter-bar label{flex:1 1 180px}.section-nav{flex-wrap:nowrap;overflow-x:auto;padding:12px 0;gap:8px}.section-nav a{white-space:nowrap;font-size:13px;flex-shrink:0}.guide-banner{align-items:flex-start;padding:18px;gap:12px}.guide-banner p{font-size:14px}.money-page .bank-controls{align-items:flex-start;flex-direction:column;gap:18px}.money-page .segmented{border-radius:12px;flex-wrap:wrap}.money-page .segmented button{font-size:13px}.money-page .location-pill{max-width:120px;font-size:11px}.publisher-grid{grid-template-columns:1fr}.money-page .directory-card{padding:22px}.pagination{font-size:12px;gap:8px}.pagination button{font-size:12px;padding:10px 12px}.money-page .news-grid{grid-template-columns:1fr}.wages-page .hero-visual{display:none}.wages-page .hero{padding-bottom:30px}.wages-page .hero h1{font-size:48px}.wages-page .source-strip{margin-bottom:38px}.wages-page .form-grid{grid-template-columns:1fr}.wages-page .metric-number{font-size:32px}.wages-page .metric-foot{font-size:12px}.wages-page .metric-top{font-size:12px}.wages-page .metric-card{padding:18px;min-height:175px}.wages-page .metric-number small{font-size:12px}.wages-page .legend{flex-wrap:wrap}.wages-page .step{font-size:11px}}
+@media(prefers-reduced-motion:reduce){.section-nav{scroll-behavior:auto}}

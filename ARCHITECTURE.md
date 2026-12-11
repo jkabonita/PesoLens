@@ -15,7 +15,7 @@ This specification describes the runnable repository as of December 12, 2026. Us
 | /budgets | Proposed NEP, House, Senate, bicameral and signed GAA stages |
 | /banks | BSP transfer fees, banks/e-wallets, directory and verified product terms |
 | /fuel | Historical DOE movements, confirmed news adjustments, energy headlines |
-| /news | Daily headline-only publisher links, search and topic filters |
+| /news | Daily headline-only publisher links, publisher/topic/search filters and pagination |
 | /taxes | TRAIN, SSS, PhilHealth, Pag-IBIG and voluntary deductions |
 | /location | Automatic location preferences and manual workplace region |
 | /sources | Cadence, check dates, failures, review states and source library |
@@ -31,7 +31,7 @@ Do not promise every Philippine public dataset, wallet channel, bank perk or rat
 | Database | SQLite: apps/laravel/database/database.sqlite |
 | SQLite configuration | WAL, synchronous NORMAL, foreign keys enabled, busy timeout 10,000 ms |
 | Python | 3.13 locally; pinned requirements.lock |
-| Scraping | httpx, BeautifulSoup, lxml, feedparser, pdfplumber, pypdf, Pydantic, XML/ZIP |
+| Scraping | httpx, BeautifulSoup, lxml, feedparser, pdfplumber, pypdf, Pydantic, Pillow, XML/ZIP |
 | Optional LLM | Groq llama-3.3-70b-versatile, server-side only; external provider quotas |
 | Locks/cache | Laravel file-cache overlap locks and private persistent HTTP snapshots |
 | Mobile | Responsive web app shipped; future native client uses versioned API |
@@ -64,27 +64,33 @@ Financial page loads and calculator requests never scrape financial sources or c
 ~~~text
 apps/laravel/
   app/Console/Commands/RefreshMoney.php       money subprocess + validated import
+  app/Console/Commands/RefreshBrandmarks.php  bounded weekly identity-image subprocess
   app/Console/Commands/                      sahod:refresh and setup/import commands
   app/Http/Controllers/MoneyController.php   home, topics and money API
   app/Http/Controllers/TaxController.php     validated take-home API
   app/Http/Controllers/LocationController.php
   app/Services/MoneyData.php                 latest values, histories, health
+  app/Services/InstitutionBranding.php        exact legal aliases, search names and initials
   app/Services/PhilippineTaxService.php       integer-centavo financial rules
   database/migrations/                      authoritative executable schema
   resources/views/layouts/portal.blade.php
   resources/views/money/sections/            dedicated page sections
-  resources/data/brandmarks.json             official-site logo URLs/attribution
+  resources/data/brandmarks.json             local identity catalog and source attribution
+  resources/data/brandmark-health.json       dated image-retrieval status
+  public/assets/institutions/                validated local logos and site icons
   public/assets/{portal,money}.{css,js}
   routes/{web,api,console}.php
 services/ingestion/
   money.py                                  weekly/fx/news modes and HTTP cache
   expansion.py                              bank PDF/directory, RSS, macro, tax watch
+  news_sources.json                         15 publisher-owned source configurations
   refresh.py                                NWPC/PSA and changed-wage AI proposals
   requirements.txt
   requirements.lock
 scripts/
   package_pesolens.py                        public snapshot/CSV/source archive
   verify_pesolens_setup.py                   isolated fresh SQLite setup, no scraping
+  refresh_brandmarks.py                      seven-day official identity-image cache
 outputs/pesolens-2026-12-12/                  public deliverables
 ~~~
 
@@ -95,6 +101,7 @@ php apps/laravel/artisan sahod:refresh
 php apps/laravel/artisan pesolens:refresh
 php apps/laravel/artisan pesolens:refresh --fx
 php apps/laravel/artisan pesolens:refresh --news
+php apps/laravel/artisan pesolens:refresh-brandmarks
 ~~~
 
 RefreshMoney uses a Process argument array, never shell interpolation:
@@ -135,6 +142,7 @@ Laravel alone mutates SQLite through short transactions. Keep one scheduler and 
 | Regional wages/PSA and bulk money | Tuesday 08:00 | Seven days |
 | BSP official FX | Monday–Friday 10:30 | 24 hours |
 | Publisher headlines and headline inflation | Daily 08:15 | 24 hours |
+| Institution identity images | Tuesday 08:20 | Seven days per site, max 40 due sites; oldest first |
 | IP fallback | On automatic lookup if needed | One-hour browser session cache |
 | Coarse reverse geocoding | On allowed device lookup | 30-day cache and shared cooldown |
 
@@ -142,7 +150,7 @@ TTL applies to manual reruns and failures. The first scheduled run after setup c
 
 Three local Codex automations are configured. They require this device and Codex. On an always-on host supervise php artisan schedule:work or invoke schedule:run every minute, using routes/console.php. Disable duplicate local schedules when deploying. A GitHub push does not host the app or execute the scheduler.
 
-HTTP uses a descriptive User-Agent, fixed HTTPS allowlist, 15-second timeout, bounded connection retries, response/workbook size limits, conditional validators, bounded discoveries and no arbitrary redirects. It never bypasses site challenges. Parser failures enter review and retain prior data.
+HTTP uses a descriptive User-Agent, fixed HTTPS allowlist, 15-second timeout, bounded connection retries, response/workbook size limits, conditional validators, bounded discoveries and up to three HTTPS redirects restricted to the existing approved hosts. Institution-image retrieval separately validates public HTTPS destinations, image sizes and SVG safety. It never bypasses site challenges. Parser failures enter review and retain prior data.
 
 ## Sources and accuracy rules
 
@@ -159,14 +167,14 @@ HTTP uses a descriptive User-Agent, fixed HTTPS allowlist, 15-second timeout, bo
 | Institutions | BSP public Institutions directory | Identity coverage does not establish current fees or savings rates |
 | Products | Official GoTyme, MariBank and OwnBank pages | Retain exact allowance, fee, base/tiered/up-to distinction, eligibility and perks |
 | Fuel | DOE oil-monitor PDFs | Confirmed domestic change/date; old reports visibly marked |
-| News | GMA Money/Companies, Philstar, BusinessWorld, Inquirer, configured ABS-CBN | Headlines, publisher/date and external link only; full articles not republished |
+| News | 15 publisher-owned feeds/listings in services/ingestion/news_sources.json: GMA, Philstar, BusinessWorld, Inquirer, ABS-CBN, Rappler, VERA Files, Manila Bulletin, Manila Times, One News, DZRH, BusinessMirror, Panay News, Mindanao Times and Mindanao Daily News | Headlines, publisher/date and external link only; full articles not republished |
 | Taxes | BIR dataset 192, SSS Circular 2024-006, PhilHealth PA2025-0002, Pag-IBIG Circular 460 | Versioned legal rules and weekly changed-source review flags |
 
 BSP's retrieved transfer matrix is dated October 31, 2026 and contains fees above the proposed ₱0–₱25 range. Never clamp source fees. ** means unavailable and * receiver-only. Zero fees retain footnotes/eligibility. Source Date, observation date and effective date are distinct. E-wallet balances are not automatically interest-bearing bank deposits.
 
 Budget stages: proposal, house_approved, senate_approved, bicameral, enacted. Committee versions and third reading must be distinguished. Appropriations differ from releases and spending. Do not compare different fiscal years as stage-to-stage revisions. Selected briefer sectors are not an exhaustive budget decomposition.
 
-Current gaps: Senate and ABS-CBN restrict automated access; Maya savings is unavailable; Pag-IBIG returns a browser challenge. Missing approved totals, product rates and perks are never backfilled from memory. Treasury auction yields are linked in the source library but are not imported. Extending to all Philippine public information is a future adapter scope, not a current completeness claim.
+Current gaps: Senate, ABS-CBN, BusinessMirror and Panay News restrict or fail automated access; Maya savings is unavailable; Pag-IBIG returns a browser challenge. Missing approved totals, product rates and perks are never backfilled from memory. Treasury auction yields are linked in the source library but are not imported. Extending to all Philippine public information is a future adapter scope, not a current completeness claim.
 
 Fuel news needs a non-forecast headline, explicit effective date, all three product amounts and unambiguous direction. At most four candidate articles are fetched per daily run. Forecasts remain headlines; no grade-specific RON values or regional pump averages are inferred. The current snapshot has no confirmed news adjustment passing every check, so the DOE series stays clearly dated instead of fabricating a current value.
 
@@ -202,7 +210,7 @@ No offline IP database or exact PSGC polygon lookup is falsely claimed. Centroid
 | GET /exports/money.csv | Public observations with units, conditions and sources |
 | GET /exports/regional-data.csv | Regional wage/needs export |
 
-Use escaped Blade output, hex-safe embedded JSON, input validation, API throttling and CSV formula protection. Keep keys/cache paths/raw location out of APIs and archives. Logos use reviewed official-site URLs, no-referrer, lazy loading and initials fallback; owners retain their marks. No affiliation/endorsement is implied. Each page needs guided labels, keyboard navigation, visible focus, narrow-screen support, motion controls and prefers-reduced-motion.
+Use escaped Blade output, hex-safe embedded JSON, input validation, API throttling and CSV formula protection. Keep keys/cache paths/raw location out of APIs and archives. Identity images use reviewed local files in public/assets/institutions, lazy loading and labelled initials fallback; no third-party logo requests occur on page loads. resources/data/brandmarks.json retains exact legal-name aliases, original asset/page URLs, SHA-256 and check dates; brandmark-health.json records failures. scripts/refresh_brandmarks.py refreshes up to 40 due official sites per weekly run, oldest first, with a seven-day cache. It reads SQLite in read-only mode and atomically replaces catalog files; it never writes financial data. SVG scripts/external content and unsuitable images are rejected. Unavailable sites retain prior images or initials, never another institution's mark. Owners retain their marks. No affiliation/endorsement is implied. Each page shares layouts/portal.blade.php, desktop/mobile navigation and footer. /wages keeps region links on /wages. Bank fees paginate 15 rows; the directory 24 cards; news 18 headlines. Search includes exact reviewed bank aliases and news has publisher/topic filters. Date-only publications never invent a reporting time; legacy publisher labels normalize by verified host. Maintain guided labels, keyboard navigation, visible focus, narrow-screen support, motion controls and prefers-reduced-motion.
 
 ## Install, verify and deploy
 

@@ -5,7 +5,8 @@ import json
 import re
 from datetime import datetime, timezone, timedelta
 from calendar import month_abbr
-from urllib.parse import urlparse
+from urllib.parse import urlparse, urljoin, urlsplit, urlunsplit, parse_qsl, urlencode
+from pathlib import Path
 
 import feedparser
 import pdfplumber
@@ -14,14 +15,9 @@ from bs4 import BeautifulSoup
 FEES='https://www.bsp.gov.ph/PaymentAndSettlement/Fees.pdf'
 DIRECTORY="https://www.bsp.gov.ph/_api/web/lists/getbytitle('Institutions')/items?$top=5000&$select=Title,Website,InstitutionTypeID3,Modified&$orderby=Title"
 TYPES="https://www.bsp.gov.ph/_api/web/lists/getbytitle('Financial%20Institution')/items?$top=5000"
-FEEDS=[
- ('GMA News','https://data.gmanetwork.com/gno/rss/money/feed.xml',{'www.gmanetwork.com'}),
- ('GMA Companies','https://data.gmanetwork.com/gno/rss/money/companies/feed.xml',{'www.gmanetwork.com'}),
- ('Philstar','https://www.philstar.com/rss/business',{'www.philstar.com'}),
- ('BusinessWorld','https://bworldonline.com/feed/',{'bworldonline.com','www.bworldonline.com'}),
- ('ABS-CBN','https://www.abs-cbn.com/rss/business',{'www.abs-cbn.com'}),
- ('Inquirer Business','https://business.inquirer.net/feed',{'business.inquirer.net'}),
-]
+NEWS_SOURCES=json.loads(Path(__file__).with_name('news_sources.json').read_text(encoding='utf-8'))
+FEEDS=[(s['name'],s['url'],set(s['hosts'])) for s in NEWS_SOURCES]
+MONEY_TOPICS=re.compile(r'\b(?:econom(?:y|ic)|inflat\w*|bank\w*|budget\w*|appropriat\w*|bicam\w*|tax\w*|BIR|BSP|GDP|peso|dollar|currency|exchange rate|interest rate|wage\w*|salary|salaries|sahod|sweldo|employment|unemployment|job\w*|fuel|gasoline|diesel|kerosene|LPG|oil|energy|power|electric\w*|kuryente|presyo|langis|bilihin|pamasahe|transport fare|rice|food price|savings|deposit\w*|payment\w*|remittance\w*|InstaPay|PESONet|GCash|e-wallet|business\w*|trade|export\w*|import\w*|investment\w*|stock\w*|PSEi|treasury|debt|finance|financial|cost of living|poverty|SSS|PhilHealth|Pag-IBIG)\b',re.I)
 
 def clean(value):return ' '.join(str(value or '').split())
 def slug(value):return re.sub('[^a-z0-9]+','-',value.lower()).strip('-')
@@ -81,20 +77,92 @@ def parse_directory(content,types):
     if len(result)<200:raise ValueError('Bank directory coverage incomplete')
     return result
 
-def parse_feed(content,hosts):
+def canonical_link(link):
+    p=urlsplit(link)
+    query=urlencode([(k,v) for k,v in parse_qsl(p.query) if not k.lower().startswith('utm_') and k not in {'fbclid','gclid'}])
+    return urlunsplit((p.scheme,p.netloc,p.path,query,''))
+
+def news_topic(title):
+    if re.search(r'fuel|gasoline|diesel|kerosene|\boil\b|LPG|energy|power|electric|kuryente|langis',title,re.I):return 'energy'
+    if re.search(r'budget|appropriat|bicam|public spending',title,re.I):return 'budget'
+    if re.search(r'\btax|\bBIR\b',title,re.I):return 'taxes'
+    if re.search(r'bank|savings|deposit|interest rate|wallet|InstaPay|PESONet|GCash|remittance',title,re.I):return 'banking'
+    return 'economy'
+
+def headline(title,link,hosts,published=None,business=False):
+    title=clean(BeautifulSoup(title,'lxml').get_text(' ',strip=True))
+    link=canonical_link(link)
+    if urlparse(link).scheme!='https' or urlparse(link).hostname not in hosts or not 10<=len(title)<=400:return None
+    if not business and not MONEY_TOPICS.search(title):return None
+    if re.search(r'rice terraces.*cultural|cultural.*rice terraces',title,re.I):return None
+    day=None
+    if published:
+        try:
+            stamp=datetime.fromisoformat(str(published).replace('Z','+00:00'))
+            if not stamp.tzinfo:stamp=stamp.replace(tzinfo=timezone(timedelta(hours=8)))
+            stamp=stamp.astimezone(timezone.utc)
+            if stamp>datetime.now(timezone.utc):return None
+            day=stamp.isoformat()
+        except (ValueError,TypeError):pass
+    return {'kind':'news','key':hashlib.sha256(link.encode()).hexdigest(),'title':title,'source_url':link,
+        'period':day,'published_at':day,'category':news_topic(title),
+        'basis':'Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.'}
+
+def parse_feed(content,hosts,business=True):
     feed=feedparser.parse(content)
     if not feed.entries:raise ValueError('No RSS/Atom headlines; possible access block')
     result=[]
-    for item in feed.entries[:50]:
-        link=item.get('link','');title=clean(BeautifulSoup(item.get('title',''),'lxml').get_text(' ',strip=True))
-        if urlparse(link).scheme!='https' or urlparse(link).hostname not in hosts or len(title)<10:continue
+    for item in feed.entries[:60]:
+        link=item.get('link','');title=item.get('title','')
         stamp=item.get('published_parsed') or item.get('updated_parsed');day=None
         if stamp:day=datetime(*stamp[:6],tzinfo=timezone.utc).isoformat()
-        if day and day>datetime.now(timezone.utc).isoformat():continue
-        category='energy' if re.search(r'fuel|gasoline|diesel|kerosene|oil price|LPG|energy|power rate',title,re.I) else ('taxes' if re.search(r'\btax|BIR',title,re.I) else 'economy')
-        result.append({'kind':'news','key':hashlib.sha256(link.encode()).hexdigest(),'title':title,'source_url':link,
-            'period':day,'published_at':day,'category':category,'basis':'Publisher headline only. Open the original article for reporting and context.'})
+        row=headline(title,link,hosts,day,business)
+        if row and not any(r['key']==row['key'] for r in result):result.append(row)
     return result
+
+def parse_listing(content,url,hosts):
+    """Read public listing metadata, never infer a date from a page's check time."""
+    soup=BeautifulSoup(content,'lxml');rows={};candidates=[]
+    def walk(value):
+        if isinstance(value,list):
+            for item in value:walk(item)
+        elif isinstance(value,dict):
+            typ=value.get('@type',[]);typ=[typ] if isinstance(typ,str) else typ
+            if any(t in {'NewsArticle','Article','ReportageNewsArticle','BlogPosting'} for t in typ):
+                link=value.get('url') or value.get('mainEntityOfPage')
+                if isinstance(link,dict):link=link.get('@id')
+                if isinstance(link,str):candidates.append((value.get('headline',''),urljoin(url,link),value.get('datePublished')))
+            for key in ['@graph','itemListElement','item','mainEntity']:walk(value.get(key))
+    for script in soup.select('script[type="application/ld+json"]'):
+        try:walk(json.loads(script.get_text()))
+        except (ValueError,TypeError):pass
+    for node in soup(['script','style','nav','footer','header','aside']):node.decompose()
+    for a in soup.select('a[href]'):
+        link=urljoin(url,a['href']);path=urlparse(link).path
+        title_node=a.select_one('h1,h2,h3,h4,[class*="title"]')
+        title=clean((title_node or a).get_text(' ',strip=True))
+        if len(title)<18 or len(path.strip('/'))<12 or re.search(r'/(?:tag|category|author|page|search|topics?|section)/',path):continue
+        if not (a.find(['h2','h3','h4']) or a.find_parent(['h2','h3','h4','article']) or re.search(r'title|headline',str(a.get('class',[])),re.I) or re.search(r'/articles?/|/posts?/|/20\d{2}/',path)):continue
+        container=a.find_parent('article') or a.parent
+        date=container.select_one('time[datetime]')
+        stamp=date.get('datetime') if date else None
+        if not stamp:
+            printed=re.search(r'\b(\d{1,2} (?:January|February|March|April|May|June|July|August|September|October|November|December) 20\d{2}|(?:January|February|March|April|May|June|July|August|September|October|November|December) \d{1,2},? 20\d{2})\b',a.get_text(' ',strip=True))
+            if printed:
+                for fmt in ['%d %B %Y','%B %d, %Y','%B %d %Y']:
+                    try:stamp=datetime.strptime(printed[1],fmt).date().isoformat();break
+                    except ValueError:pass
+                if printed[1] in title:title=title.split(printed[1])[0].strip()
+        if urlparse(url).hostname in {'dzrh.com.ph','www.dzrh.com.ph'}:title=re.sub(r'^(?:Nation|Business|World|Economy|News|\d+)\s+','',title)
+        candidates.append((title,link,stamp))
+    for title,link,day in candidates[:150]:
+        row=headline(title,link,hosts,day)
+        if row:
+            if day and re.fullmatch(r'20\d{2}-\d{2}-\d{2}',day):row['publication_precision']='day'
+            if row['key'] not in rows or row['published_at']:rows[row['key']]=row
+    # A changed layout or JavaScript shell is a parser failure, not an empty successful feed.
+    if not candidates:raise ValueError('No server-rendered headlines; publisher may require JavaScript')
+    return list(rows.values())[:35]
 
 def parse_fuel_news(content,published):
     s=BeautifulSoup(content,'lxml');heading=s.find('h1')
@@ -127,9 +195,26 @@ def collect_news(fetcher,records):
     fuel_count=0
     for name,url,hosts in FEEDS:
         try:
-            content=fetcher.get(name+' headlines',url,True);rows=parse_feed(content,hosts)
+            config=next((s for s in NEWS_SOURCES if s['name']==name),{'mode':'feed','business':True})
+            content=fetcher.get(name+' headlines',url,True)
+            if config['mode']=='discovery':
+                listing=BeautifulSoup(content,'lxml');links=[]
+                for node in listing.select('a[href],link[href]'):
+                    candidate=urljoin(url,node['href'])
+                    if urlparse(candidate).hostname in hosts and candidate!=url and re.search(r'feed|rss|\.xml',candidate,re.I):links.append(candidate)
+                links=sorted(set(links),key=lambda v:('business' not in v.lower(),len(v)))
+                if not links:raise ValueError('Publisher RSS directory exposes no retrievable feed')
+                feed_url=links[0];feed_name=name+' feed'
+                content=fetcher.get(feed_name,feed_url,True)
+                try:rows=parse_feed(content,hosts,'business' in feed_url.lower())
+                except Exception as error:fetcher.invalid(feed_name,error);raise
+                # Records must retain the health of the actual feed, not just its directory.
+                record_source=feed_name
+            else:
+                rows=parse_listing(content,url,hosts) if config['mode']=='html' else parse_feed(content,hosts,config['business'])
+                record_source=name+' headlines'
             for row in rows:
-                records.append({**row,'source_name':name+' headlines'})
+                records.append({**row,'source_name':record_source,'publisher':name})
                 if row['category']!='energy' or fuel_count>=4 or not row['published_at']:continue
                 if not re.search(r'gasoline|diesel|kerosene|fuel price|oil price|pump price',row['title'],re.I):continue
                 if re.search(r'\b(?:seen|may|might|expected|forecast|possible|likely|could)\b|next week',row['title'],re.I):continue

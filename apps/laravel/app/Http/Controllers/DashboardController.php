@@ -74,7 +74,7 @@ class DashboardController extends Controller
             'sourceChecks' => $lastUpdate ? DB::table('source_checks')->where('update_run_id', $lastUpdate->id)->get() : collect(),
             'pendingChanges' => DB::table('wage_candidates')->where('status', 'pending')->count(),
             'llm' => ['provider' => config('sahodcheck.llm_provider'), 'configured' => (bool) (config('sahodcheck.llm_provider') === 'groq' ? config('sahodcheck.groq_key') : config('sahodcheck.grok_key')), 'enabled' => config('sahodcheck.grok_enabled')],
-            'nextUpdate' => Carbon::now('Asia/Manila')->next(Carbon::MONDAY)->setTime(6, 30)->toIso8601String(),
+            'nextUpdate' => Carbon::now('Asia/Manila')->next(Carbon::TUESDAY)->setTime(8, 0)->toIso8601String(),
             'limitations' => [
                 'The wage reference snapshot was compiled December 12, 2026. Weekly checks refresh official statistics and flag changed wage text for review. Known future tranches assume no intervening order.',
                 'Thresholds are minimum-needs benchmarks, not comfortable living wages. The observed mode uses the selected year; the CPI-adjusted amount is an estimate, not an official current basket price.',

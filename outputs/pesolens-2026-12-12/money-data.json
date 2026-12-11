@@ -13251,14 +13251,28 @@
     },
     {
       "kind": "news",
+      "key": "728e3a9dc811b08ae6a699fa97c2c128f6d8bcd0ab9d2c7a4f20ce7b0d2bcd26",
+      "title": "Waiting for a Christmas padala? Here’s how families can prepare to receive remittances through Metrobank",
+      "source_url": "https://business.inquirer.net/626014/waiting-for-a-christmas-padala-heres-how-families-can-prepare-to-receive-remittances-through-metrobank",
+      "period": "2026-12-11T21:07:18+00:00",
+      "published_at": "2026-12-11T21:07:18+00:00",
+      "category": "banking",
+      "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
+      "source_name": "Inquirer Business headlines",
+      "publisher": "Inquirer Business",
+      "checked_at": "2026-12-11T20:25:40Z"
+    },
+    {
+      "kind": "news",
       "key": "80d89f2a7eeee690ec29611f28f7f8bb89b841cd99971399b83bd726812f4536",
       "title": "PSEi slips below 5,600 as peso hits record low",
       "source_url": "https://business.inquirer.net/625991/psei-slips-below-5600-as-peso-hits-record-low",
       "period": "2026-12-11T16:56:08+00:00",
       "published_at": "2026-12-11T16:56:08+00:00",
       "category": "economy",
-      "basis": "Publisher headline only. Open the original article for reporting and context.",
+      "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
       "source_name": "Inquirer Business headlines",
+      "publisher": "Inquirer Business",
       "checked_at": "2026-12-11T20:25:40Z"
     },
     {
@@ -13269,9 +13283,23 @@
       "period": "2026-12-11T16:30:00+00:00",
       "published_at": "2026-12-11T16:30:00+00:00",
       "category": "economy",
-      "basis": "Publisher headline only. Open the original article for reporting and context.",
+      "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
       "source_name": "Inquirer Business headlines",
+      "publisher": "Inquirer Business",
       "checked_at": "2026-12-11T20:25:40Z"
+    },
+    {
+      "kind": "news",
+      "key": "e3e2ba43ca67be45b5574b063a09f76ca3f541bcdb7ce019690ff713d9eb6aa6",
+      "title": "Silence is not economic strategy",
+      "source_url": "https://mb.com.ph/article/10948245/opinion/silence-is-not-economic-strategy",
+      "period": "2026-12-11T16:05:00+00:00",
+      "published_at": "2026-12-11T16:05:00+00:00",
+      "category": "economy",
+      "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
+      "source_name": "Manila Bulletin feed",
+      "publisher": "Manila Bulletin",
+      "checked_at": "2026-12-11T21:14:01Z"
     },
     {
       "kind": "news",
@@ -13281,8 +13309,9 @@
       "period": "2026-12-11T16:00:00+00:00",
       "published_at": "2026-12-11T16:00:00+00:00",
       "category": "economy",
-      "basis": "Publisher headline only. Open the original article for reporting and context.",
+      "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
       "source_name": "Philstar headlines",
+      "publisher": "Philstar",
       "checked_at": "2026-12-11T20:25:32Z"
     },
     {
@@ -13293,8 +13322,9 @@
       "period": "2026-12-11T16:00:00+00:00",
       "published_at": "2026-12-11T16:00:00+00:00",
       "category": "economy",
-      "basis": "Publisher headline only. Open the original article for reporting and context.",
+      "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
       "source_name": "Philstar headlines",
+      "publisher": "Philstar",
       "checked_at": "2026-12-11T20:25:32Z"
     },
     {
@@ -13304,9 +13334,10 @@
       "source_url": "https://www.philstar.com/business/2026/12/12/2576196/bills-seek-wider-deposit-insurance-coverage",
       "period": "2026-12-11T16:00:00+00:00",
       "published_at": "2026-12-11T16:00:00+00:00",
-      "category": "economy",
-      "basis": "Publisher headline only. Open the original article for reporting and context.",
+      "category": "banking",
+      "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
       "source_name": "Philstar headlines",
+      "publisher": "Philstar",
       "checked_at": "2026-12-11T20:25:32Z"
     },
     {
@@ -13317,8 +13348,9 @@
       "period": "2026-12-11T16:00:00+00:00",
       "published_at": "2026-12-11T16:00:00+00:00",
       "category": "economy",
-      "basis": "Publisher headline only. Open the original article for reporting and context.",
+      "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
       "source_name": "Philstar headlines",
+      "publisher": "Philstar",
       "checked_at": "2026-12-11T20:25:32Z"
     },
     {
@@ -13329,8 +13361,9 @@
       "period": "2026-12-11T16:00:00+00:00",
       "published_at": "2026-12-11T16:00:00+00:00",
       "category": "economy",
-      "basis": "Publisher headline only. Open the original article for reporting and context.",
+      "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
       "source_name": "Philstar headlines",
+      "publisher": "Philstar",
       "checked_at": "2026-12-11T20:25:32Z"
     },
     {
@@ -13341,8 +13374,9 @@
       "period": "2026-12-11T16:00:00+00:00",
       "published_at": "2026-12-11T16:00:00+00:00",
       "category": "economy",
-      "basis": "Publisher headline only. Open the original article for reporting and context.",
+      "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
       "source_name": "Philstar headlines",
+      "publisher": "Philstar",
       "checked_at": "2026-12-11T20:25:32Z"
     },
     {
@@ -13353,8 +13387,9 @@
       "period": "2026-12-11T16:00:00+00:00",
       "published_at": "2026-12-11T16:00:00+00:00",
       "category": "economy",
-      "basis": "Publisher headline only. Open the original article for reporting and context.",
+      "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
       "source_name": "Philstar headlines",
+      "publisher": "Philstar",
       "checked_at": "2026-12-11T20:25:32Z"
     },
     {
@@ -13365,8 +13400,9 @@
       "period": "2026-12-11T16:00:00+00:00",
       "published_at": "2026-12-11T16:00:00+00:00",
       "category": "economy",
-      "basis": "Publisher headline only. Open the original article for reporting and context.",
+      "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
       "source_name": "Philstar headlines",
+      "publisher": "Philstar",
       "checked_at": "2026-12-11T20:25:32Z"
     },
     {
@@ -13377,8 +13413,9 @@
       "period": "2026-12-11T15:37:31+00:00",
       "published_at": "2026-12-11T15:37:31+00:00",
       "category": "economy",
-      "basis": "Publisher headline only. Open the original article for reporting and context.",
+      "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
       "source_name": "Inquirer Business headlines",
+      "publisher": "Inquirer Business",
       "checked_at": "2026-12-11T20:25:40Z"
     },
     {
@@ -13388,9 +13425,10 @@
       "source_url": "https://business.inquirer.net/625952/group-seeks-probe-into-meralco-power-auction",
       "period": "2026-12-11T15:27:15+00:00",
       "published_at": "2026-12-11T15:27:15+00:00",
-      "category": "economy",
-      "basis": "Publisher headline only. Open the original article for reporting and context.",
+      "category": "energy",
+      "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
       "source_name": "Inquirer Business headlines",
+      "publisher": "Inquirer Business",
       "checked_at": "2026-12-11T20:25:40Z"
     },
     {
@@ -13400,9 +13438,10 @@
       "source_url": "https://business.inquirer.net/625949/banko-app-remains-unavailable",
       "period": "2026-12-11T14:52:54+00:00",
       "published_at": "2026-12-11T14:52:54+00:00",
-      "category": "economy",
-      "basis": "Publisher headline only. Open the original article for reporting and context.",
+      "category": "banking",
+      "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
       "source_name": "Inquirer Business headlines",
+      "publisher": "Inquirer Business",
       "checked_at": "2026-12-11T20:25:40Z"
     },
     {
@@ -13413,9 +13452,23 @@
       "period": "2026-12-11T14:18:38+00:00",
       "published_at": "2026-12-11T14:18:38+00:00",
       "category": "economy",
-      "basis": "Publisher headline only. Open the original article for reporting and context.",
+      "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
       "source_name": "Inquirer Business headlines",
+      "publisher": "Inquirer Business",
       "checked_at": "2026-12-11T20:25:40Z"
+    },
+    {
+      "kind": "news",
+      "key": "841689405ffee6f0fbef07851b6f145345fb2ecbccdaeb3468911384b6ccd225",
+      "title": "Ombudsman dismisses city mayor, dep't head over job order contracts worth P19 M",
+      "source_url": "https://mb.com.ph/article/10948237/philippines/national/ombudsman-dismisses-city-mayor-dept-head-over-job-order-contracts-worth-p19-m",
+      "period": "2026-12-11T14:12:00+00:00",
+      "published_at": "2026-12-11T14:12:00+00:00",
+      "category": "economy",
+      "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
+      "source_name": "Manila Bulletin feed",
+      "publisher": "Manila Bulletin",
+      "checked_at": "2026-12-11T21:14:01Z"
     },
     {
       "kind": "news",
@@ -13425,8 +13478,9 @@
       "period": "2026-12-11T13:19:53+00:00",
       "published_at": "2026-12-11T13:19:53+00:00",
       "category": "economy",
-      "basis": "Publisher headline only. Open the original article for reporting and context.",
+      "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
       "source_name": "GMA News headlines",
+      "publisher": "GMA News",
       "checked_at": "2026-12-11T20:25:31Z"
     },
     {
@@ -13449,8 +13503,9 @@
       "period": "2026-12-11T12:00:00+00:00",
       "published_at": "2026-12-11T12:00:00+00:00",
       "category": "economy",
-      "basis": "Publisher headline only. Open the original article for reporting and context.",
+      "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
       "source_name": "Inquirer Business headlines",
+      "publisher": "Inquirer Business",
       "checked_at": "2026-12-11T20:25:40Z"
     },
     {
@@ -13461,9 +13516,23 @@
       "period": "2026-12-11T10:57:12+00:00",
       "published_at": "2026-12-11T10:57:12+00:00",
       "category": "economy",
-      "basis": "Publisher headline only. Open the original article for reporting and context.",
+      "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
       "source_name": "Inquirer Business headlines",
+      "publisher": "Inquirer Business",
       "checked_at": "2026-12-11T20:25:40Z"
+    },
+    {
+      "kind": "news",
+      "key": "51029794cd41a6553d0c32a072095232cf2e3eeba4ae1d87bea2520aae2b80be",
+      "title": "DEPDev flags weak oversight of ₱1.9-trillion flood-control investments",
+      "source_url": "https://mb.com.ph/article/10948231/business/trade-industry/depdev-flags-weak-oversight-of-19-trillion-flood-control-investments",
+      "period": "2026-12-11T10:48:00+00:00",
+      "published_at": "2026-12-11T10:48:00+00:00",
+      "category": "economy",
+      "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
+      "source_name": "Manila Bulletin feed",
+      "publisher": "Manila Bulletin",
+      "checked_at": "2026-12-11T21:14:01Z"
     },
     {
       "kind": "news",
@@ -13473,9 +13542,23 @@
       "period": "2026-12-11T10:39:17+00:00",
       "published_at": "2026-12-11T10:39:17+00:00",
       "category": "economy",
-      "basis": "Publisher headline only. Open the original article for reporting and context.",
+      "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
       "source_name": "Inquirer Business headlines",
+      "publisher": "Inquirer Business",
       "checked_at": "2026-12-11T20:25:40Z"
+    },
+    {
+      "kind": "news",
+      "key": "9cf91bf6494db6d6fad6408861056cf67a62cf89e26938e9d5101115ddca85e4",
+      "title": "Philippine stocks slipped under 5,600 as peso weakened",
+      "source_url": "https://mb.com.ph/article/10948230/business/the-stock-market/philippine-stocks-slipped-under-5600-as-peso-weakened",
+      "period": "2026-12-11T10:39:00+00:00",
+      "published_at": "2026-12-11T10:39:00+00:00",
+      "category": "economy",
+      "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
+      "source_name": "Manila Bulletin feed",
+      "publisher": "Manila Bulletin",
+      "checked_at": "2026-12-11T21:14:01Z"
     },
     {
       "kind": "news",
@@ -13485,8 +13568,9 @@
       "period": "2026-12-11T10:23:14+00:00",
       "published_at": "2026-12-11T10:23:14+00:00",
       "category": "economy",
-      "basis": "Publisher headline only. Open the original article for reporting and context.",
+      "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
       "source_name": "GMA News headlines",
+      "publisher": "GMA News",
       "checked_at": "2026-12-11T20:25:31Z"
     },
     {
@@ -13509,8 +13593,9 @@
       "period": "2026-12-11T10:15:02+00:00",
       "published_at": "2026-12-11T10:15:02+00:00",
       "category": "economy",
-      "basis": "Publisher headline only. Open the original article for reporting and context.",
+      "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
       "source_name": "BusinessWorld headlines",
+      "publisher": "BusinessWorld",
       "checked_at": "2026-12-11T20:25:34Z"
     },
     {
@@ -13521,8 +13606,9 @@
       "period": "2026-12-11T10:13:39+00:00",
       "published_at": "2026-12-11T10:13:39+00:00",
       "category": "energy",
-      "basis": "Publisher headline only. Open the original article for reporting and context.",
+      "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
       "source_name": "Inquirer Business headlines",
+      "publisher": "Inquirer Business",
       "checked_at": "2026-12-11T20:25:40Z"
     },
     {
@@ -13533,9 +13619,23 @@
       "period": "2026-12-11T10:01:22+00:00",
       "published_at": "2026-12-11T10:01:22+00:00",
       "category": "economy",
-      "basis": "Publisher headline only. Open the original article for reporting and context.",
+      "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
       "source_name": "BusinessWorld headlines",
+      "publisher": "BusinessWorld",
       "checked_at": "2026-12-11T20:25:34Z"
+    },
+    {
+      "kind": "news",
+      "key": "9f069b4629b3055d1400bb144b1fcc24595d9bd1a167ff02c408a09c05e64de0",
+      "title": "Metrobank named Bank of the Year in the Philippines by The Banker",
+      "source_url": "https://mb.com.ph/article/10948227/business/banking-finance/metrobank-named-bank-of-the-year-in-the-philippines-by-the-banker",
+      "period": "2026-12-11T10:01:00+00:00",
+      "published_at": "2026-12-11T10:01:00+00:00",
+      "category": "banking",
+      "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
+      "source_name": "Manila Bulletin feed",
+      "publisher": "Manila Bulletin",
+      "checked_at": "2026-12-11T21:14:01Z"
     },
     {
       "kind": "news",
@@ -13545,8 +13645,9 @@
       "period": "2026-12-11T10:00:03+00:00",
       "published_at": "2026-12-11T10:00:03+00:00",
       "category": "economy",
-      "basis": "Publisher headline only. Open the original article for reporting and context.",
+      "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
       "source_name": "GMA News headlines",
+      "publisher": "GMA News",
       "checked_at": "2026-12-11T20:25:31Z"
     },
     {
@@ -13557,8 +13658,9 @@
       "period": "2026-12-11T09:35:19+00:00",
       "published_at": "2026-12-11T09:35:19+00:00",
       "category": "economy",
-      "basis": "Publisher headline only. Open the original article for reporting and context.",
+      "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
       "source_name": "GMA News headlines",
+      "publisher": "GMA News",
       "checked_at": "2026-12-11T20:25:31Z"
     },
     {
@@ -13569,8 +13671,9 @@
       "period": "2026-12-11T09:14:05+00:00",
       "published_at": "2026-12-11T09:14:05+00:00",
       "category": "economy",
-      "basis": "Publisher headline only. Open the original article for reporting and context.",
+      "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
       "source_name": "BusinessWorld headlines",
+      "publisher": "BusinessWorld",
       "checked_at": "2026-12-11T20:25:34Z"
     },
     {
@@ -13581,8 +13684,9 @@
       "period": "2026-12-11T09:10:18+00:00",
       "published_at": "2026-12-11T09:10:18+00:00",
       "category": "economy",
-      "basis": "Publisher headline only. Open the original article for reporting and context.",
+      "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
       "source_name": "GMA News headlines",
+      "publisher": "GMA News",
       "checked_at": "2026-12-11T20:25:31Z"
     },
     {
@@ -13593,8 +13697,9 @@
       "period": "2026-12-11T09:04:17+00:00",
       "published_at": "2026-12-11T09:04:17+00:00",
       "category": "economy",
-      "basis": "Publisher headline only. Open the original article for reporting and context.",
+      "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
       "source_name": "BusinessWorld headlines",
+      "publisher": "BusinessWorld",
       "checked_at": "2026-12-11T20:25:34Z"
     },
     {
@@ -13605,8 +13710,9 @@
       "period": "2026-12-11T09:00:44+00:00",
       "published_at": "2026-12-11T09:00:44+00:00",
       "category": "economy",
-      "basis": "Publisher headline only. Open the original article for reporting and context.",
+      "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
       "source_name": "BusinessWorld headlines",
+      "publisher": "BusinessWorld",
       "checked_at": "2026-12-11T20:25:34Z"
     },
     {
@@ -13617,8 +13723,9 @@
       "period": "2026-12-11T08:56:49+00:00",
       "published_at": "2026-12-11T08:56:49+00:00",
       "category": "economy",
-      "basis": "Publisher headline only. Open the original article for reporting and context.",
+      "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
       "source_name": "BusinessWorld headlines",
+      "publisher": "BusinessWorld",
       "checked_at": "2026-12-11T20:25:34Z"
     },
     {
@@ -13629,8 +13736,9 @@
       "period": "2026-12-11T08:51:06+00:00",
       "published_at": "2026-12-11T08:51:06+00:00",
       "category": "economy",
-      "basis": "Publisher headline only. Open the original article for reporting and context.",
+      "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
       "source_name": "BusinessWorld headlines",
+      "publisher": "BusinessWorld",
       "checked_at": "2026-12-11T20:25:34Z"
     },
     {
@@ -13641,8 +13749,9 @@
       "period": "2026-12-11T08:15:24+00:00",
       "published_at": "2026-12-11T08:15:24+00:00",
       "category": "economy",
-      "basis": "Publisher headline only. Open the original article for reporting and context.",
+      "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
       "source_name": "BusinessWorld headlines",
+      "publisher": "BusinessWorld",
       "checked_at": "2026-12-11T20:25:34Z"
     },
     {
@@ -13653,8 +13762,9 @@
       "period": "2026-12-11T08:00:10+00:00",
       "published_at": "2026-12-11T08:00:10+00:00",
       "category": "economy",
-      "basis": "Publisher headline only. Open the original article for reporting and context.",
+      "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
       "source_name": "BusinessWorld headlines",
+      "publisher": "BusinessWorld",
       "checked_at": "2026-12-11T20:25:34Z"
     },
     {
@@ -13665,8 +13775,9 @@
       "period": "2026-12-11T07:56:51+00:00",
       "published_at": "2026-12-11T07:56:51+00:00",
       "category": "economy",
-      "basis": "Publisher headline only. Open the original article for reporting and context.",
+      "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
       "source_name": "BusinessWorld headlines",
+      "publisher": "BusinessWorld",
       "checked_at": "2026-12-11T20:25:34Z"
     },
     {
@@ -13676,9 +13787,10 @@
       "source_url": "https://bworldonline.com/the-nation/2026/12/11/800358/groups-demand-open-bicam-urge-congress-to-reject-questionable-budget-insertions/",
       "period": "2026-12-11T07:53:35+00:00",
       "published_at": "2026-12-11T07:53:35+00:00",
-      "category": "economy",
-      "basis": "Publisher headline only. Open the original article for reporting and context.",
+      "category": "budget",
+      "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
       "source_name": "BusinessWorld headlines",
+      "publisher": "BusinessWorld",
       "checked_at": "2026-12-11T20:25:34Z"
     },
     {
@@ -13688,10 +13800,24 @@
       "source_url": "https://www.philstar.com/crypto/2026/12/11/2576145/gcash-and-sui-help-filipinos-receive-instant-digital-dollar-remittances-zero-network-fees-gcrypto",
       "period": "2026-12-11T07:50:00+00:00",
       "published_at": "2026-12-11T07:50:00+00:00",
-      "category": "economy",
-      "basis": "Publisher headline only. Open the original article for reporting and context.",
+      "category": "banking",
+      "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
       "source_name": "Philstar headlines",
+      "publisher": "Philstar",
       "checked_at": "2026-12-11T20:25:32Z"
+    },
+    {
+      "kind": "news",
+      "key": "ed8af5e58329f060800afca52ec036ce49cdb0acb8e3db25d79d606ddbf7e744",
+      "title": "EastWest partners with Singapore’s DBS to expand wealth management business",
+      "source_url": "https://mb.com.ph/article/10948210/business/banking-finance/eastwest-partners-with-singapores-dbs-to-expand-wealth-management-business",
+      "period": "2026-12-11T07:46:00+00:00",
+      "published_at": "2026-12-11T07:46:00+00:00",
+      "category": "economy",
+      "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
+      "source_name": "Manila Bulletin feed",
+      "publisher": "Manila Bulletin",
+      "checked_at": "2026-12-11T21:14:01Z"
     },
     {
       "kind": "news",
@@ -13701,8 +13827,9 @@
       "period": "2026-12-11T07:45:13+00:00",
       "published_at": "2026-12-11T07:45:13+00:00",
       "category": "economy",
-      "basis": "Publisher headline only. Open the original article for reporting and context.",
+      "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
       "source_name": "BusinessWorld headlines",
+      "publisher": "BusinessWorld",
       "checked_at": "2026-12-11T20:25:34Z"
     },
     {
@@ -13713,8 +13840,9 @@
       "period": "2026-12-11T07:39:35+00:00",
       "published_at": "2026-12-11T07:39:35+00:00",
       "category": "economy",
-      "basis": "Publisher headline only. Open the original article for reporting and context.",
+      "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
       "source_name": "BusinessWorld headlines",
+      "publisher": "BusinessWorld",
       "checked_at": "2026-12-11T20:25:34Z"
     },
     {
@@ -13725,8 +13853,9 @@
       "period": "2026-12-11T07:22:00+00:00",
       "published_at": "2026-12-11T07:22:00+00:00",
       "category": "economy",
-      "basis": "Publisher headline only. Open the original article for reporting and context.",
+      "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
       "source_name": "Philstar headlines",
+      "publisher": "Philstar",
       "checked_at": "2026-12-11T20:25:32Z"
     },
     {
@@ -13737,9 +13866,36 @@
       "period": "2026-12-11T07:18:30+00:00",
       "published_at": "2026-12-11T07:18:30+00:00",
       "category": "economy",
-      "basis": "Publisher headline only. Open the original article for reporting and context.",
+      "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
       "source_name": "BusinessWorld headlines",
+      "publisher": "BusinessWorld",
       "checked_at": "2026-12-11T20:25:34Z"
+    },
+    {
+      "kind": "news",
+      "key": "73d9a0d57d60f5be5dd248ded2e47b3fe470395effed4864dd0e98a8dd5f234d",
+      "title": "GCash and Sui help Filipinos receive instant digital dollar remittances with zero network fees via GCrypto",
+      "source_url": "https://www.mindanaotimes.com.ph/gcash-and-sui-help-filipinos-receive-instant-digital-dollar-remittances-with-zero-network-fees-via-gcrypto/",
+      "period": "2026-12-11T07:18:10+00:00",
+      "published_at": "2026-12-11T07:18:10+00:00",
+      "category": "banking",
+      "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
+      "source_name": "Mindanao Times headlines",
+      "publisher": "Mindanao Times",
+      "checked_at": "2026-12-11T21:14:03Z"
+    },
+    {
+      "kind": "news",
+      "key": "3237b26d1f35edf9319f955b0d659f66d0eb059f15047336402309a3e4ba4cdb",
+      "title": "'Walang kulay ng pulitika': Recto, Robredo lead rice distribution in Naga City",
+      "source_url": "https://mb.com.ph/article/10948201/philippines/national/walang-kulay-ng-pulitika-recto-robredo-lead-rice-distribution-in-naga-city",
+      "period": "2026-12-11T07:18:00+00:00",
+      "published_at": "2026-12-11T07:18:00+00:00",
+      "category": "economy",
+      "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
+      "source_name": "Manila Bulletin feed",
+      "publisher": "Manila Bulletin",
+      "checked_at": "2026-12-11T21:14:01Z"
     },
     {
       "kind": "news",
@@ -13748,9 +13904,10 @@
       "source_url": "https://bworldonline.com/spotlight/2026/12/11/800366/fuji-haya-electric-triumphs-at-iiee-2026-showcasing-smart-and-future-ready-power-systems/",
       "period": "2026-12-11T07:00:39+00:00",
       "published_at": "2026-12-11T07:00:39+00:00",
-      "category": "economy",
-      "basis": "Publisher headline only. Open the original article for reporting and context.",
+      "category": "energy",
+      "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
       "source_name": "BusinessWorld headlines",
+      "publisher": "BusinessWorld",
       "checked_at": "2026-12-11T20:25:34Z"
     },
     {
@@ -13761,8 +13918,9 @@
       "period": "2026-12-11T06:55:49+00:00",
       "published_at": "2026-12-11T06:55:49+00:00",
       "category": "economy",
-      "basis": "Publisher headline only. Open the original article for reporting and context.",
+      "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
       "source_name": "BusinessWorld headlines",
+      "publisher": "BusinessWorld",
       "checked_at": "2026-12-11T20:25:34Z"
     },
     {
@@ -13773,8 +13931,9 @@
       "period": "2026-12-11T06:48:07+00:00",
       "published_at": "2026-12-11T06:48:07+00:00",
       "category": "economy",
-      "basis": "Publisher headline only. Open the original article for reporting and context.",
+      "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
       "source_name": "BusinessWorld headlines",
+      "publisher": "BusinessWorld",
       "checked_at": "2026-12-11T20:25:34Z"
     },
     {
@@ -13785,8 +13944,9 @@
       "period": "2026-12-11T06:48:06+00:00",
       "published_at": "2026-12-11T06:48:06+00:00",
       "category": "economy",
-      "basis": "Publisher headline only. Open the original article for reporting and context.",
+      "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
       "source_name": "GMA News headlines",
+      "publisher": "GMA News",
       "checked_at": "2026-12-11T20:25:31Z"
     },
     {
@@ -13797,8 +13957,9 @@
       "period": "2026-12-11T06:27:17+00:00",
       "published_at": "2026-12-11T06:27:17+00:00",
       "category": "energy",
-      "basis": "Publisher headline only. Open the original article for reporting and context.",
+      "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
       "source_name": "BusinessWorld headlines",
+      "publisher": "BusinessWorld",
       "checked_at": "2026-12-11T20:25:34Z"
     },
     {
@@ -13809,8 +13970,9 @@
       "period": "2026-12-11T06:15:13+00:00",
       "published_at": "2026-12-11T06:15:13+00:00",
       "category": "economy",
-      "basis": "Publisher headline only. Open the original article for reporting and context.",
+      "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
       "source_name": "BusinessWorld headlines",
+      "publisher": "BusinessWorld",
       "checked_at": "2026-12-11T20:25:34Z"
     },
     {
@@ -13821,8 +13983,9 @@
       "period": "2026-12-11T05:56:50+00:00",
       "published_at": "2026-12-11T05:56:50+00:00",
       "category": "economy",
-      "basis": "Publisher headline only. Open the original article for reporting and context.",
+      "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
       "source_name": "BusinessWorld headlines",
+      "publisher": "BusinessWorld",
       "checked_at": "2026-12-11T20:25:34Z"
     },
     {
@@ -13833,8 +13996,9 @@
       "period": "2026-12-11T05:40:57+00:00",
       "published_at": "2026-12-11T05:40:57+00:00",
       "category": "energy",
-      "basis": "Publisher headline only. Open the original article for reporting and context.",
+      "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
       "source_name": "GMA News headlines",
+      "publisher": "GMA News",
       "checked_at": "2026-12-11T20:25:31Z"
     },
     {
@@ -13856,9 +14020,10 @@
       "source_url": "https://bworldonline.com/banking-finance/2026/12/11/800316/banko-extends-system-maintenance-until-dec-14/",
       "period": "2026-12-11T05:16:59+00:00",
       "published_at": "2026-12-11T05:16:59+00:00",
-      "category": "economy",
-      "basis": "Publisher headline only. Open the original article for reporting and context.",
+      "category": "banking",
+      "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
       "source_name": "BusinessWorld headlines",
+      "publisher": "BusinessWorld",
       "checked_at": "2026-12-11T20:25:34Z"
     },
     {
@@ -13869,9 +14034,23 @@
       "period": "2026-12-11T05:00:08+00:00",
       "published_at": "2026-12-11T05:00:08+00:00",
       "category": "economy",
-      "basis": "Publisher headline only. Open the original article for reporting and context.",
+      "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
       "source_name": "BusinessWorld headlines",
+      "publisher": "BusinessWorld",
       "checked_at": "2026-12-11T20:25:34Z"
+    },
+    {
+      "kind": "news",
+      "key": "59ad3c1f1a003307e3d7c462d61185134e8c7e4f8f3debca35e5306f15597c13",
+      "title": "Pag-IBIG Multi-Purpose Loan benefits over 3 million members in eleven months, loan releases reach ₱89.68 billion as raffle draws are set to reward borrowers",
+      "source_url": "https://mindanaodailynews.com/pag-ibig-multi-purpose-loan-benefits-over-3-million-members-in-eleven-months-loan-releases-reach-%e2%82%b189-68-billion-as-raffle-draws-are-set-to-reward-borrowers/",
+      "period": "2026-12-11T04:46:50+00:00",
+      "published_at": "2026-12-11T04:46:50+00:00",
+      "category": "economy",
+      "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
+      "source_name": "Mindanao Daily News headlines",
+      "publisher": "Mindanao Daily News",
+      "checked_at": "2026-12-11T21:14:04Z"
     },
     {
       "kind": "news",
@@ -13881,8 +14060,9 @@
       "period": "2026-12-11T04:45:15+00:00",
       "published_at": "2026-12-11T04:45:15+00:00",
       "category": "economy",
-      "basis": "Publisher headline only. Open the original article for reporting and context.",
+      "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
       "source_name": "GMA News headlines",
+      "publisher": "GMA News",
       "checked_at": "2026-12-11T20:25:31Z"
     },
     {
@@ -13893,8 +14073,9 @@
       "period": "2026-12-11T04:33:00+00:00",
       "published_at": "2026-12-11T04:33:00+00:00",
       "category": "energy",
-      "basis": "Publisher headline only. Open the original article for reporting and context.",
+      "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
       "source_name": "Philstar headlines",
+      "publisher": "Philstar",
       "checked_at": "2026-12-11T20:25:32Z"
     },
     {
@@ -13905,8 +14086,9 @@
       "period": "2026-12-11T03:33:15+00:00",
       "published_at": "2026-12-11T03:33:15+00:00",
       "category": "economy",
-      "basis": "Publisher headline only. Open the original article for reporting and context.",
+      "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
       "source_name": "GMA News headlines",
+      "publisher": "GMA News",
       "checked_at": "2026-12-11T20:25:31Z"
     },
     {
@@ -13917,8 +14099,9 @@
       "period": "2026-12-11T03:33:12+00:00",
       "published_at": "2026-12-11T03:33:12+00:00",
       "category": "economy",
-      "basis": "Publisher headline only. Open the original article for reporting and context.",
+      "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
       "source_name": "BusinessWorld headlines",
+      "publisher": "BusinessWorld",
       "checked_at": "2026-12-11T20:25:34Z"
     },
     {
@@ -13929,8 +14112,9 @@
       "period": "2026-12-11T03:28:15+00:00",
       "published_at": "2026-12-11T03:28:15+00:00",
       "category": "economy",
-      "basis": "Publisher headline only. Open the original article for reporting and context.",
+      "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
       "source_name": "BusinessWorld headlines",
+      "publisher": "BusinessWorld",
       "checked_at": "2026-12-11T20:25:34Z"
     },
     {
@@ -13953,8 +14137,9 @@
       "period": "2026-12-11T03:06:03+00:00",
       "published_at": "2026-12-11T03:06:03+00:00",
       "category": "economy",
-      "basis": "Publisher headline only. Open the original article for reporting and context.",
+      "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
       "source_name": "BusinessWorld headlines",
+      "publisher": "BusinessWorld",
       "checked_at": "2026-12-11T20:25:34Z"
     },
     {
@@ -13965,8 +14150,9 @@
       "period": "2026-12-11T02:30:00+00:00",
       "published_at": "2026-12-11T02:30:00+00:00",
       "category": "economy",
-      "basis": "Publisher headline only. Open the original article for reporting and context.",
+      "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
       "source_name": "Inquirer Business headlines",
+      "publisher": "Inquirer Business",
       "checked_at": "2026-12-11T20:25:40Z"
     },
     {
@@ -13977,8 +14163,9 @@
       "period": "2026-12-11T02:28:00+00:00",
       "published_at": "2026-12-11T02:28:00+00:00",
       "category": "economy",
-      "basis": "Publisher headline only. Open the original article for reporting and context.",
+      "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
       "source_name": "Inquirer Business headlines",
+      "publisher": "Inquirer Business",
       "checked_at": "2026-12-11T20:25:40Z"
     },
     {
@@ -13989,8 +14176,9 @@
       "period": "2026-12-11T02:26:00+00:00",
       "published_at": "2026-12-11T02:26:00+00:00",
       "category": "economy",
-      "basis": "Publisher headline only. Open the original article for reporting and context.",
+      "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
       "source_name": "Inquirer Business headlines",
+      "publisher": "Inquirer Business",
       "checked_at": "2026-12-11T20:25:40Z"
     },
     {
@@ -14001,8 +14189,9 @@
       "period": "2026-12-11T02:24:00+00:00",
       "published_at": "2026-12-11T02:24:00+00:00",
       "category": "economy",
-      "basis": "Publisher headline only. Open the original article for reporting and context.",
+      "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
       "source_name": "Inquirer Business headlines",
+      "publisher": "Inquirer Business",
       "checked_at": "2026-12-11T20:25:40Z"
     },
     {
@@ -14013,8 +14202,9 @@
       "period": "2026-12-11T02:22:00+00:00",
       "published_at": "2026-12-11T02:22:00+00:00",
       "category": "economy",
-      "basis": "Publisher headline only. Open the original article for reporting and context.",
+      "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
       "source_name": "Inquirer Business headlines",
+      "publisher": "Inquirer Business",
       "checked_at": "2026-12-11T20:25:40Z"
     },
     {
@@ -14025,8 +14215,9 @@
       "period": "2026-12-11T02:20:00+00:00",
       "published_at": "2026-12-11T02:20:00+00:00",
       "category": "economy",
-      "basis": "Publisher headline only. Open the original article for reporting and context.",
+      "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
       "source_name": "Inquirer Business headlines",
+      "publisher": "Inquirer Business",
       "checked_at": "2026-12-11T20:25:40Z"
     },
     {
@@ -14037,8 +14228,9 @@
       "period": "2026-12-11T02:16:00+00:00",
       "published_at": "2026-12-11T02:16:00+00:00",
       "category": "economy",
-      "basis": "Publisher headline only. Open the original article for reporting and context.",
+      "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
       "source_name": "Inquirer Business headlines",
+      "publisher": "Inquirer Business",
       "checked_at": "2026-12-11T20:25:40Z"
     },
     {
@@ -14048,9 +14240,10 @@
       "source_url": "https://business.inquirer.net/625793/meralco-subsidiary-primed-to-win-in-power-supply-auction",
       "period": "2026-12-11T02:14:00+00:00",
       "published_at": "2026-12-11T02:14:00+00:00",
-      "category": "economy",
-      "basis": "Publisher headline only. Open the original article for reporting and context.",
+      "category": "energy",
+      "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
       "source_name": "Inquirer Business headlines",
+      "publisher": "Inquirer Business",
       "checked_at": "2026-12-11T20:25:40Z"
     },
     {
@@ -14061,8 +14254,9 @@
       "period": "2026-12-11T02:12:00+00:00",
       "published_at": "2026-12-11T02:12:00+00:00",
       "category": "economy",
-      "basis": "Publisher headline only. Open the original article for reporting and context.",
+      "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
       "source_name": "Inquirer Business headlines",
+      "publisher": "Inquirer Business",
       "checked_at": "2026-12-11T20:25:40Z"
     },
     {
@@ -14073,8 +14267,9 @@
       "period": "2026-12-11T02:10:00+00:00",
       "published_at": "2026-12-11T02:10:00+00:00",
       "category": "economy",
-      "basis": "Publisher headline only. Open the original article for reporting and context.",
+      "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
       "source_name": "Inquirer Business headlines",
+      "publisher": "Inquirer Business",
       "checked_at": "2026-12-11T20:25:40Z"
     },
     {
@@ -14085,8 +14280,9 @@
       "period": "2026-12-11T02:05:21+00:00",
       "published_at": "2026-12-11T02:05:21+00:00",
       "category": "economy",
-      "basis": "Publisher headline only. Open the original article for reporting and context.",
+      "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
       "source_name": "BusinessWorld headlines",
+      "publisher": "BusinessWorld",
       "checked_at": "2026-12-11T20:25:34Z"
     },
     {
@@ -14097,8 +14293,9 @@
       "period": "2026-12-11T02:01:28+00:00",
       "published_at": "2026-12-11T02:01:28+00:00",
       "category": "energy",
-      "basis": "Publisher headline only. Open the original article for reporting and context.",
+      "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
       "source_name": "GMA News headlines",
+      "publisher": "GMA News",
       "checked_at": "2026-12-11T20:25:31Z"
     },
     {
@@ -14121,8 +14318,9 @@
       "period": "2026-12-11T01:54:22+00:00",
       "published_at": "2026-12-11T01:54:22+00:00",
       "category": "economy",
-      "basis": "Publisher headline only. Open the original article for reporting and context.",
+      "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
       "source_name": "BusinessWorld headlines",
+      "publisher": "BusinessWorld",
       "checked_at": "2026-12-11T20:25:34Z"
     },
     {
@@ -14132,9 +14330,10 @@
       "source_url": "https://business.inquirer.net/625778/globe-taps-p5-b-loan-from-bank-of-china",
       "period": "2026-12-11T01:48:00+00:00",
       "published_at": "2026-12-11T01:48:00+00:00",
-      "category": "economy",
-      "basis": "Publisher headline only. Open the original article for reporting and context.",
+      "category": "banking",
+      "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
       "source_name": "Inquirer Business headlines",
+      "publisher": "Inquirer Business",
       "checked_at": "2026-12-11T20:25:40Z"
     },
     {
@@ -14145,8 +14344,9 @@
       "period": "2026-12-11T01:46:00+00:00",
       "published_at": "2026-12-11T01:46:00+00:00",
       "category": "economy",
-      "basis": "Publisher headline only. Open the original article for reporting and context.",
+      "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
       "source_name": "Inquirer Business headlines",
+      "publisher": "Inquirer Business",
       "checked_at": "2026-12-11T20:25:40Z"
     },
     {
@@ -14157,8 +14357,9 @@
       "period": "2026-12-11T01:44:00+00:00",
       "published_at": "2026-12-11T01:44:00+00:00",
       "category": "economy",
-      "basis": "Publisher headline only. Open the original article for reporting and context.",
+      "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
       "source_name": "Inquirer Business headlines",
+      "publisher": "Inquirer Business",
       "checked_at": "2026-12-11T20:25:40Z"
     },
     {
@@ -14169,8 +14370,9 @@
       "period": "2026-12-11T01:42:00+00:00",
       "published_at": "2026-12-11T01:42:00+00:00",
       "category": "economy",
-      "basis": "Publisher headline only. Open the original article for reporting and context.",
+      "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
       "source_name": "Inquirer Business headlines",
+      "publisher": "Inquirer Business",
       "checked_at": "2026-12-11T20:25:40Z"
     },
     {
@@ -14181,8 +14383,9 @@
       "period": "2026-12-11T01:40:00+00:00",
       "published_at": "2026-12-11T01:40:00+00:00",
       "category": "economy",
-      "basis": "Publisher headline only. Open the original article for reporting and context.",
+      "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
       "source_name": "Inquirer Business headlines",
+      "publisher": "Inquirer Business",
       "checked_at": "2026-12-11T20:25:40Z"
     },
     {
@@ -14193,8 +14396,9 @@
       "period": "2026-12-11T01:36:00+00:00",
       "published_at": "2026-12-11T01:36:00+00:00",
       "category": "economy",
-      "basis": "Publisher headline only. Open the original article for reporting and context.",
+      "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
       "source_name": "Inquirer Business headlines",
+      "publisher": "Inquirer Business",
       "checked_at": "2026-12-11T20:25:40Z"
     },
     {
@@ -14205,8 +14409,9 @@
       "period": "2026-12-11T01:34:00+00:00",
       "published_at": "2026-12-11T01:34:00+00:00",
       "category": "economy",
-      "basis": "Publisher headline only. Open the original article for reporting and context.",
+      "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
       "source_name": "Inquirer Business headlines",
+      "publisher": "Inquirer Business",
       "checked_at": "2026-12-11T20:25:40Z"
     },
     {
@@ -14217,8 +14422,9 @@
       "period": "2026-12-11T01:32:00+00:00",
       "published_at": "2026-12-11T01:32:00+00:00",
       "category": "economy",
-      "basis": "Publisher headline only. Open the original article for reporting and context.",
+      "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
       "source_name": "Inquirer Business headlines",
+      "publisher": "Inquirer Business",
       "checked_at": "2026-12-11T20:25:40Z"
     },
     {
@@ -14229,8 +14435,9 @@
       "period": "2026-12-11T01:30:32+00:00",
       "published_at": "2026-12-11T01:30:32+00:00",
       "category": "economy",
-      "basis": "Publisher headline only. Open the original article for reporting and context.",
+      "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
       "source_name": "Inquirer Business headlines",
+      "publisher": "Inquirer Business",
       "checked_at": "2026-12-11T20:25:40Z"
     },
     {
@@ -14240,9 +14447,10 @@
       "source_url": "https://bworldonline.com/world/2026/12/11/800293/israels-eisenkot-ousts-netanyahu-takes-power-with-fragile-new-government/",
       "period": "2026-12-11T01:01:42+00:00",
       "published_at": "2026-12-11T01:01:42+00:00",
-      "category": "economy",
-      "basis": "Publisher headline only. Open the original article for reporting and context.",
+      "category": "energy",
+      "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
       "source_name": "BusinessWorld headlines",
+      "publisher": "BusinessWorld",
       "checked_at": "2026-12-11T20:25:34Z"
     },
     {
@@ -14253,8 +14461,9 @@
       "period": "2026-12-11T00:52:39+00:00",
       "published_at": "2026-12-11T00:52:39+00:00",
       "category": "economy",
-      "basis": "Publisher headline only. Open the original article for reporting and context.",
+      "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
       "source_name": "BusinessWorld headlines",
+      "publisher": "BusinessWorld",
       "checked_at": "2026-12-11T20:25:34Z"
     },
     {
@@ -14265,8 +14474,9 @@
       "period": "2026-12-11T00:51:00+00:00",
       "published_at": "2026-12-11T00:51:00+00:00",
       "category": "economy",
-      "basis": "Publisher headline only. Open the original article for reporting and context.",
+      "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
       "source_name": "BusinessWorld headlines",
+      "publisher": "BusinessWorld",
       "checked_at": "2026-12-11T20:25:34Z"
     },
     {
@@ -14301,8 +14511,9 @@
       "period": "2026-12-10T23:00:00+00:00",
       "published_at": "2026-12-10T23:00:00+00:00",
       "category": "economy",
-      "basis": "Publisher headline only. Open the original article for reporting and context.",
+      "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
       "source_name": "Philstar headlines",
+      "publisher": "Philstar",
       "checked_at": "2026-12-11T20:25:32Z"
     },
     {
@@ -14312,9 +14523,10 @@
       "source_url": "https://business.inquirer.net/625748/bsp-looks-into-bpi-direct-banko-complaints",
       "period": "2026-12-10T19:06:53+00:00",
       "published_at": "2026-12-10T19:06:53+00:00",
-      "category": "economy",
-      "basis": "Publisher headline only. Open the original article for reporting and context.",
+      "category": "banking",
+      "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
       "source_name": "Inquirer Business headlines",
+      "publisher": "Inquirer Business",
       "checked_at": "2026-12-11T20:25:40Z"
     },
     {
@@ -14325,8 +14537,9 @@
       "period": "2026-12-10T17:17:30+00:00",
       "published_at": "2026-12-10T17:17:30+00:00",
       "category": "economy",
-      "basis": "Publisher headline only. Open the original article for reporting and context.",
+      "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
       "source_name": "GMA News headlines",
+      "publisher": "GMA News",
       "checked_at": "2026-12-11T20:25:31Z"
     },
     {
@@ -14337,8 +14550,9 @@
       "period": "2026-12-10T16:32:10+00:00",
       "published_at": "2026-12-10T16:32:10+00:00",
       "category": "economy",
-      "basis": "Publisher headline only. Open the original article for reporting and context.",
+      "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
       "source_name": "GMA News headlines",
+      "publisher": "GMA News",
       "checked_at": "2026-12-11T20:25:31Z"
     },
     {
@@ -14360,9 +14574,10 @@
       "source_url": "https://www.gmanetwork.com/news/money/companies/1012280/bsp-coordinating-with-bpi-banko-to-address-customer-concerns/story/",
       "period": "2026-12-10T16:06:43+00:00",
       "published_at": "2026-12-10T16:06:43+00:00",
-      "category": "economy",
-      "basis": "Publisher headline only. Open the original article for reporting and context.",
+      "category": "banking",
+      "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
       "source_name": "GMA News headlines",
+      "publisher": "GMA News",
       "checked_at": "2026-12-11T20:25:31Z"
     },
     {
@@ -14385,8 +14600,9 @@
       "period": "2026-12-10T16:00:00+00:00",
       "published_at": "2026-12-10T16:00:00+00:00",
       "category": "economy",
-      "basis": "Publisher headline only. Open the original article for reporting and context.",
+      "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
       "source_name": "Philstar headlines",
+      "publisher": "Philstar",
       "checked_at": "2026-12-11T20:25:32Z"
     },
     {
@@ -14397,8 +14613,9 @@
       "period": "2026-12-10T16:00:00+00:00",
       "published_at": "2026-12-10T16:00:00+00:00",
       "category": "economy",
-      "basis": "Publisher headline only. Open the original article for reporting and context.",
+      "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
       "source_name": "Philstar headlines",
+      "publisher": "Philstar",
       "checked_at": "2026-12-11T20:25:32Z"
     },
     {
@@ -14409,8 +14626,9 @@
       "period": "2026-12-10T16:00:00+00:00",
       "published_at": "2026-12-10T16:00:00+00:00",
       "category": "economy",
-      "basis": "Publisher headline only. Open the original article for reporting and context.",
+      "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
       "source_name": "Philstar headlines",
+      "publisher": "Philstar",
       "checked_at": "2026-12-11T20:25:32Z"
     },
     {
@@ -14421,8 +14639,9 @@
       "period": "2026-12-10T16:00:00+00:00",
       "published_at": "2026-12-10T16:00:00+00:00",
       "category": "economy",
-      "basis": "Publisher headline only. Open the original article for reporting and context.",
+      "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
       "source_name": "Philstar headlines",
+      "publisher": "Philstar",
       "checked_at": "2026-12-11T20:25:32Z"
     },
     {
@@ -14433,8 +14652,9 @@
       "period": "2026-12-10T16:00:00+00:00",
       "published_at": "2026-12-10T16:00:00+00:00",
       "category": "economy",
-      "basis": "Publisher headline only. Open the original article for reporting and context.",
+      "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
       "source_name": "Philstar headlines",
+      "publisher": "Philstar",
       "checked_at": "2026-12-11T20:25:32Z"
     },
     {
@@ -14445,8 +14665,9 @@
       "period": "2026-12-10T16:00:00+00:00",
       "published_at": "2026-12-10T16:00:00+00:00",
       "category": "economy",
-      "basis": "Publisher headline only. Open the original article for reporting and context.",
+      "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
       "source_name": "Philstar headlines",
+      "publisher": "Philstar",
       "checked_at": "2026-12-11T20:25:32Z"
     },
     {
@@ -14457,8 +14678,9 @@
       "period": "2026-12-10T16:00:00+00:00",
       "published_at": "2026-12-10T16:00:00+00:00",
       "category": "economy",
-      "basis": "Publisher headline only. Open the original article for reporting and context.",
+      "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
       "source_name": "Philstar headlines",
+      "publisher": "Philstar",
       "checked_at": "2026-12-11T20:25:32Z"
     },
     {
@@ -14469,9 +14691,66 @@
       "period": "2026-12-10T16:00:00+00:00",
       "published_at": "2026-12-10T16:00:00+00:00",
       "category": "economy",
-      "basis": "Publisher headline only. Open the original article for reporting and context.",
+      "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
       "source_name": "Philstar headlines",
+      "publisher": "Philstar",
       "checked_at": "2026-12-11T20:25:32Z"
+    },
+    {
+      "kind": "news",
+      "key": "99c510c563d6429bc9a67257e1fe59d0cc5ad890c3820d1626c460ae66927fff",
+      "title": "Stock indices as of",
+      "source_url": "https://www.manilatimes.net/2026/12/11/business/stock-watch/stock-indices-as-of-december-11-2026/2488360",
+      "period": "2026-12-10T16:00:00+00:00",
+      "published_at": "2026-12-10T16:00:00+00:00",
+      "category": "economy",
+      "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
+      "publication_precision": "day",
+      "source_name": "The Manila Times headlines",
+      "publisher": "The Manila Times",
+      "checked_at": "2026-12-11T21:14:01Z"
+    },
+    {
+      "kind": "news",
+      "key": "2d2e30870034aff7d96ed0e98b4e4050056400e59c0dde3814d06bd7b979d6d5",
+      "title": "Diesel, kerosene prices may drop by over ₱3 per liter next week",
+      "source_url": "https://www.dzrh.com.ph/post/diesel-kerosene-prices-may-drop-by-over-peso3-per-liter-next-week",
+      "period": "2026-12-10T16:00:00+00:00",
+      "published_at": "2026-12-10T16:00:00+00:00",
+      "category": "energy",
+      "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
+      "publication_precision": "day",
+      "source_name": "DZRH headlines",
+      "publisher": "DZRH",
+      "checked_at": "2026-12-11T21:14:02Z"
+    },
+    {
+      "kind": "news",
+      "key": "22e5f61f21ed362c43dd4dbdf568b0b6cd485873b07f706a7fdab0673cfe4e51",
+      "title": "Philippine peso hits all-time intraday low of ₱64.25",
+      "source_url": "https://www.dzrh.com.ph/post/philippine-peso-hits-all-time-intraday-low-of-peso6425",
+      "period": "2026-12-10T16:00:00+00:00",
+      "published_at": "2026-12-10T16:00:00+00:00",
+      "category": "economy",
+      "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
+      "publication_precision": "day",
+      "source_name": "DZRH headlines",
+      "publisher": "DZRH",
+      "checked_at": "2026-12-11T21:14:02Z"
+    },
+    {
+      "kind": "news",
+      "key": "c4f5f37e6040b017c812da9664806e147104571ee34e806da95bd51ebfffd13b",
+      "title": "Marcos tells Congress to ensure proper use of 2027 budget",
+      "source_url": "https://www.dzrh.com.ph/post/marcos-tells-congress-to-ensure-proper-use-of-2027-budget",
+      "period": "2026-12-10T16:00:00+00:00",
+      "published_at": "2026-12-10T16:00:00+00:00",
+      "category": "budget",
+      "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
+      "publication_precision": "day",
+      "source_name": "DZRH headlines",
+      "publisher": "DZRH",
+      "checked_at": "2026-12-11T21:14:02Z"
     },
     {
       "kind": "news",
@@ -14481,8 +14760,9 @@
       "period": "2026-12-10T13:54:55+00:00",
       "published_at": "2026-12-10T13:54:55+00:00",
       "category": "economy",
-      "basis": "Publisher headline only. Open the original article for reporting and context.",
+      "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
       "source_name": "GMA News headlines",
+      "publisher": "GMA News",
       "checked_at": "2026-12-11T20:25:31Z"
     },
     {
@@ -14505,8 +14785,9 @@
       "period": "2026-12-10T11:34:17+00:00",
       "published_at": "2026-12-10T11:34:17+00:00",
       "category": "economy",
-      "basis": "Publisher headline only. Open the original article for reporting and context.",
+      "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
       "source_name": "GMA News headlines",
+      "publisher": "GMA News",
       "checked_at": "2026-12-11T20:25:31Z"
     },
     {
@@ -14544,6 +14825,19 @@
       "basis": "Publisher headline only. Open the original article for reporting and context.",
       "source_name": "GMA Companies headlines",
       "checked_at": "2026-12-11T20:48:01Z"
+    },
+    {
+      "kind": "news",
+      "key": "0b231d589c8c4a22663d5d9875a52662ae0b6017390d1ee4187adcca112ded9e",
+      "title": "CDA, Al-Amanah Islamic Bank Forge Partnership to Expand Financial Inclusion and Financing Opportunities for Cooperatives",
+      "source_url": "https://mindanaodailynews.com/cda-al-amanah-islamic-bank-forge-partnership-to-expand-financial-inclusion-and-financing-opportunities-for-cooperatives/",
+      "period": "2026-12-10T08:35:43+00:00",
+      "published_at": "2026-12-10T08:35:43+00:00",
+      "category": "banking",
+      "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
+      "source_name": "Mindanao Daily News headlines",
+      "publisher": "Mindanao Daily News",
+      "checked_at": "2026-12-11T21:14:04Z"
     },
     {
       "kind": "news",
@@ -14640,6 +14934,20 @@
       "basis": "Publisher headline only. Open the original article for reporting and context.",
       "source_name": "GMA Companies headlines",
       "checked_at": "2026-12-11T20:48:01Z"
+    },
+    {
+      "kind": "news",
+      "key": "3981c945f961ff2040d353eca5f41d83230a8eb2e2c6271eac2864a6d146136d",
+      "title": "Hybrid Electric Road Train Rolled Out In Cotabato",
+      "source_url": "https://www.onenews.ph/articles/hybrid-electric-road-train-rolled-out-in-cotabato",
+      "period": "2026-11-28T16:00:00+00:00",
+      "published_at": "2026-11-28T16:00:00+00:00",
+      "category": "energy",
+      "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
+      "publication_precision": "day",
+      "source_name": "One News headlines",
+      "publisher": "One News",
+      "checked_at": "2026-12-11T21:14:02Z"
     },
     {
       "kind": "news",
@@ -14880,6 +15188,227 @@
       "category": "fuel",
       "basis": "Source headline; follow original for full context. Forecasts are not implemented price changes.",
       "checked_at": "2026-12-11T19:34:31Z"
+    },
+    {
+      "kind": "news",
+      "key": "0b0d9a6a99e4a7f0e8281a3d4c5a105de6be73b73cf944687caab959ea1f60d5",
+      "title": "How do you bring P125 M cold cash out of the bank?",
+      "source_url": "https://verafiles.org/articles/how-do-you-bring-p125-m-out-of-the-bank",
+      "period": null,
+      "published_at": null,
+      "category": "banking",
+      "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
+      "source_name": "VERA Files headlines",
+      "publisher": "VERA Files",
+      "checked_at": "2026-12-11T21:13:59Z"
+    },
+    {
+      "kind": "news",
+      "key": "de31986d0e99f1c3c89cd06abdb3f25cef20c3a9e940f42c9fc060a23158d9e8",
+      "title": "Bicam works weekend to finalize 2027 budget",
+      "source_url": "https://www.manilatimes.net/2026/12/12/news/national/bicam-works-weekend-to-finalize-2027-budget/2488668",
+      "period": null,
+      "published_at": null,
+      "category": "budget",
+      "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
+      "source_name": "The Manila Times headlines",
+      "publisher": "The Manila Times",
+      "checked_at": "2026-12-11T21:14:01Z"
+    },
+    {
+      "kind": "news",
+      "key": "bde549e1dbb041aed3c86de5b15e0f30a6b9b4fed082ce4a66d8d61e817b881d",
+      "title": "Pag-IBIG loans hit record P89.68B",
+      "source_url": "https://www.manilatimes.net/2026/12/12/news/national/pag-ibig-loans-hit-record-p8968b/2488655",
+      "period": null,
+      "published_at": null,
+      "category": "economy",
+      "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
+      "source_name": "The Manila Times headlines",
+      "publisher": "The Manila Times",
+      "checked_at": "2026-12-11T21:14:01Z"
+    },
+    {
+      "kind": "news",
+      "key": "2a626a768fc0372caab9af4280e4800fde584581d2972184c412c0053b62e4eb",
+      "title": "New electric bus system proposed in Iloilo City",
+      "source_url": "https://www.manilatimes.net/2026/12/12/regions/new-electric-bus-system-proposed-in-iloilo-city/2488688",
+      "period": null,
+      "published_at": null,
+      "category": "energy",
+      "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
+      "source_name": "The Manila Times headlines",
+      "publisher": "The Manila Times",
+      "checked_at": "2026-12-11T21:14:01Z"
+    },
+    {
+      "kind": "news",
+      "key": "0d6251a89e8f26ce8ed257e9a4022c82d70e804515f247ef9237faec6b44cc9f",
+      "title": "Mandaue passes P5B budget on 2nd reading",
+      "source_url": "https://www.manilatimes.net/2026/12/12/regions/mandaue-passes-p5b-budget-on-2nd-reading/2488686",
+      "period": null,
+      "published_at": null,
+      "category": "budget",
+      "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
+      "source_name": "The Manila Times headlines",
+      "publisher": "The Manila Times",
+      "checked_at": "2026-12-11T21:14:01Z"
+    },
+    {
+      "kind": "news",
+      "key": "e699bbe622aa08bf8a3a0990019da95c640412555ad451753b1e1375420bcda2",
+      "title": "USDA says PH imported rice may hit 6MMT",
+      "source_url": "https://www.manilatimes.net/2026/12/12/business/top-business/usda-says-ph-imported-rice-may-hit-6mmt/2488737",
+      "period": null,
+      "published_at": null,
+      "category": "economy",
+      "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
+      "source_name": "The Manila Times headlines",
+      "publisher": "The Manila Times",
+      "checked_at": "2026-12-11T21:14:01Z"
+    },
+    {
+      "kind": "news",
+      "key": "f966b37c26556d75052eec48a6020f1954668c6b10aec9adcfa2e2b5c9a96622",
+      "title": "Peso snaps two-day gains; PSEi ends lower",
+      "source_url": "https://www.manilatimes.net/2026/12/12/business/top-business/peso-snaps-two-day-gains-psei-ends-lower/2488736",
+      "period": null,
+      "published_at": null,
+      "category": "economy",
+      "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
+      "source_name": "The Manila Times headlines",
+      "publisher": "The Manila Times",
+      "checked_at": "2026-12-11T21:14:01Z"
+    },
+    {
+      "kind": "news",
+      "key": "272a9fd39604e08f63ec2cfb0cfbdb199980f3ebe8e69a7a845be24c06069235",
+      "title": "Clark Aviation Capital is a global investment destination",
+      "source_url": "https://www.manilatimes.net/2026/12/11/supplements/clark-aviation-capital-is-a-global-investment-destination/2487967",
+      "period": null,
+      "published_at": null,
+      "category": "economy",
+      "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
+      "source_name": "The Manila Times headlines",
+      "publisher": "The Manila Times",
+      "checked_at": "2026-12-11T21:14:01Z"
+    },
+    {
+      "kind": "news",
+      "key": "7fb8626684a3b4bbd9dd41e26c8b259636b3507168676321ec141f12790c7eba",
+      "title": "PhilHealth, SSS, Pag-IBIG Fund unite to simplify services",
+      "source_url": "https://www.manilatimes.net/2026/12/12/tmt-newswire/philhealth-sss-pag-ibig-fund-unite-to-simplify-services/2488432",
+      "period": null,
+      "published_at": null,
+      "category": "economy",
+      "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
+      "source_name": "The Manila Times headlines",
+      "publisher": "The Manila Times",
+      "checked_at": "2026-12-11T21:14:01Z"
+    },
+    {
+      "kind": "news",
+      "key": "99c510c563d6429bc9a67257e1fe59d0cc5ad890c3820d1626c460ae66927fff",
+      "title": "Stock indices as of December 11, 2026",
+      "source_url": "https://www.manilatimes.net/2026/12/11/business/stock-watch/stock-indices-as-of-december-11-2026/2488360",
+      "period": null,
+      "published_at": null,
+      "category": "economy",
+      "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
+      "source_name": "The Manila Times headlines",
+      "publisher": "The Manila Times",
+      "checked_at": "2026-12-11T21:14:01Z"
+    },
+    {
+      "kind": "news",
+      "key": "981322f0b49b1f0a39b4e4edce53b1a0f815c693c4a2dd1acf84e726545b5ccf",
+      "title": "Can smartphones power PH’s digital future?",
+      "source_url": "https://www.manilatimes.net/2026/12/06/business/sunday-business-it/can-smartphones-power-phs-digital-future/2484201",
+      "period": null,
+      "published_at": null,
+      "category": "energy",
+      "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
+      "source_name": "The Manila Times headlines",
+      "publisher": "The Manila Times",
+      "checked_at": "2026-12-11T21:14:01Z"
+    },
+    {
+      "kind": "news",
+      "key": "49264ad0f5337c83b76ee1d2d4f28b1605da0dfb860b77ac547468015118a324",
+      "title": "45 Business, Civic Groups Call For Open Budget Bicam",
+      "source_url": "https://www.onenews.ph/articles/45-business-civic-groups-call-for-open-budget-bicam",
+      "period": null,
+      "published_at": null,
+      "category": "budget",
+      "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
+      "source_name": "One News headlines",
+      "publisher": "One News",
+      "checked_at": "2026-12-11T21:14:02Z"
+    },
+    {
+      "kind": "news",
+      "key": "f08603880b0a1d60643766cd82c1351be3c79929dfa51b072e46d74576dcead0",
+      "title": "Maya Champions Safer Digital Finance This Holiday Season",
+      "source_url": "https://www.onenews.ph/articles/maya-champions-safer-digital-finance-this-holiday-season",
+      "period": null,
+      "published_at": null,
+      "category": "economy",
+      "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
+      "source_name": "One News headlines",
+      "publisher": "One News",
+      "checked_at": "2026-12-11T21:14:02Z"
+    },
+    {
+      "kind": "news",
+      "key": "3981c945f961ff2040d353eca5f41d83230a8eb2e2c6271eac2864a6d146136d",
+      "title": "Hybrid Electric Road Train Rolled Out In Cotabato November 29, 2026 EJ Macababbad",
+      "source_url": "https://www.onenews.ph/articles/hybrid-electric-road-train-rolled-out-in-cotabato",
+      "period": null,
+      "published_at": null,
+      "category": "energy",
+      "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
+      "source_name": "One News headlines",
+      "publisher": "One News",
+      "checked_at": "2026-12-11T21:14:02Z"
+    },
+    {
+      "kind": "news",
+      "key": "26ad906acf382fa69c23c2036bb6636b35a672e3f9ae3cee8fec9abc78a09629",
+      "title": "Maligcong Rice Terraces Declared National Cultural Treasure",
+      "source_url": "https://www.onenews.ph/articles/maligcong-rice-terraces-declared-national-cultural-treasure",
+      "period": null,
+      "published_at": null,
+      "category": "economy",
+      "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
+      "source_name": "One News headlines",
+      "publisher": "One News",
+      "checked_at": "2026-12-11T21:14:02Z"
+    },
+    {
+      "kind": "news",
+      "key": "af24641cb79d7dc4879b91514ae62fa5b2a9bf0ba7b86d3364a270efeede6407",
+      "title": "Small LPG retailers troop to Comelec, seek disqualification of LPGMA Party-list",
+      "source_url": "https://www.dzrh.com.ph/post/small-lpg-retailers-troop-to-comelec-seek-disqualification-of-lpgma-party-list",
+      "period": null,
+      "published_at": null,
+      "category": "energy",
+      "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
+      "source_name": "DZRH headlines",
+      "publisher": "DZRH",
+      "checked_at": "2026-12-11T21:14:02Z"
+    },
+    {
+      "kind": "news",
+      "key": "bbfe5effb3ecef7de5365ed704a3f42d82b32835af770bc59fa2af4bf5d8c9c5",
+      "title": "Paraguay races to restore services after storm leaves thousands without power",
+      "source_url": "https://www.dzrh.com.ph/post/paraguay-races-to-restore-services-after-storm-leaves-thousands-without-power",
+      "period": null,
+      "published_at": null,
+      "category": "energy",
+      "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
+      "source_name": "DZRH headlines",
+      "publisher": "DZRH",
+      "checked_at": "2026-12-11T21:14:02Z"
     }
   ],
   "sources": [
@@ -14920,6 +15449,18 @@
       "next_check_at": "2026-12-12T19:34:15Z"
     },
     {
+      "fingerprint": "71aece88c92da719cc15696a9807f6f72f2d6820ac8f1007ec21cef559148bd6",
+      "name": "BusinessMirror headlines",
+      "url": "https://businessmirror.com.ph/feed/",
+      "cadence": "daily",
+      "status": "failed",
+      "message": "HTTPStatusError: Client error '403 Forbidden' for url 'https://businessmirror.com.ph/feed/'",
+      "sha256": null,
+      "cached": 1,
+      "checked_at": "2026-12-11T21:14:03Z",
+      "next_check_at": "2026-12-12T21:14:03Z"
+    },
+    {
       "fingerprint": "a5549a0d374e226ffe06c71463f2fa926efbd0de023a6f36af236e6fd77edd64",
       "name": "BusinessWorld headlines",
       "url": "https://bworldonline.com/feed/",
@@ -14930,6 +15471,18 @@
       "cached": 1,
       "checked_at": "2026-12-11T20:25:34Z",
       "next_check_at": "2026-12-12T20:25:34Z"
+    },
+    {
+      "fingerprint": "d2651c4efe1a6ecc02a2e8616b9ca5b85e02910a7d41568e440630b029558b32",
+      "name": "DZRH headlines",
+      "url": "https://www.dzrh.com.ph/",
+      "cadence": "daily",
+      "status": "ok",
+      "message": null,
+      "sha256": "ee25a5cd58c5498363d633cbad60cbe27bf9106c185f35053f0c18df8a25711b",
+      "cached": 1,
+      "checked_at": "2026-12-11T21:14:02Z",
+      "next_check_at": "2026-12-12T21:14:02Z"
     },
     {
       "fingerprint": "82a9a1fc5c65e92ee57ad170faeb329cf4989dd1f780980c9428ddd1932db901",
@@ -15004,6 +15557,78 @@
       "next_check_at": "2026-12-12T20:25:40Z"
     },
     {
+      "fingerprint": "5c7205301c6438189516c0d5fbd327a5cd8fcc2ce971be9d024358ab06a9af34",
+      "name": "Manila Bulletin feed",
+      "url": "https://mb.com.ph/rss/articles",
+      "cadence": "daily",
+      "status": "ok",
+      "message": null,
+      "sha256": "07b8da46725f80f5785b9a9ffbcc92cb6010a9f7fc76faee660b78a227533477",
+      "cached": 1,
+      "checked_at": "2026-12-11T21:14:01Z",
+      "next_check_at": "2026-12-12T21:14:01Z"
+    },
+    {
+      "fingerprint": "faa1ccd75e0e47bfaba3f147ff9c181d24abcdb83d9e2a179492c415bbb38bdc",
+      "name": "Manila Bulletin headlines",
+      "url": "https://mb.com.ph/rss",
+      "cadence": "daily",
+      "status": "ok",
+      "message": null,
+      "sha256": "8593cc8c16ace74df2e9bf87231e67472d99c49baa647afc462f1cec0024363b",
+      "cached": 1,
+      "checked_at": "2026-12-11T21:14:00Z",
+      "next_check_at": "2026-12-12T21:14:00Z"
+    },
+    {
+      "fingerprint": "8334683280e48fe1d3fc890ff4932ceee527ff9a43fdb901d6463edef5f5a44b",
+      "name": "Mindanao Daily News headlines",
+      "url": "https://mindanaodailynews.com/feed/",
+      "cadence": "daily",
+      "status": "ok",
+      "message": null,
+      "sha256": "510cfc93562684a4d80e7928a0ff205719f98d6cbf56895b41ea79c4a4238513",
+      "cached": 1,
+      "checked_at": "2026-12-11T21:14:04Z",
+      "next_check_at": "2026-12-12T21:14:04Z"
+    },
+    {
+      "fingerprint": "2e564caaaae008c016d214e6cd158308cc0896b9597b99be4528552dff647495",
+      "name": "Mindanao Times headlines",
+      "url": "https://www.mindanaotimes.com.ph/feed/",
+      "cadence": "daily",
+      "status": "ok",
+      "message": null,
+      "sha256": "3d8e44d5db8b79669c0ddfa475f09023333ceb5d35b664976a5b44de214df3d9",
+      "cached": 1,
+      "checked_at": "2026-12-11T21:14:03Z",
+      "next_check_at": "2026-12-12T21:14:03Z"
+    },
+    {
+      "fingerprint": "c1f795bec694fe146f063dfea3ece616df5a482b4ca32169e53424f200aa58f3",
+      "name": "One News headlines",
+      "url": "https://www.onenews.ph/",
+      "cadence": "daily",
+      "status": "ok",
+      "message": null,
+      "sha256": "1914149358eed2c805c4711829aa67910e4a8b4fb7fcbc764fdde7f325c425e5",
+      "cached": 1,
+      "checked_at": "2026-12-11T21:14:02Z",
+      "next_check_at": "2026-12-12T21:14:02Z"
+    },
+    {
+      "fingerprint": "eb394274fd95ffc227d7c1c21f0c03c5c7c594f147a372a85284576f7162c8bd",
+      "name": "Panay News headlines",
+      "url": "https://www.panaynews.net/",
+      "cadence": "daily",
+      "status": "failed",
+      "message": "ValueError: Publisher redirect outside approved HTTPS sources",
+      "sha256": null,
+      "cached": 1,
+      "checked_at": "2026-12-11T21:14:03Z",
+      "next_check_at": "2026-12-12T21:14:03Z"
+    },
+    {
       "fingerprint": "32994f6197da51557ef184c8a81d6827ea38ab938a9da85cb18ca8f730bef8fc",
       "name": "Philstar fuel report 3",
       "url": "https://www.philstar.com/business/2026/12/11/2576135/diesel-kerosene-prices-may-drop-p390-next-week",
@@ -15026,6 +15651,42 @@
       "cached": 1,
       "checked_at": "2026-12-11T20:25:32Z",
       "next_check_at": "2026-12-12T20:25:32Z"
+    },
+    {
+      "fingerprint": "3bab35f42ab7e14d01d224330ec3102aec29bc46b5e82cadeb3c0a51b027c804",
+      "name": "Rappler headlines",
+      "url": "https://www.rappler.com/feed/",
+      "cadence": "daily",
+      "status": "ok",
+      "message": null,
+      "sha256": "a6fd4eb9fe8af18dc6081661ba8ad1db52f5a7867fd80d6c42654a6dccc5be2c",
+      "cached": 1,
+      "checked_at": "2026-12-11T21:13:59Z",
+      "next_check_at": "2026-12-12T21:13:59Z"
+    },
+    {
+      "fingerprint": "c41c3f89854e495e119c74cb197806e19033beb0b29081d2e17c3174a729100a",
+      "name": "The Manila Times headlines",
+      "url": "https://www.manilatimes.net/",
+      "cadence": "daily",
+      "status": "ok",
+      "message": null,
+      "sha256": "f5c8b4aff8e8a37ed16a7b4a1fa0ba8e4ab6c6eeb2ff65e8f12e90670db005f2",
+      "cached": 1,
+      "checked_at": "2026-12-11T21:14:01Z",
+      "next_check_at": "2026-12-12T21:14:01Z"
+    },
+    {
+      "fingerprint": "c70616df8db54d8da3e88db6bff5eddeedccd40c903914c41ff2d998f6b09314",
+      "name": "VERA Files headlines",
+      "url": "https://verafiles.org/",
+      "cadence": "daily",
+      "status": "ok",
+      "message": null,
+      "sha256": "6cc169f1323dbb32a95d2f996674270ed9b44c92f6f004de4e1e401faed6ef4a",
+      "cached": 1,
+      "checked_at": "2026-12-11T21:13:59Z",
+      "next_check_at": "2026-12-12T21:13:59Z"
     },
     {
       "fingerprint": "1541e0692ed3cbfe7e5a49590ea4e952adfc0f059b1d34ce3735047d6bd8ac11",
@@ -15653,12 +16314,13 @@
     }
   ],
   "limitations": [
-    "Senate, ABS-CBN and Maya source access restricted",
+    "Senate, ABS-CBN, BusinessMirror, Panay News and Maya source access restricted or unavailable",
     "Pag-IBIG circular challenge; reviewed calculator assumption labelled",
     "Not every bank product, wallet channel or perk is verified",
     "No confirmed three-product news fuel adjustment passed the current checks",
     "Budget stages and source periods are distinct",
     "Reference FX excludes retail fees",
+    "Some institution sites restrict images; unavailable logos retain labelled initials",
     "Local automation requires device and Codex availability"
   ]
 }

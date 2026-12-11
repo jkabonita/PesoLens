@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Services\InstitutionBranding;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
@@ -11,6 +12,49 @@ use Tests\TestCase;
 class MoneyTest extends TestCase
 {
     use RefreshDatabase;
+
+    public function test_wages_and_banks_share_navigation_and_keep_regional_links_on_wages(): void
+    {
+        Http::preventStrayRequests();
+        $this->artisan('sahod:import')->assertSuccessful();
+        $wages = $this->get('/wages?region=I')->assertOk()->content();
+        $banks = $this->get('/banks')->assertOk()->content();
+        preg_match('/<nav aria-label="Main navigation">(.*?)<\/nav>/s', $wages, $wageNav);
+        preg_match('/<nav aria-label="Main navigation">(.*?)<\/nav>/s', $banks, $bankNav);
+        $stripActive = fn ($html) => preg_replace('/\s+>/', '>', preg_replace('/\s+aria-current="page"/', '', $html));
+        $this->assertSame($stripActive($bankNav[1]), $stripActive($wageNav[1]));
+        $this->assertStringContainsString('/wages?region=', $wages);
+        $this->assertStringContainsString('Every Tuesday at 8:00 AM', $wages);
+        $this->assertSame(1, substr_count($wages, '<main '));
+        $this->assertSame(1, substr_count($wages, '<footer '));
+        Http::assertNothingSent();
+    }
+
+    public function test_bank_identity_aliases_do_not_match_different_legal_institutions(): void
+    {
+        config(['institutions.logos' => [['name' => 'BPI', 'match' => 'BPI', 'aliases' => ['Bank of the Philippine Islands'], 'url' => '/assets/sahodcheck-mark.svg']]]);
+        $this->assertSame('BPI', InstitutionBranding::find('Bank of the Philippine Islands')['name']);
+        $this->assertNull(InstitutionBranding::find('BPI Direct BanKO, Inc., A Savings Bank'));
+        $this->assertNull(InstitutionBranding::find('Own Bank, The Rural Bank of Cavite City, Inc.'));
+        $this->assertSame('BDO', InstitutionBranding::initials('BDO Unibank, Inc.'));
+        $this->assertStringContainsString('BPI', InstitutionBranding::searchTerms('Bank of the Philippine Islands'));
+        $this->assertSame(InstitutionBranding::normalize('Metropolitan Bank & Trust Co.'), InstitutionBranding::normalize('Metropolitan Bank and Trust Company'));
+    }
+
+    public function test_headlines_preserve_date_precision_and_map_legacy_publisher_names(): void
+    {
+        $story = ['title' => 'Inflation update', 'publisher' => 'GMA News', 'category' => 'economy', 'source_url' => 'https://www.gmanetwork.com/news/money/example/story/', 'published_at' => '2026-12-11', 'source_name' => 'GMA Companies headlines'];
+        $html = view('money.news-card', compact('story'))->render();
+        $this->assertStringContainsString('Published Dec 11, 2026', $html);
+        $this->assertStringNotContainsString('PHT', $html);
+        $story['published_at'] = '2026-12-11T12:30:00Z';
+        $html = view('money.news-card', compact('story'))->render();
+        $this->assertStringContainsString('8:30 PM PHT', $html);
+        unset($story['publisher']);
+        $payload = ['kind' => 'news', 'key' => 'legacy-gma', 'period' => '2026-12-11', ...$story];
+        DB::table('money_records')->insert(['fingerprint' => str_repeat('e', 64), 'kind' => 'news', 'record_key' => $payload['key'], 'period' => $payload['period'], 'title' => $payload['title'], 'source_url' => $payload['source_url'], 'source_name' => $payload['source_name'], 'checked_at' => now(), 'payload' => json_encode($payload)]);
+        $this->getJson('/api/v1/money')->assertOk()->assertJsonPath('news.0.publisher', 'GMA News');
+    }
 
     public function test_money_home_renders_without_seed_data_or_external_requests(): void
     {

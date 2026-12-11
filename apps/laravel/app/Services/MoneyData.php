@@ -9,19 +9,25 @@ class MoneyData
 {
     public function payload(): array
     {
+        $publishers = collect(json_decode(file_get_contents(base_path('../../services/ingestion/news_sources.json')), true));
         $sources = DB::table('money_sources')->orderBy('cadence')->orderBy('name')->get()->map(function ($source) {
             $source->checked_at = Carbon::parse($source->checked_at, 'UTC')->toIso8601String();
             $source->next_check_at = Carbon::parse($source->next_check_at, 'UTC')->toIso8601String();
 
             return $source;
         });
-        $all = DB::table('money_records')->orderByDesc('period')->orderByDesc('id')->get()->map(function ($row) use ($sources) {
+        $all = DB::table('money_records')->orderByDesc('period')->orderByDesc('id')->get()->map(function ($row) use ($sources, $publishers) {
             $item = json_decode($row->payload, true);
             $source = $sources->firstWhere('name', $row->source_name);
             $item['checked_at'] = Carbon::parse($row->checked_at, 'UTC')->toIso8601String();
             $item['checked_date'] = Carbon::parse($row->checked_at, 'UTC')->timezone('Asia/Manila')->toDateString();
             $item['source_status'] = $source?->status ?? 'unknown';
             $item['stale'] = Carbon::parse($row->checked_at, 'UTC')->lt(now()->subDays($row->kind === 'fx' ? 2 : 8));
+            if ($row->kind === 'news') {
+                $host = parse_url($row->source_url, PHP_URL_HOST);
+                $publisher = $publishers->first(fn ($publisher) => in_array($host, $publisher['hosts'], true));
+                $item['publisher'] = $publisher['name'] ?? $item['publisher'] ?? preg_replace('/ (headlines|feed)$/', '', $row->source_name);
+            }
 
             return $item;
         });
@@ -40,9 +46,10 @@ class MoneyData
             'savings' => $all->where('kind', 'bank_savings')->unique('key')->values(),
             'fuel' => $all->where('kind', 'fuel')->unique('key')->values(),
             'fuel_history' => $all->where('kind', 'fuel')->values(),
-            'news' => $all->where('kind', 'news')->unique('key')->take(150)->values(),
+            'news' => $all->where('kind', 'news')->reject(fn ($item) => preg_match('/rice terraces.*cultural|cultural.*rice terraces/i', $item['title']))->unique('key')->take(500)->values(),
+            'publishers' => $publishers,
             'documents' => $all->where('kind', 'document')->values(), 'sources' => $sources,
-            'schedule' => ['weekly' => 'Tuesday 08:00 Asia/Manila', 'fx' => 'Weekdays 10:30 Asia/Manila', 'news' => 'Daily 08:15 Asia/Manila', 'financial_source_requests_on_page_load' => false, 'llm_requests_on_page_load' => false, 'location_requests_on_page_load' => 'Automatic unless disabled; browser permission applies', 'remote_logos' => true],
+            'schedule' => ['weekly' => 'Tuesday 08:00 Asia/Manila', 'fx' => 'Weekdays 10:30 Asia/Manila', 'news' => 'Daily 08:15 Asia/Manila', 'institution_images' => 'Tuesday 08:20 Asia/Manila; seven-day per-site cache; at most 40 sites per run', 'financial_source_requests_on_page_load' => false, 'llm_requests_on_page_load' => false, 'location_requests_on_page_load' => 'Automatic unless disabled; browser permission applies', 'remote_logos' => false],
         ];
     }
 }

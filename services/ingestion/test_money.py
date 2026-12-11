@@ -67,7 +67,19 @@ def test_unapproved_sources_and_redirects_are_rejected(tmp_path):
     with pytest.raises(ValueError):f.get('bad','http://127.0.0.1/secrets')
     with pytest.raises(ValueError):f.get('bad','https://example.com/')
     f.client=httpx.Client(transport=httpx.MockTransport(lambda r:httpx.Response(302,headers={'Location':'http://127.0.0.1/private'})))
-    with pytest.raises(httpx.HTTPStatusError):f.get('redirect',money.FX)
+    with pytest.raises(ValueError,match='redirect outside'):f.get('redirect',money.FX)
+
+
+def test_approved_https_redirect_is_followed_and_cached(tmp_path):
+    requested=[]
+    def handler(request):
+        requested.append(str(request.url))
+        return httpx.Response(302,headers={'Location':'https://www.bsp.gov.ph/official-feed'}) if len(requested)==1 else httpx.Response(200,content=b'verified body')
+    f=money.Fetcher(tmp_path);f.client=httpx.Client(transport=httpx.MockTransport(handler))
+    assert f.get('BSP redirected',money.FX,True)==b'verified body'
+    assert f.checks[0]['final_url']=='https://www.bsp.gov.ph/official-feed'
+    assert f.get('BSP redirected',money.FX,True)==b'verified body'
+    assert len(requested)==2
 
 def test_fuel_forecasts_are_not_published_as_price_changes(monkeypatch):
     pdf_text(monkeypatch,'As of 24 November 2026. Gasoline may decrease by Php 3.00/L next week.')

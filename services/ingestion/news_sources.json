@@ -1,0 +1,17 @@
+[
+  {"name":"GMA News","url":"https://data.gmanetwork.com/gno/rss/money/feed.xml","home":"https://www.gmanetwork.com/news/money/","hosts":["www.gmanetwork.com"],"mode":"feed","business":true},
+  {"name":"Philstar","url":"https://www.philstar.com/rss/business","home":"https://www.philstar.com/business","hosts":["www.philstar.com"],"mode":"feed","business":true},
+  {"name":"BusinessWorld","url":"https://bworldonline.com/feed/","home":"https://bworldonline.com/","hosts":["bworldonline.com","www.bworldonline.com"],"mode":"feed","business":true},
+  {"name":"Inquirer Business","url":"https://business.inquirer.net/feed","home":"https://business.inquirer.net/","hosts":["business.inquirer.net"],"mode":"feed","business":true},
+  {"name":"ABS-CBN","url":"https://www.abs-cbn.com/rss/business","home":"https://www.abs-cbn.com/news/business","hosts":["www.abs-cbn.com"],"mode":"feed","business":true},
+  {"name":"Rappler","url":"https://www.rappler.com/feed/","home":"https://www.rappler.com/","hosts":["www.rappler.com","rappler.com"],"mode":"feed","business":false},
+  {"name":"VERA Files","url":"https://verafiles.org/","home":"https://verafiles.org/","hosts":["verafiles.org","www.verafiles.org"],"mode":"html","business":false},
+  {"name":"Manila Bulletin","url":"https://mb.com.ph/rss","home":"https://mb.com.ph/","hosts":["mb.com.ph","www.mb.com.ph"],"mode":"discovery","business":false},
+  {"name":"The Manila Times","url":"https://www.manilatimes.net/","home":"https://www.manilatimes.net/","hosts":["www.manilatimes.net","manilatimes.net"],"mode":"html","business":false},
+  {"name":"One News","url":"https://www.onenews.ph/","home":"https://www.onenews.ph/","hosts":["www.onenews.ph","onenews.ph"],"mode":"html","business":false},
+  {"name":"DZRH","url":"https://www.dzrh.com.ph/","home":"https://www.dzrh.com.ph/","hosts":["www.dzrh.com.ph","dzrh.com.ph"],"mode":"html","business":false},
+  {"name":"BusinessMirror","url":"https://businessmirror.com.ph/feed/","home":"https://businessmirror.com.ph/","hosts":["businessmirror.com.ph","www.businessmirror.com.ph"],"mode":"feed","business":true},
+  {"name":"Panay News","url":"https://www.panaynews.net/","home":"https://www.panaynews.net/","hosts":["www.panaynews.net","panaynews.net"],"mode":"html","business":false},
+  {"name":"Mindanao Times","url":"https://www.mindanaotimes.com.ph/feed/","home":"https://www.mindanaotimes.com.ph/","hosts":["www.mindanaotimes.com.ph","mindanaotimes.com.ph"],"mode":"feed","business":false},
+  {"name":"Mindanao Daily News","url":"https://mindanaodailynews.com/feed/","home":"https://mindanaodailynews.com/","hosts":["mindanaodailynews.com","www.mindanaodailynews.com"],"mode":"feed","business":false}
+]

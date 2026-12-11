@@ -81,3 +81,28 @@ def test_gir_expands_year_headers_without_shifting_spacer_columns():
     assert rows[0]['period']=='2025-01-01' and rows[0]['value']==100000
     assert next(r for r in rows if r['period']=='2026-01-01')['value']==105000
     assert rows[-1]['unit']=='USD million'
+
+
+def test_general_feeds_filter_money_canonicalize_links_and_keep_budget_topic():
+    rss='''<rss><channel><item><title>Senate budget deliberations move to bicameral panel</title><link>https://www.rappler.com/nation/budget/?utm_source=rss</link></item><item><title>Celebrity wedding draws thousands of fans</title><link>https://www.rappler.com/life/wedding/</link></item><item><title>Senate budget deliberations move to bicameral panel</title><link>https://www.rappler.com/nation/budget/</link></item></channel></rss>'''
+    rows=expansion.parse_feed(rss,{'www.rappler.com'},False)
+    assert len(rows)==1 and rows[0]['category']=='budget'
+    assert rows[0]['source_url']=='https://www.rappler.com/nation/budget/'
+    assert rows[0]['published_at'] is None
+
+
+def test_listing_reads_jsonld_dates_and_rejects_foreign_links_without_article_fetch():
+    html='''<script type="application/ld+json">{"@type":"ItemList","itemListElement":[{"@type":"ListItem","item":{"@type":"NewsArticle","headline":"Inflation rate eases as rice prices decline","url":"https://mb.com.ph/2026/12/11/inflation","datePublished":"2026-12-11T10:00:00+08:00"}}]}</script><h2><a href="https://evil.example/2026/taxes">Bank tax payment limits changed today</a></h2><h2><a href="/2026/12/11/fuel">Diesel rollback expected next week</a></h2>'''
+    rows=expansion.parse_listing(html,'https://mb.com.ph/',{'mb.com.ph'})
+    assert len(rows)==2
+    assert next(r for r in rows if 'Inflation' in r['title'])['published_at']=='2026-12-11T02:00:00+00:00'
+    assert next(r for r in rows if 'Diesel' in r['title'])['published_at'] is None
+    with pytest.raises(ValueError,match='server-rendered'):expansion.parse_listing('<div id="app"></div>','https://mb.com.ph/',{'mb.com.ph'})
+
+
+def test_dzrh_listing_keeps_headline_separate_from_printed_date():
+    html='<a href="/post/peso-hits-new-low">Nation Philippine peso hits a record low 11 December 2026</a>'
+    row=expansion.parse_listing(html,'https://www.dzrh.com.ph/',{'www.dzrh.com.ph'})[0]
+    assert row['title']=='Philippine peso hits a record low'
+    assert row['publication_precision']=='day'
+    assert row['published_at']=='2026-12-10T16:00:00+00:00'

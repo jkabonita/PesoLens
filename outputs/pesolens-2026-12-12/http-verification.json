@@ -28,15 +28,22 @@
     "savings": 3,
     "fuel": 3,
     "fuel_news": 0,
-    "news": 123,
+    "news": 153,
     "documents": 12,
-    "sources": 64
+    "sources": 75
   },
+  "publisher_connections": 15,
+  "shared_navigation": "passed on all 11 pages",
   "source_issues": [
     {
       "name": "ABS-CBN headlines",
       "status": "failed",
       "url": "https://www.abs-cbn.com/rss/business"
+    },
+    {
+      "name": "BusinessMirror headlines",
+      "status": "failed",
+      "url": "https://businessmirror.com.ph/feed/"
     },
     {
       "name": "GMA News fuel report 1",
@@ -52,6 +59,11 @@
       "name": "Inquirer Business fuel report 4",
       "status": "failed",
       "url": "https://business.inquirer.net/625868/diesel-set-for-up-to-p3-50-rollback-next-week"
+    },
+    {
+      "name": "Panay News headlines",
+      "status": "failed",
+      "url": "https://www.panaynews.net/"
     },
     {
       "name": "Philstar fuel report 3",
@@ -85,14 +97,16 @@
     "weekly": "Tuesday 08:00 Asia/Manila",
     "fx": "Weekdays 10:30 Asia/Manila",
     "news": "Daily 08:15 Asia/Manila",
+    "institution_images": "Tuesday 08:20 Asia/Manila; seven-day per-site cache; at most 40 sites per run",
     "financial_source_requests_on_page_load": false,
     "llm_requests_on_page_load": false,
     "location_requests_on_page_load": "Automatic unless disabled; browser permission applies",
-    "remote_logos": true
+    "remote_logos": false
   },
   "tax_30000_monthly_take_home": 26542.45,
   "sqlite": {
     "journal_mode": "wal",
     "integrity": "ok"
-  }
+  },
+  "verified_local_identity_images": 73
 }

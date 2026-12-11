@@ -11,9 +11,5 @@
 ['PhilHealth','https://www.philhealth.gov.ph/','Premium contribution advisories'],
 ['Pag-IBIG','https://www.pagibigfund.gov.ph/','Fund-salary rules; direct circular currently challenged'],
 ['Bureau of the Treasury','https://www.treasury.gov.ph/','Treasury-bill auctions and national debt; yields not yet imported'],
-['GMA News','https://www.gmanetwork.com/news/money/','Daily publisher headlines and dated fuel reports'],
-['Philstar','https://www.philstar.com/business','Daily business headlines'],
-['BusinessWorld','https://bworldonline.com/','Daily economic and business headlines'],
-['ABS-CBN','https://www.abs-cbn.com/business','Configured daily feed; currently blocks retrieval'],
-['Inquirer Business','https://business.inquirer.net/','Business feed; individual reports may restrict access']
 ] as [$name,$url,$description])<article class="tax-source">@include('money.institution-logo',['institutionName'=>$name])<h3>{{ $name }}</h3><p>{{ $description }}</p><a href="{{ $url }}" target="_blank" rel="noopener">Open institution ↗</a></article>@endforeach</div>
+<div class="savings-heading"><h2>Philippine publisher connections</h2><p>Publisher-owned RSS feeds and public headline listings are checked daily. General and regional outlets are filtered for money-related coverage. The <a href="/news">news page</a> shows current connection status.</p></div><div class="tax-source-grid">@foreach($publishers as $publisher)<article class="tax-source">@include('money.institution-logo',['institutionName'=>$publisher['name']])<h3>{{ $publisher['name'] }}</h3><p>{{ $publisher['business']?'Business and financial reporting':'Relevant economy, energy, banking, tax and budget headlines' }}</p><a href="{{ $publisher['home'] }}" target="_blank" rel="noopener">Original publisher ↗</a></article>@endforeach</div>

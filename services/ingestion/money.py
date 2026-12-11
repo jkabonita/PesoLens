@@ -1,6 +1,7 @@
 """Bounded official-source ingestion with persistent seven-day HTTP cache."""
 from __future__ import annotations
 import argparse, hashlib, io, json, re
+from contextlib import closing
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import urlparse, urljoin
@@ -12,6 +13,8 @@ from pypdf import PdfReader
 
 NOW=lambda:datetime.now(timezone.utc)
 HOSTS={'www.bsp.gov.ph','www.dbm.gov.ph','doe.gov.ph','d24qbtp4vooyzi.cloudfront.net','www.gotyme.com.ph','www.maribank.ph','www.ownbank.com','www.mayabank.ph','www.senate.gov.ph','www.pna.gov.ph','budget-transparency-portal.senate.gov.ph','data.gmanetwork.com','www.gmanetwork.com','www.philstar.com','bworldonline.com','www.bworldonline.com','www.abs-cbn.com','business.inquirer.net','bir-cms-ws.bir.gov.ph','www.bir.gov.ph','www.sss.gov.ph','www.philhealth.gov.ph','www.pagibigfund.gov.ph','www.treasury.gov.ph'}
+for source in json.loads(Path(__file__).with_name('news_sources.json').read_text(encoding='utf-8')):
+ HOSTS.update(source['hosts']);HOSTS.add(urlparse(source['url']).hostname)
 BSP='https://www.bsp.gov.ph'
 FX=BSP+'/Statistics/RERB/RERB.xlsx'
 NS={'s':'http://schemas.openxmlformats.org/spreadsheetml/2006/main'}
@@ -85,7 +88,15 @@ class Fetcher:
   checked=NOW()
   row={'name':name,'url':url,'checked_at':checked.isoformat(),'next_check_at':(checked+timedelta(seconds=ttl)).isoformat(),'cadence':'daily' if daily else 'weekly','cached':False}
   try:
-   with self.client.stream('GET',url,headers=headers) as r:
+   destination=url
+   for _ in range(4):
+    response=self.client.send(self.client.build_request('GET',destination,headers=headers),stream=True)
+    if response.status_code not in {301,302,303,307,308}:break
+    target=urljoin(destination,response.headers.get('location',''));response.close()
+    if target==destination or urlparse(target).scheme!='https' or urlparse(target).hostname not in HOSTS:raise ValueError('Publisher redirect outside approved HTTPS sources')
+    destination=target
+   else:raise ValueError('Too many publisher redirects')
+   with closing(response) as r:
     if r.status_code==304 and body.exists():content=body.read_bytes()
     else:
      r.raise_for_status();chunks=[];size=0
@@ -94,7 +105,7 @@ class Fetcher:
       if size>12_000_000:raise ValueError('Source response size exceeded')
       chunks.append(chunk)
      content=b''.join(chunks)
-    row.update(status='ok',sha256=hashlib.sha256(content).hexdigest(),etag=r.headers.get('etag') or old.get('etag'),last_modified=r.headers.get('last-modified') or old.get('last_modified'))
+    row.update(status='ok',final_url=destination,sha256=hashlib.sha256(content).hexdigest(),etag=r.headers.get('etag') or old.get('etag'),last_modified=r.headers.get('last-modified') or old.get('last_modified'))
     row['changed']=old.get('sha256')!=row['sha256'];body.write_bytes(content)
   except Exception as e:
    row.update(status='failed',message=type(e).__name__+': '+str(e).split('\n')[0][:170]);meta.write_text(json.dumps(row),encoding='utf-8');self.checks.append(row);raise
