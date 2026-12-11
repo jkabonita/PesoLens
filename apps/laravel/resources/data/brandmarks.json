@@ -1,0 +1,142 @@
+[
+  {
+    "match": "BSP",
+    "name": "BSP",
+    "url": "https://www.bsp.gov.ph/Siteassets/favicon.ico",
+    "source_url": "https://www.bsp.gov.ph/",
+    "checked_on": "2026-12-12"
+  },
+  {
+    "match": "DBM",
+    "name": "DBM",
+    "url": "https://www.dbm.gov.ph/images/icons/blue/dbm-logo-header.png",
+    "source_url": "https://www.dbm.gov.ph/",
+    "checked_on": "2026-12-12"
+  },
+  {
+    "match": "DOE",
+    "name": "DOE",
+    "url": "https://doe.gov.ph/favicon.ico?favicon.0n3j8a55g0g70.ico",
+    "source_url": "https://doe.gov.ph/",
+    "checked_on": "2026-12-12"
+  },
+  {
+    "match": "BIR",
+    "name": "BIR",
+    "url": "https://bir-cdn.bir.gov.ph/BIR/uploads/bir-2024-logo.png",
+    "source_url": "https://www.bir.gov.ph/",
+    "checked_on": "2026-12-12"
+  },
+  {
+    "match": "SSS",
+    "name": "SSS",
+    "url": "https://www.sss.gov.ph/wp-content/uploads/2024/09/sss-logo-header-2.png",
+    "source_url": "https://www.sss.gov.ph/",
+    "checked_on": "2026-12-12"
+  },
+  {
+    "match": "Bank of the Philippine Islands",
+    "name": "BPI",
+    "url": "https://www.bpi.com.ph/content/dam/bpi/main-navigation/BPI_RT__96x42_header_rev.svg",
+    "source_url": "https://www.bpi.com.ph/",
+    "checked_on": "2026-12-12"
+  },
+  {
+    "match": "Metropolitan Bank",
+    "name": "Metrobank",
+    "url": "https://web-assets.metrobank.com.ph/1753963478-logo_redesign-2025-2x.png",
+    "source_url": "https://www.metrobank.com.ph/",
+    "checked_on": "2026-12-12"
+  },
+  {
+    "match": "Rizal Commercial",
+    "name": "RCBC",
+    "url": "https://www.rcbc.com/uploads/media/logo-rcbc.png",
+    "source_url": "https://www.rcbc.com/",
+    "checked_on": "2026-12-12"
+  },
+  {
+    "match": "East West",
+    "name": "EastWest",
+    "url": "https://www.eastwestbanker.com/sites/default/files/2025-07/business-logo.png",
+    "source_url": "https://www.eastwestbanker.com/",
+    "checked_on": "2026-12-12"
+  },
+  {
+    "match": "GoTyme",
+    "name": "GoTyme",
+    "url": "https://www.gotyme.com.ph/static-assets/images/gotymebank-logo-primary-black.svg",
+    "source_url": "https://www.gotyme.com.ph/",
+    "checked_on": "2026-12-12"
+  },
+  {
+    "match": "MariBank",
+    "name": "MariBank",
+    "url": "https://banking-aka-storage.seabank.ph/seabank/ph/ibank/portal-bff/webp/fac9f7d50dfb78c78ced87a3bd77ef86.png",
+    "source_url": "https://www.maribank.ph/",
+    "checked_on": "2026-12-12"
+  },
+  {
+    "match": "Maya",
+    "name": "Maya",
+    "url": "https://www.maya.ph/hubfs/Maya/money-green.svg",
+    "source_url": "https://www.maya.ph/",
+    "checked_on": "2026-12-12"
+  },
+  {
+    "match": "CIMB",
+    "name": "CIMB",
+    "url": "https://www.cimbbank.com.ph/content/dam/cimbph/images/global/CIMB-logo-footer-without-background.svg",
+    "source_url": "https://www.cimbbank.com.ph/",
+    "checked_on": "2026-12-12"
+  },
+  {
+    "match": "Tonik",
+    "name": "Tonik",
+    "url": "https://tonikbank.com/sites/default/files/2024-02/toniklogo_0.svg",
+    "source_url": "https://tonikbank.com/",
+    "checked_on": "2026-12-12"
+  },
+  {
+    "match": "OwnBank",
+    "name": "OwnBank",
+    "url": "https://cstatic.ownbank.com.ph/pc-web/_next/static/media/logo.0f42d6ae.svg?w=384&q=80",
+    "source_url": "https://www.ownbank.com/",
+    "checked_on": "2026-12-12"
+  },
+  {
+    "match": "G-Xchange",
+    "name": "GCash",
+    "url": "https://cdn.prod.website-files.com/6385b55675a0bd614777a5c1/6474928322d48888f6c8cfe5_biz-gcash-logo.svg",
+    "source_url": "https://gcash.com/",
+    "checked_on": "2026-12-12"
+  },
+  {
+    "match": "GMA",
+    "name": "GMA News",
+    "url": "https://images.gmanetwork.com/res/img/favicon.ico",
+    "source_url": "https://www.gmanetwork.com/news/",
+    "checked_on": "2026-12-12"
+  },
+  {
+    "match": "Philstar",
+    "name": "Philstar",
+    "url": "https://media.philstar.com/images/logo/philstar-logo-svg.svg",
+    "source_url": "https://www.philstar.com/",
+    "checked_on": "2026-12-12"
+  },
+  {
+    "match": "BusinessWorld",
+    "name": "BusinessWorld",
+    "url": "https://bworldonline.com/wp-content/uploads/2024/09/cropped-bworld_icon-1-32x32.png",
+    "source_url": "https://bworldonline.com/",
+    "checked_on": "2026-12-12"
+  },
+  {
+    "match": "PhilHealth",
+    "name": "PhilHealth",
+    "url": "https://www.philhealth.gov.ph/images/ph_logobb.png",
+    "source_url": "https://www.philhealth.gov.ph/",
+    "checked_on": "2026-12-12"
+  }
+]

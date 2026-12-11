@@ -1,0 +1,105 @@
+<?php
+
+namespace App\Console\Commands;
+
+use Carbon\Carbon;
+use Illuminate\Console\Command;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Process;
+use Illuminate\Support\Facades\Validator;
+
+class RefreshMoney extends Command
+{
+    protected $signature = 'pesolens:refresh {--fx : Check only daily official exchange rates} {--news : Daily publisher headlines and confirmed fuel reports}';
+
+    protected $description = 'Refresh cached economy, budgets, banks, energy news or daily BSP rates';
+
+    public function handle(): int
+    {
+        if ($this->option('fx') && $this->option('news')) {
+            $this->error('Choose either --fx or --news.');
+
+            return self::FAILURE;
+        }
+        $mode = $this->option('fx') ? 'fx' : ($this->option('news') ? 'news' : 'weekly');
+        $lock = Cache::lock('pesolens-money-'.$mode, 1200);
+        if (! $lock->get()) {
+            $this->warn('This refresh is already running.');
+
+            return self::SUCCESS;
+        }
+        try {
+            $output = storage_path('app/private/money-'.$mode.'.json');
+            $result = Process::timeout(900)->env(['PYTHONUTF8' => '1'])->run([
+                config('sahodcheck.python'), base_path('../../services/ingestion/money.py'), '--mode', $mode,
+                '--output', $output, '--cache', storage_path('app/private/money-cache'),
+            ]);
+            if (! $result->successful()) {
+                throw new \RuntimeException('Ingestion process failed. Published data retained.');
+            }
+            $data = json_decode(file_get_contents($output), true, 512, JSON_THROW_ON_ERROR);
+            Validator::make($data, [
+                'records' => 'present|array|max:3000', 'checks' => 'required|array|max:100',
+                'records.*.kind' => 'required|in:fx,economy,budget,bank_transfer,bank_savings,bank_fee,institution,fuel,fuel_news,news,document,tax_rule',
+                'records.*.key' => 'required|string|max:200', 'records.*.title' => 'required|string|max:500',
+                'records.*.source_url' => 'required|url:https', 'records.*.source_name' => 'required|string|max:200',
+                'records.*.period' => 'nullable|string|max:60', 'records.*.value' => 'nullable|numeric|between:-100000000000000,100000000000000',
+                'records.*.stage' => 'sometimes|in:proposal,house_approved,senate_approved,bicameral,enacted',
+                'checks.*.status' => 'required|in:ok,review,failed', 'checks.*.url' => 'required|url:https',
+                'checks.*.checked_at' => 'required|date', 'checks.*.next_check_at' => 'required|date',
+            ])->validate();
+            DB::transaction(function () use ($data) {
+                foreach ($data['checks'] as $check) {
+                    $rows = collect($data['records'])->where('source_name', $check['name'])->values()->all();
+                    usort($rows, fn ($a, $b) => strcmp(($a['kind'] ?? '').($a['key'] ?? '').($a['period'] ?? ''), ($b['kind'] ?? '').($b['key'] ?? '').($b['period'] ?? '')));
+                    $key = hash('sha256', $check['url']);
+                    $state = DB::table('scraper_runs')->where('source_key', $key)->first();
+                    $digest = $check['status'] === 'ok' ? hash('sha256', json_encode($rows, JSON_PRESERVE_ZERO_FRACTION)) : $state?->last_payload_hash;
+                    DB::table('scraper_runs')->updateOrInsert(['source_key' => $key], [
+                        'source_label' => $check['name'], 'cadence' => strtoupper($check['cadence']), 'last_payload_hash' => $digest,
+                        'last_checked_at' => Carbon::parse($check['checked_at']),
+                        'last_data_changed_at' => $digest && $digest !== $state?->last_payload_hash ? Carbon::parse($check['checked_at']) : $state?->last_data_changed_at,
+                        'status' => strtoupper($check['status']), 'error_message' => $check['message'] ?? null,
+                    ]);
+                    DB::table('money_sources')->updateOrInsert(['fingerprint' => hash('sha256', $check['url'])], [
+                        'name' => $check['name'], 'url' => $check['url'], 'cadence' => $check['cadence'], 'status' => $check['status'],
+                        'message' => $check['message'] ?? null, 'sha256' => $check['sha256'] ?? null, 'cached' => $check['cached'],
+                        'checked_at' => Carbon::parse($check['checked_at']), 'next_check_at' => Carbon::parse($check['next_check_at']),
+                    ]);
+                }
+                foreach ($data['records'] as $row) {
+                    $source = collect($data['checks'])->firstWhere('name', $row['source_name']);
+                    if (! $source || $source['status'] !== 'ok') {
+                        continue;
+                    }
+                    if (in_array($row['kind'], ['fx', 'fuel', 'economy']) && (! isset($row['value']) || empty($row['period']))) {
+                        throw new \RuntimeException('Observation missing value or period');
+                    }
+                    if ($row['kind'] === 'fx' && ($row['value'] <= 0 || $row['value'] > 100000 || $row['period'] > now('Asia/Manila')->toDateString())) {
+                        throw new \RuntimeException('Invalid exchange-rate observation');
+                    }
+                    if (in_array($row['kind'], ['bank_transfer', 'bank_savings'])) {
+                        $row['observed_at'] = $source['checked_at'];
+                        $row['period'] = Carbon::parse($source['checked_at'])->timezone('Asia/Manila')->toDateString();
+                    }
+                    DB::table('money_records')->updateOrInsert(['fingerprint' => hash('sha256', json_encode([$row['kind'], $row['key'], $row['period'] ?? '', $row['source_name']]))], [
+                        'kind' => $row['kind'], 'record_key' => $row['key'], 'period' => $row['period'] ?? '', 'title' => $row['title'],
+                        'source_url' => $row['source_url'], 'source_name' => $row['source_name'], 'payload' => json_encode($row),
+                        'checked_at' => Carbon::parse($source['checked_at']),
+                    ]);
+                }
+            });
+            $issues = collect($data['checks'])->where('status', '!=', 'ok')->count();
+            $this->info(count($data['records']).' records processed; '.$issues.' sources unavailable or awaiting parser review.');
+
+            return $issues === count($data['checks']) ? self::FAILURE : self::SUCCESS;
+        } catch (\Throwable $e) {
+            $this->error('Refresh failed. '.$e->getMessage());
+
+            return self::FAILURE;
+        } finally {
+            $lock->release();
+        }
+    }
+}

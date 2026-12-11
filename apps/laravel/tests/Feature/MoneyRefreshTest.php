@@ -1,0 +1,80 @@
+<?php
+
+namespace Tests\Feature;
+
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Process;
+use Tests\TestCase;
+
+class MoneyRefreshTest extends TestCase
+{
+    use RefreshDatabase;
+
+    private string $temporaryStorage;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+        $this->temporaryStorage = sys_get_temp_dir().'/pesolens-money-test-'.bin2hex(random_bytes(8));
+        $this->app->useStoragePath($this->temporaryStorage);
+        mkdir($this->temporaryStorage.'/app/private', 0750, true);
+        Process::fake(['*' => Process::result(exitCode: 0)]);
+    }
+
+    protected function tearDown(): void
+    {
+        File::deleteDirectory($this->temporaryStorage);
+        parent::tearDown();
+    }
+
+    private function prepareResult(string $status, string $checked, float $value = 64, bool $reverse = false): void
+    {
+        $rows = [];
+        foreach (['USD', 'EUR'] as $key) {
+            $rows[] = ['kind' => 'fx', 'key' => $key, 'title' => $key, 'period' => '2026-12-11', 'value' => $value,
+                'source_name' => 'BSP', 'source_url' => 'https://www.bsp.gov.ph/'];
+        }
+        file_put_contents($this->temporaryStorage.'/app/private/money-fx.json', json_encode([
+            'records' => $reverse ? array_reverse($rows) : $rows,
+            'checks' => [['name' => 'BSP', 'url' => 'https://www.bsp.gov.ph/', 'status' => $status,
+                'cadence' => 'daily', 'checked_at' => $checked, 'next_check_at' => '2026-12-16T10:30:00+08:00', 'cached' => false]],
+        ]));
+    }
+
+    public function test_source_hash_ignores_row_order_and_changes_only_with_data(): void
+    {
+        $this->prepareResult('ok', '2026-12-12T10:30:00+08:00');
+        $this->artisan('pesolens:refresh', ['--fx' => true])->assertSuccessful();
+        $before = DB::table('scraper_runs')->first();
+        $this->prepareResult('ok', '2026-12-13T10:30:00+08:00', reverse: true);
+        $this->artisan('pesolens:refresh', ['--fx' => true])->assertSuccessful();
+        $same = DB::table('scraper_runs')->first();
+        $this->assertSame($before->last_payload_hash, $same->last_payload_hash);
+        $this->assertSame($before->last_data_changed_at, $same->last_data_changed_at);
+        $this->assertNotSame($before->last_checked_at, $same->last_checked_at);
+        $this->prepareResult('ok', '2026-12-14T10:30:00+08:00', 65);
+        $this->artisan('pesolens:refresh', ['--fx' => true])->assertSuccessful();
+        $this->assertNotSame($before->last_payload_hash, DB::table('scraper_runs')->value('last_payload_hash'));
+        $this->assertDatabaseCount('money_records', 2);
+    }
+
+    public function test_parser_review_retains_record_and_previous_hash(): void
+    {
+        $this->prepareResult('ok', '2026-12-12T10:30:00+08:00');
+        $this->artisan('pesolens:refresh', ['--fx' => true])->assertSuccessful();
+        $hash = DB::table('scraper_runs')->value('last_payload_hash');
+        $this->prepareResult('review', '2026-12-13T10:30:00+08:00', 99);
+        $this->artisan('pesolens:refresh', ['--fx' => true])->assertFailed();
+        $this->assertSame($hash, DB::table('scraper_runs')->value('last_payload_hash'));
+        $this->assertDatabaseHas('money_sources', ['status' => 'review']);
+        $this->assertEquals(64, json_decode(DB::table('money_records')->first()->payload, true)['value']);
+    }
+
+    public function test_mutually_exclusive_modes_do_not_run_python(): void
+    {
+        $this->artisan('pesolens:refresh', ['--fx' => true, '--news' => true])->assertFailed();
+        Process::assertNothingRan();
+    }
+}

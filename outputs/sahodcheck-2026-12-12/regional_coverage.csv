@@ -1,0 +1,19 @@
+﻿region,regional_page,catalog_links,current_category_rows,history_rows,note
+NCR,https://nwpc.dole.gov.ph/ncr/,55,2,37,History range is non-agriculture only; detailed agricultural history requires original-order review.
+CAR,https://nwpc.dole.gov.ph/car/,42,1,34,History range is non-agriculture only; detailed agricultural history requires original-order review.
+I,https://nwpc.dole.gov.ph/region-i/,35,5,31,History range is non-agriculture only; detailed agricultural history requires original-order review.
+II,https://nwpc.dole.gov.ph/region-ii/,38,5,29,History range is non-agriculture only; detailed agricultural history requires original-order review.
+III,https://nwpc.dole.gov.ph/region-iii/,32,6,36,History range is non-agriculture only; detailed agricultural history requires original-order review.
+IV-A,https://nwpc.dole.gov.ph/region-iva/,36,2,26,History range is non-agriculture only; detailed agricultural history requires original-order review.
+IV-B,https://nwpc.dole.gov.ph/region-ivb/,22,1,20,History range is non-agriculture only; detailed agricultural history requires original-order review.
+V,https://nwpc.dole.gov.ph/region-v/,29,1,34,History range is non-agriculture only; detailed agricultural history requires original-order review.
+VI,https://nwpc.dole.gov.ph/region-vi/,43,3,35,History range is non-agriculture only; detailed agricultural history requires original-order review.
+NIR,https://nwpc.dole.gov.ph/region-nir/,0,4,0,Separate coverage: Negros Occidental/Bacolod under VI; Negros Oriental/Siquijor under VII. No independent NIR order found.
+VII,https://nwpc.dole.gov.ph/region-vii/,42,2,42,History range is non-agriculture only; detailed agricultural history requires original-order review.
+VIII,https://nwpc.dole.gov.ph/region-viii/,45,2,36,History range is non-agriculture only; detailed agricultural history requires original-order review.
+IX,https://nwpc.dole.gov.ph/region-ix/,41,2,31,History range is non-agriculture only; detailed agricultural history requires original-order review.
+X,https://nwpc.dole.gov.ph/region-x/,32,2,39,History range is non-agriculture only; detailed agricultural history requires original-order review.
+XI,https://nwpc.dole.gov.ph/region-xi/,35,2,35,History range is non-agriculture only; detailed agricultural history requires original-order review.
+XII,https://nwpc.dole.gov.ph/region-xii/,41,4,35,History range is non-agriculture only; detailed agricultural history requires original-order review.
+CARAGA,https://nwpc.dole.gov.ph/region-xiii/,27,1,29,History range is non-agriculture only; detailed agricultural history requires original-order review.
+BARMM,https://nwpc.dole.gov.ph/barmm/,24,4,6,History range is non-agriculture only; detailed agricultural history requires original-order review.

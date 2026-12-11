@@ -1,0 +1,32 @@
+{
+  "verified_on": "2026-12-12",
+  "php": "8.6.0",
+  "laravel": "13.46.0",
+  "tests": {
+    "passed": 16,
+    "assertions": 68
+  },
+  "python_tests": {
+    "passed": 5
+  },
+  "composer_validate": "passed",
+  "platform_requirements": "passed",
+  "pint": "passed after formatting",
+  "local_setup": "composer setup succeeded",
+  "migrations_and_seed": "passed",
+  "http": "Dashboard and JSON returned successfully; all 18 regional API queries succeeded",
+  "browser": "Mint/charcoal desktop and mobile layout checked; guided form, household controls, workday presets, calculated results, mobile navigation, CPI toggle and motion control worked; no browser console errors",
+  "weekly_schedule": "Active local Codex automation, Mondays 06:30 Asia/Manila; Laravel weekly schedule also defined for hosted use",
+  "live_refresh": {
+    "processed": 7812,
+    "source_failures": 0,
+    "source_checks": 22,
+    "provider": "Groq extraction audit completed; evidence-validated proposals remain unpublished"
+  },
+  "limits": [
+    "SQLite demo only; PostgreSQL deployment not tested",
+    "Mobile and production wage publication are planned",
+    "Observed thresholds and CPI-adjusted estimates, not current complete basket prices",
+    "Local schedule requires device and Codex availability; no cloud deployment"
+  ]
+}
