@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: pesolens-neon-render
+    runtime: docker
+    repo: https://github.com/jkabonita/PesoLens
+    branch: main
+    region: singapore
+    plan: free
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    autoDeployTrigger: commit
+    healthCheckPath: /healthz
+    envVars:
+      - key: APP_KEY
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: DATABASE_URL_UNPOOLED
+        sync: false
