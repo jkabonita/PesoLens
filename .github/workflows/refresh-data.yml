@@ -114,7 +114,12 @@ jobs:
           php apps/laravel/artisan test
           git push origin main
           echo "revision=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
-          echo "Validated $branch and merged it into main. Render automatically deploys main." >> "$GITHUB_STEP_SUMMARY"
+          echo "Validated $branch and merged it into main." >> "$GITHUB_STEP_SUMMARY"
+      - name: Deploy the merged public snapshot to Render
+        if: steps.publish.outputs.revision != ''
+        env:
+          RENDER_DEPLOY_HOOK_URL: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
+        run: python scripts/deploy_render.py
       - name: Verify the public deployment after the update
         env:
           DEPLOYMENT_URL: ${{ vars.DEPLOYMENT_URL }}
