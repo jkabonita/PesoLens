@@ -1,0 +1,62 @@
+load("//anybuild:serve.bzl", "build", "serve")
+load("//anybuild/tools:php.bzl", "php_build", "php_config")
+
+config = php_config(
+    schema = 1,
+    php_framework = "laravel",
+    php_version = "8.5",
+    phpix = True,
+    php_architecture = "64-bit",
+    composer_enable = False,
+    php_public_dir = "apps/laravel/public",
+)
+
+php = php_build(
+    config,
+    extra_use_deps = [dep("composer"), dep("python", "3.13"), dep("uv")],
+    extra_ignore = [".env", ".venv", ".git", "__pycache__", "apps/laravel/vendor", "apps/laravel/node_modules", "apps/laravel/storage", "apps/laravel/database/database.sqlite", ".anybuild"],
+    after_build = [
+        env(COMPOSER_HOME = "/tmp/composer", COMPOSER_ALLOW_SUPERUSER = "1"),
+        run("mkdir -p apps/laravel/storage/framework/{sessions,views,cache/data} apps/laravel/storage/logs apps/laravel/bootstrap/cache"),
+        run("cd apps/laravel && composer install --no-dev --optimize-autoloader --no-interaction", group = "install"),
+        run("uvx pip install -r deploy/wasmer/requirements.txt --target python-packages --platform wasix_wasm32 --only-binary=:all: --python-version=3.13 --extra-index-url=https://python-registry.wasix.org/simple"),
+        # PDF table/text extraction does not import the optional PDFium renderer.
+        run("uvx pip install pdfplumber==0.11.11 --no-deps --target python-packages --only-binary=:all:"),
+    ],
+)
+
+app = build(
+    steps = php.steps,
+    mounts = php.mounts,
+    env = php.env,
+    serve_deps = php.serve_deps + [dep("python", "3.13"), dep("bash")],
+)
+
+serve(
+    config, app, name = "pesolens", cwd = "/app",
+    prepare = [
+        run("python /app/deploy/wasmer/verify_runtime.py"),
+    ],
+    commands = {
+        "start": "bash /app/deploy/wasmer/start.sh",
+        "after_deploy": "bash /app/deploy/wasmer/command.sh pesolens:deploy",
+        "refresh_wages": "bash /app/deploy/wasmer/command.sh sahod:refresh",
+        "refresh_money": "bash /app/deploy/wasmer/command.sh pesolens:refresh",
+        "refresh_fx": "bash /app/deploy/wasmer/command.sh pesolens:refresh --fx",
+        "refresh_news": "bash /app/deploy/wasmer/command.sh pesolens:refresh --news",
+        "refresh_brandmarks": "bash /app/deploy/wasmer/command.sh pesolens:refresh-brandmarks",
+        "verify_runtime": "python /app/deploy/wasmer/verify_runtime.py",
+    },
+    extra_env = {
+        "APP_NAME": "PesoLens", "APP_ENV": "production", "APP_DEBUG": "false",
+        "APP_URL": "https://pesolens.wasmer.app", "ASSET_URL": "https://pesolens.wasmer.app",
+        "DB_CONNECTION": "mysql", "DB_SSL": "true", "CACHE_STORE": "database", "SESSION_DRIVER": "cookie",
+        "SESSION_SECURE_COOKIE": "true", "QUEUE_CONNECTION": "sync",
+        "LOG_CHANNEL": "stderr", "LOG_LEVEL": "info",
+        "SAHOD_PYTHON": "/bin/python", "PYTHONPATH": "/app/python-packages", "PYTHONUTF8": "1",
+        "LARAVEL_STORAGE_PATH": "/data/storage", "PESOLENS_BRANDMARK_DIR": "/data/brandmarks",
+        "PESOLENS_HOSTED": "true", "PHPIX_PHP_THREADS": "4",
+    },
+    volumes = [volume("pesolens-data", "/data")],
+    services = [service("database", "mysql")],
+)

@@ -4,6 +4,8 @@ return [
     'python' => env('SAHOD_PYTHON', base_path('../../.venv/Scripts/python.exe')),
     'scraper' => base_path('../../services/ingestion/refresh.py'),
     'weekly_timezone' => 'Asia/Manila',
+    'hosted' => filter_var(env('PESOLENS_HOSTED', false), FILTER_VALIDATE_BOOL),
+    'brandmark_dir' => env('PESOLENS_BRANDMARK_DIR'),
     'grok_key' => env('GROK_API_KEY', ''),
     'grok_model' => env('GROK_MODEL', ''),
     'grok_enabled' => filter_var(env('GROK_ENABLED', false), FILTER_VALIDATE_BOOL),

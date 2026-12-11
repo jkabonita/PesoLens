@@ -27,7 +27,9 @@ class InstitutionBranding
         if ($signature !== self::$catalogSignature) {
             self::$catalogIndex = [];
             foreach ($entries as $entry) {
-                if (! str_starts_with($entry['url'], '/assets/') || ! is_file(public_path(ltrim($entry['url'], '/')))) {
+                $persistent = str_starts_with($entry['url'], '/identity/') && config('sahodcheck.brandmark_dir');
+                $path = $persistent ? config('sahodcheck.brandmark_dir').'/assets/'.basename($entry['url']) : public_path(ltrim($entry['url'], '/'));
+                if ((! $persistent && ! str_starts_with($entry['url'], '/assets/')) || ! is_file($path)) {
                     continue;
                 }
                 foreach ([$entry['name'], $entry['match'] ?? $entry['name'], ...($entry['aliases'] ?? [])] as $alias) {

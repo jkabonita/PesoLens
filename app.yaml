@@ -1,0 +1,44 @@
+kind: wasmer.io/App.v0
+owner: abonitajancee
+name: pesolens
+package: .
+debug: false
+locality:
+  regions:
+    - fr-roub1
+capabilities:
+  database:
+    engine: mysql
+  memory:
+    limit: 2Gb
+jobs:
+  - name: weekly-wages
+    trigger: '0 0 * * 2'
+    timeout: 20m
+    action:
+      execute:
+        command: refresh_wages
+  - name: weekly-money
+    trigger: '5 0 * * 2'
+    timeout: 20m
+    action:
+      execute:
+        command: refresh_money
+  - name: weekday-fx
+    trigger: '30 2 * * 1-5'
+    timeout: 20m
+    action:
+      execute:
+        command: refresh_fx
+  - name: daily-news
+    trigger: '15 0 * * *'
+    timeout: 20m
+    action:
+      execute:
+        command: refresh_news
+  - name: weekly-brandmarks
+    trigger: '20 0 * * 2'
+    timeout: 15m
+    action:
+      execute:
+        command: refresh_brandmarks

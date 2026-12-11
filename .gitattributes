@@ -1,0 +1,2 @@
+deploy/wasmer/*.sh text eol=lf
+Anybuild text eol=lf
