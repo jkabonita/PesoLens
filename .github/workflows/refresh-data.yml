@@ -42,7 +42,9 @@ jobs:
       - run: composer install --no-interaction --prefer-dist
         working-directory: apps/laravel
       - name: Generate isolated test application key
-        run: echo "APP_KEY=base64:$(openssl rand -base64 32)" >> "$GITHUB_ENV"
+        run: |
+          test -e apps/laravel/.env || touch apps/laravel/.env
+          echo "APP_KEY=base64:$(openssl rand -base64 32)" >> "$GITHUB_ENV"
       - name: Test parsers and application before publication
         run: |
           python -m pytest services/ingestion -q
