@@ -30,3 +30,4 @@
     </div>
 </section>
 <div class="results-heading" id="results-heading"><div><span class="eyebrow">02 / YOUR REGIONAL PICTURE</span><h2>Your wage, in context.</h2><p>{{ $regionNames[$region] }} · {{ date('F j, Y',strtotime($as_of)) }} · {{ $assumptions['household'] }} people, {{ $assumptions['earners'] }} earner(s)</p></div><a class="button" href="#calculator">Edit my scenario <span aria-hidden="true">↗</span></a></div>
+<p class="wage-provenance">Official NWPC & PSA data.</p>
