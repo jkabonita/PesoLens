@@ -13980,10 +13980,11 @@
             "source_url": "https://www.gmanetwork.com/news/money/companies/1012280/bsp-coordinating-with-bpi-banko-to-address-customer-concerns/story/",
             "period": "2026-12-10T16:06:43+00:00",
             "published_at": "2026-12-10T16:06:43+00:00",
-            "category": "economy",
-            "basis": "Publisher headline only. Open the original article for reporting and context.",
-            "source_name": "GMA Companies headlines",
-            "checked_at": "2026-12-11T20:48:01+00:00"
+            "category": "banking",
+            "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
+            "source_name": "GMA News headlines",
+            "publisher": "GMA News",
+            "checked_at": "2026-12-11T20:25:31+00:00"
         },
         {
             "kind": "news",
@@ -13992,11 +13993,10 @@
             "source_url": "https://www.gmanetwork.com/news/money/companies/1012280/bsp-coordinating-with-bpi-banko-to-address-customer-concerns/story/",
             "period": "2026-12-10T16:06:43+00:00",
             "published_at": "2026-12-10T16:06:43+00:00",
-            "category": "banking",
-            "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
-            "source_name": "GMA News headlines",
-            "publisher": "GMA News",
-            "checked_at": "2026-12-11T20:25:31+00:00"
+            "category": "economy",
+            "basis": "Publisher headline only. Open the original article for reporting and context.",
+            "source_name": "GMA Companies headlines",
+            "checked_at": "2026-12-11T20:48:01+00:00"
         },
         {
             "kind": "news",
@@ -14480,9 +14480,10 @@
             "period": "2026-12-10T13:54:55+00:00",
             "published_at": "2026-12-10T13:54:55+00:00",
             "category": "economy",
-            "basis": "Publisher headline only. Open the original article for reporting and context.",
-            "source_name": "GMA Companies headlines",
-            "checked_at": "2026-12-11T20:48:01+00:00"
+            "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
+            "source_name": "GMA News headlines",
+            "publisher": "GMA News",
+            "checked_at": "2026-12-11T20:25:31+00:00"
         },
         {
             "kind": "news",
@@ -14492,10 +14493,9 @@
             "period": "2026-12-10T13:54:55+00:00",
             "published_at": "2026-12-10T13:54:55+00:00",
             "category": "economy",
-            "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
-            "source_name": "GMA News headlines",
-            "publisher": "GMA News",
-            "checked_at": "2026-12-11T20:25:31+00:00"
+            "basis": "Publisher headline only. Open the original article for reporting and context.",
+            "source_name": "GMA Companies headlines",
+            "checked_at": "2026-12-11T20:48:01+00:00"
         },
         {
             "kind": "news",
@@ -15618,10 +15618,9 @@
             "period": "2026-12-11T13:19:53+00:00",
             "published_at": "2026-12-11T13:19:53+00:00",
             "category": "economy",
-            "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
-            "source_name": "GMA News headlines",
-            "publisher": "GMA News",
-            "checked_at": "2026-12-12T13:43:24+00:00"
+            "basis": "Publisher headline only. Open the original article for reporting and context.",
+            "source_name": "GMA Companies headlines",
+            "checked_at": "2026-12-11T20:48:01+00:00"
         },
         {
             "kind": "news",
@@ -15631,9 +15630,10 @@
             "period": "2026-12-11T13:19:53+00:00",
             "published_at": "2026-12-11T13:19:53+00:00",
             "category": "economy",
-            "basis": "Publisher headline only. Open the original article for reporting and context.",
-            "source_name": "GMA Companies headlines",
-            "checked_at": "2026-12-11T20:48:01+00:00"
+            "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
+            "source_name": "GMA News headlines",
+            "publisher": "GMA News",
+            "checked_at": "2026-12-12T13:43:24+00:00"
         },
         {
             "kind": "news",
@@ -15939,7 +15939,7 @@
             "status": "failed",
             "message": "HTTPStatusError: Client error '403 Forbidden' for url 'https://www.abs-cbn.com/rss/business'",
             "sha256": null,
-            "cached": false,
+            "cached": true,
             "checked_at": "2026-12-12T13:43:26+00:00",
             "next_check_at": "2026-12-13T13:43:26+00:00"
         },
@@ -15975,7 +15975,7 @@
             "status": "failed",
             "message": "HTTPStatusError: Client error '403 Forbidden' for url 'https://businessmirror.com.ph/feed/'",
             "sha256": null,
-            "cached": false,
+            "cached": true,
             "checked_at": "2026-12-12T13:43:30+00:00",
             "next_check_at": "2026-12-13T13:43:30+00:00"
         },
@@ -15987,7 +15987,7 @@
             "status": "ok",
             "message": null,
             "sha256": "5d92b39144b68bdc55b41a8478b30f4afdcf200158b6a7f471f126edc8665d98",
-            "cached": false,
+            "cached": true,
             "checked_at": "2026-12-12T13:43:25+00:00",
             "next_check_at": "2026-12-13T13:43:25+00:00"
         },
@@ -15999,7 +15999,7 @@
             "status": "ok",
             "message": null,
             "sha256": "075af216fa5d3b57f5037bd952b20b0e88c3ef53918a93466dd500311c650167",
-            "cached": false,
+            "cached": true,
             "checked_at": "2026-12-12T13:43:29+00:00",
             "next_check_at": "2026-12-13T13:43:29+00:00"
         },
@@ -16047,7 +16047,7 @@
             "status": "ok",
             "message": null,
             "sha256": "dd44c9ed73d7ae05f0b26ad7be5d42ae0dff3267283417f8c0bb68e2a85e175d",
-            "cached": false,
+            "cached": true,
             "checked_at": "2026-12-12T13:43:24+00:00",
             "next_check_at": "2026-12-13T13:43:24+00:00"
         },
@@ -16059,7 +16059,7 @@
             "status": "review",
             "message": "Parser needs review: No explicit fuel effective date",
             "sha256": "c34d7f9e48cffa293cdf9755f5684982d680f052bddf7aefc189f67b295f3feb",
-            "cached": false,
+            "cached": true,
             "checked_at": "2026-12-12T13:43:26+00:00",
             "next_check_at": "2026-12-13T13:43:26+00:00"
         },
@@ -16083,7 +16083,7 @@
             "status": "ok",
             "message": null,
             "sha256": "61351725694d0f1f0679dedc1e1582158813f2119d998bfcf754eb4bf78a9c28",
-            "cached": false,
+            "cached": true,
             "checked_at": "2026-12-12T13:43:25+00:00",
             "next_check_at": "2026-12-13T13:43:25+00:00"
         },
@@ -16095,7 +16095,7 @@
             "status": "ok",
             "message": null,
             "sha256": "68896f6c2f756ec680c31daaaf04c9de69f1fafdfdd1506b05ecf8b9d10872e7",
-            "cached": false,
+            "cached": true,
             "checked_at": "2026-12-12T13:43:28+00:00",
             "next_check_at": "2026-12-13T13:43:28+00:00"
         },
@@ -16107,7 +16107,7 @@
             "status": "ok",
             "message": null,
             "sha256": "3e24243036a718f3ced86d7e0cd8064b96f741a3ed9972ba313f3768180e9041",
-            "cached": false,
+            "cached": true,
             "checked_at": "2026-12-12T13:43:27+00:00",
             "next_check_at": "2026-12-13T13:43:27+00:00"
         },
@@ -16119,7 +16119,7 @@
             "status": "ok",
             "message": null,
             "sha256": "355f65d1121376c7bdc88ce35c1f079da066b5e3ffb2ab7c5184b87c45d0fe2b",
-            "cached": false,
+            "cached": true,
             "checked_at": "2026-12-12T13:43:32+00:00",
             "next_check_at": "2026-12-13T13:43:32+00:00"
         },
@@ -16131,7 +16131,7 @@
             "status": "ok",
             "message": null,
             "sha256": "1d104591c543086f65ba7d3b04a993d6f27dce6735373b0dfe68a2f1e8d310e3",
-            "cached": false,
+            "cached": true,
             "checked_at": "2026-12-12T13:43:30+00:00",
             "next_check_at": "2026-12-13T13:43:30+00:00"
         },
@@ -16143,7 +16143,7 @@
             "status": "ok",
             "message": null,
             "sha256": "87460f9bbc4b594a5651c9fe5e4969e37492757f261f2a1c24fe2787d5c6f262",
-            "cached": false,
+            "cached": true,
             "checked_at": "2026-12-12T13:43:28+00:00",
             "next_check_at": "2026-12-13T13:43:28+00:00"
         },
@@ -16155,7 +16155,7 @@
             "status": "failed",
             "message": "ValueError: Publisher redirect outside approved HTTPS sources",
             "sha256": null,
-            "cached": false,
+            "cached": true,
             "checked_at": "2026-12-12T13:43:30+00:00",
             "next_check_at": "2026-12-13T13:43:30+00:00"
         },
@@ -16179,7 +16179,7 @@
             "status": "ok",
             "message": null,
             "sha256": "0ace3e1ef193b9e9ece9dcea031344b1b94de3372c68cce80370708191eaab56",
-            "cached": false,
+            "cached": true,
             "checked_at": "2026-12-12T13:43:25+00:00",
             "next_check_at": "2026-12-13T13:43:25+00:00"
         },
@@ -16191,7 +16191,7 @@
             "status": "ok",
             "message": null,
             "sha256": "ecb74bc37faab7b4af0cbbbf5abd7509a95bc6f357c261e022bbd10a1c56694d",
-            "cached": false,
+            "cached": true,
             "checked_at": "2026-12-12T13:43:26+00:00",
             "next_check_at": "2026-12-13T13:43:26+00:00"
         },
@@ -16203,7 +16203,7 @@
             "status": "ok",
             "message": null,
             "sha256": "1bbf5041ce8a7e1fb36aa31cf0c29a91931979dae63ffd795725e207240fd1b3",
-            "cached": false,
+            "cached": true,
             "checked_at": "2026-12-12T13:43:28+00:00",
             "next_check_at": "2026-12-13T13:43:28+00:00"
         },
@@ -16215,7 +16215,7 @@
             "status": "ok",
             "message": null,
             "sha256": "6cc169f1323dbb32a95d2f996674270ed9b44c92f6f004de4e1e401faed6ef4a",
-            "cached": false,
+            "cached": true,
             "checked_at": "2026-12-12T13:43:27+00:00",
             "next_check_at": "2026-12-13T13:43:27+00:00"
         },
@@ -16460,18 +16460,6 @@
             "next_check_at": "2026-12-19T13:40:05+00:00"
         },
         {
-            "fingerprint": "c77ad122da9c0e15d097dccc5d4047972d7943544ebc34b5c6dee5052afd617c",
-            "name": "DBM proposed 2027",
-            "url": "https://www.dbm.gov.ph/wp-content/uploads/Our%20Budget/2027/2027-President's-Budget-Message.pdf",
-            "cadence": "weekly",
-            "status": "ok",
-            "message": null,
-            "sha256": "d514072734c3f844978ffe94752ccee952b05d704d53cf2ebc965bd5c5ccb8bf",
-            "cached": false,
-            "checked_at": "2026-12-12T13:40:06+00:00",
-            "next_check_at": "2026-12-19T13:40:06+00:00"
-        },
-        {
             "fingerprint": "45bb792a7c5004403f332598f859128a0e818daa2c92c425400608436734ac7b",
             "name": "DBM proposed 2027",
             "url": "https://www.dbm.gov.ph/wp-content/uploads/Our%20Budget/2027/2027-President%27s-Budget-Message.pdf",
@@ -16482,6 +16470,18 @@
             "cached": false,
             "checked_at": "2026-12-11T19:34:18+00:00",
             "next_check_at": "2026-12-18T19:34:18+00:00"
+        },
+        {
+            "fingerprint": "c77ad122da9c0e15d097dccc5d4047972d7943544ebc34b5c6dee5052afd617c",
+            "name": "DBM proposed 2027",
+            "url": "https://www.dbm.gov.ph/wp-content/uploads/Our%20Budget/2027/2027-President's-Budget-Message.pdf",
+            "cadence": "weekly",
+            "status": "ok",
+            "message": null,
+            "sha256": "d514072734c3f844978ffe94752ccee952b05d704d53cf2ebc965bd5c5ccb8bf",
+            "cached": false,
+            "checked_at": "2026-12-12T13:40:06+00:00",
+            "next_check_at": "2026-12-19T13:40:06+00:00"
         },
         {
             "fingerprint": "a4e1d9547b77238d0ce9297e502f1bf7b94238b820d4d3ae646c9ad96a27dd8d",
@@ -16760,18 +16760,6 @@
             "next_check_at": "2026-12-19T13:41:47+00:00"
         },
         {
-            "fingerprint": "aae26568999c373fdd3927a77fd7da32925b30b85ec11d6958aec7dfa33a2573",
-            "name": "PNA business article 6",
-            "url": "https://www.pna.gov.ph/article/dof-jica-ink-100-b-yen-financing-deals-to-improve-ph-healthcare-economic-resilience",
-            "cadence": "weekly",
-            "status": "ok",
-            "message": null,
-            "sha256": "ed3c3bf1503f88f79ded3b6a96aa207b504956d4c032dff449c692968eb33cad",
-            "cached": false,
-            "checked_at": "2026-12-12T13:41:48+00:00",
-            "next_check_at": "2026-12-19T13:41:48+00:00"
-        },
-        {
             "fingerprint": "ecdbf45ee4d3b17485e8f05e40b8729fc6cc35392be1938385f3a366e6c81520",
             "name": "PNA business article 6",
             "url": "https://www.pna.gov.ph/article/fdi-net-inflows-reach-54-b-in-jan-sept",
@@ -16782,6 +16770,18 @@
             "cached": true,
             "checked_at": "2026-12-11T19:51:35+00:00",
             "next_check_at": "2026-12-18T19:51:35+00:00"
+        },
+        {
+            "fingerprint": "aae26568999c373fdd3927a77fd7da32925b30b85ec11d6958aec7dfa33a2573",
+            "name": "PNA business article 6",
+            "url": "https://www.pna.gov.ph/article/dof-jica-ink-100-b-yen-financing-deals-to-improve-ph-healthcare-economic-resilience",
+            "cadence": "weekly",
+            "status": "ok",
+            "message": null,
+            "sha256": "ed3c3bf1503f88f79ded3b6a96aa207b504956d4c032dff449c692968eb33cad",
+            "cached": false,
+            "checked_at": "2026-12-12T13:41:48+00:00",
+            "next_check_at": "2026-12-19T13:41:48+00:00"
         },
         {
             "fingerprint": "c1eeb2a14bb4620d53cbd458aff48a64082defe33d4b333e4a501db558162c15",
