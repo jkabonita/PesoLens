@@ -13341,6 +13341,19 @@
         },
         {
             "kind": "news",
+            "key": "0897d819340aaedcdac8df7bbf96535e42fcf499bf757539de5bfa98d10583af",
+            "title": "2027 GEA rounds to offer 6.6 GW of RE capacity",
+            "source_url": "https://bworldonline.com/economy/2026/12/09/799897/2027-gea-rounds-to-offer-6-6-gw-of-re-capacity/",
+            "period": "2026-12-09T12:10:23+00:00",
+            "published_at": "2026-12-09T12:10:23+00:00",
+            "category": "economy",
+            "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
+            "source_name": "BusinessWorld headlines",
+            "publisher": "BusinessWorld",
+            "checked_at": "2026-12-12T14:58:43+00:00"
+        },
+        {
+            "kind": "news",
             "key": "09a52191d0247b5e0d1dafced9211e8be1eb28e3e1ab074f339afd7c8db592f2",
             "title": "Scam calls surge to 3.4 million in PH in 2026 --Whoscall report",
             "source_url": "https://www.gmanetwork.com/news/money/economy/1012340/scam-calls-surge-to-3-4-million-in-ph-in-2026-whoscall-report/story/",
@@ -13455,6 +13468,19 @@
         },
         {
             "kind": "news",
+            "key": "0de155b0272f9f58a1337f3c0169f9920381a3661e70234b1c6354c0fdc41e7a",
+            "title": "DOF seeks immediate legislative action to secure PH’s share of global tax revenues",
+            "source_url": "https://www.dof.gov.ph/dof-seeks-immediate-legislative-action-to-secure-phs-share-of-global-tax-revenues/",
+            "period": "2026-11-20T04:03:37+00:00",
+            "published_at": "2026-11-20T04:03:37+00:00",
+            "category": "taxes",
+            "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
+            "source_name": "Department of Finance headlines",
+            "publisher": "Department of Finance",
+            "checked_at": "2026-12-12T14:58:44+00:00"
+        },
+        {
+            "kind": "news",
             "key": "0ff46e8ac12f5b3cd26e34c686b93d0753b73c920514e1022124c25fa6248c78",
             "title": "Stocks slump on Wall Street cues",
             "source_url": "https://www.philstar.com/business/2026/12/12/2576197/stocks-slump-wall-street-cues",
@@ -13517,6 +13543,19 @@
             "source_name": "Inquirer Business headlines",
             "publisher": "Inquirer Business",
             "checked_at": "2026-12-12T13:43:25+00:00"
+        },
+        {
+            "kind": "news",
+            "key": "13fdccd1e24397a76d4e88f3815b2ebb21a9f5c35c930b77e983c8844ff17a2d",
+            "title": "Samsung supplier SFA planning new Clark plant",
+            "source_url": "https://bworldonline.com/economy/2026/12/06/799048/samsung-supplier-sfa-planning-new-clark-plant/",
+            "period": "2026-12-06T12:29:11+00:00",
+            "published_at": "2026-12-06T12:29:11+00:00",
+            "category": "economy",
+            "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
+            "source_name": "BusinessWorld headlines",
+            "publisher": "BusinessWorld",
+            "checked_at": "2026-12-12T14:58:43+00:00"
         },
         {
             "kind": "news",
@@ -13585,6 +13624,19 @@
         },
         {
             "kind": "news",
+            "key": "1c59b0ec3be87a02452a5a05812f8a5f09f45b01e83751b8527eab18f7f8f921",
+            "title": "PSEi up, peso ends sideways vs US dollar",
+            "source_url": "https://www.pna.gov.ph/article/psei-up-peso-ends-sideways-vs-us-dollar",
+            "period": null,
+            "published_at": null,
+            "category": "economy",
+            "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
+            "source_name": "Philippine News Agency headlines",
+            "publisher": "Philippine News Agency",
+            "checked_at": "2026-12-12T13:41:44+00:00"
+        },
+        {
+            "kind": "news",
             "key": "1cb93b6d1111568726807c975668c6259bab6665e0cfac570f4da49eba6dad94",
             "title": "PPA sets P7 billion capex for next year",
             "source_url": "https://www.philstar.com/business/2026/12/11/2575940/ppa-sets-p7-billion-capex-next-year",
@@ -13598,6 +13650,19 @@
         },
         {
             "kind": "news",
+            "key": "1dc94c64945f0238b877d6a9e51a018eaa5d9c94a427e79d7e49f073f19e9167",
+            "title": "DOF leads ASEAN push on carbon markets for greater climate investments",
+            "source_url": "https://www.dof.gov.ph/dof-leads-asean-push-on-carbon-markets-for-greater-climate-investments/",
+            "period": "2026-11-13T05:02:52+00:00",
+            "published_at": "2026-11-13T05:02:52+00:00",
+            "category": "economy",
+            "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
+            "source_name": "Department of Finance headlines",
+            "publisher": "Department of Finance",
+            "checked_at": "2026-12-12T14:58:44+00:00"
+        },
+        {
+            "kind": "news",
             "key": "1dcc2eacea73b2594ac5f2d013d6f03bc95cd85eb6d5883bb4cf5f7bf6f651c6",
             "title": "Peso touches new record low of P64.25:$1 on intraday trading",
             "source_url": "https://www.gmanetwork.com/news/money/economy/1012315/peso-touches-new-record-low-of-p64-25-1-on-intraday-trading/story/",
@@ -13608,6 +13673,32 @@
             "source_name": "GMA News headlines",
             "publisher": "GMA News",
             "checked_at": "2026-12-12T13:43:24+00:00"
+        },
+        {
+            "kind": "news",
+            "key": "1e2b1a30bda711a2f8a83d22a918fb2e2409fe8f8cfe31b611f7b6673ad60694",
+            "title": "Casinos classified into five levels with top tier of $1B in investment",
+            "source_url": "https://bworldonline.com/economy/2026/12/09/799895/casinos-classified-into-five-levels-with-top-tier-of-1b-in-investment/",
+            "period": "2026-12-09T12:10:14+00:00",
+            "published_at": "2026-12-09T12:10:14+00:00",
+            "category": "economy",
+            "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
+            "source_name": "BusinessWorld headlines",
+            "publisher": "BusinessWorld",
+            "checked_at": "2026-12-12T14:58:43+00:00"
+        },
+        {
+            "kind": "news",
+            "key": "221315b520ed63aa4633a2c14b566b9a55f24dbe93562867fb58c07241c96e41",
+            "title": "Microfinance businesses benefit from financing firm, non-profit org’s tie-up",
+            "source_url": "https://www.pna.gov.ph/article/microfinance-businesses-benefit-from-financing-firm-non-profit-orgs-tie-up",
+            "period": null,
+            "published_at": null,
+            "category": "economy",
+            "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
+            "source_name": "Philippine News Agency headlines",
+            "publisher": "Philippine News Agency",
+            "checked_at": "2026-12-12T13:41:44+00:00"
         },
         {
             "kind": "news",
@@ -13661,6 +13752,19 @@
             "source_name": "The Manila Times headlines",
             "publisher": "The Manila Times",
             "checked_at": "2026-12-12T13:43:28+00:00"
+        },
+        {
+            "kind": "news",
+            "key": "2798fa643c3a4b73797ecf2a42bcd80dc42fe85c4570a58eb3bf64daf3a82d99",
+            "title": "Better healthcare, protection from economic shocks with JPY100-B financing agreements",
+            "source_url": "https://www.dof.gov.ph/better-healthcare-protection-from-economic-shocks-with-jpy100-b-financing-agreements/",
+            "period": "2026-12-10T02:22:18+00:00",
+            "published_at": "2026-12-10T02:22:18+00:00",
+            "category": "economy",
+            "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
+            "source_name": "Department of Finance headlines",
+            "publisher": "Department of Finance",
+            "checked_at": "2026-12-12T14:58:44+00:00"
         },
         {
             "kind": "news",
@@ -13769,6 +13873,19 @@
         },
         {
             "kind": "news",
+            "key": "2e2c4100b7e798c5be7e21ce8f600553b00ddb585788315695d9ea005d7665a9",
+            "title": "PEZA to develop RE facilities in its ecozones",
+            "source_url": "https://bworldonline.com/economy/2026/12/08/799633/peza-to-develop-re-facilities-in-its-ecozones/",
+            "period": "2026-12-08T11:56:15+00:00",
+            "published_at": "2026-12-08T11:56:15+00:00",
+            "category": "economy",
+            "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
+            "source_name": "BusinessWorld headlines",
+            "publisher": "BusinessWorld",
+            "checked_at": "2026-12-12T14:58:43+00:00"
+        },
+        {
+            "kind": "news",
             "key": "301862d2813a86c6909c518d1558dba330d88fc31b15f636d53a381556ebd8e5",
             "title": "Globe taps P5-B loan from Bank of China",
             "source_url": "https://business.inquirer.net/625778/globe-taps-p5-b-loan-from-bank-of-china",
@@ -13855,6 +13972,19 @@
             "basis": "Publisher headline only. Open the original article for reporting and context.",
             "source_name": "GMA Companies headlines",
             "checked_at": "2026-12-11T20:48:01+00:00"
+        },
+        {
+            "kind": "news",
+            "key": "34daa8706db90e714168947121cd2f7de8a72d3de19663278e936ea0ea9498db",
+            "title": "Bank lending, domestic liquidity up in Oct.",
+            "source_url": "https://www.pna.gov.ph/article/bank-lending-domestic-liquidity-up-in-oct",
+            "period": null,
+            "published_at": null,
+            "category": "banking",
+            "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
+            "source_name": "Philippine News Agency headlines",
+            "publisher": "Philippine News Agency",
+            "checked_at": "2026-12-12T13:41:44+00:00"
         },
         {
             "kind": "news",
@@ -13962,6 +14092,19 @@
         },
         {
             "kind": "news",
+            "key": "486a37bc77f4626f58184e32a674204fe2c74ca9717181d1062e917bcd5636e2",
+            "title": "DA, FAO in calamansi enterprise program",
+            "source_url": "https://bworldonline.com/economy/2026/12/07/799348/da-fao-in-calamansi-enterprise-program/",
+            "period": "2026-12-07T12:54:54+00:00",
+            "published_at": "2026-12-07T12:54:54+00:00",
+            "category": "economy",
+            "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
+            "source_name": "BusinessWorld headlines",
+            "publisher": "BusinessWorld",
+            "checked_at": "2026-12-12T14:58:43+00:00"
+        },
+        {
+            "kind": "news",
             "key": "49264ad0f5337c83b76ee1d2d4f28b1605da0dfb860b77ac547468015118a324",
             "title": "45 Business, Civic Groups Call For Open Budget Bicam",
             "source_url": "https://www.onenews.ph/articles/45-business-civic-groups-call-for-open-budget-bicam",
@@ -13980,11 +14123,10 @@
             "source_url": "https://www.gmanetwork.com/news/money/companies/1012280/bsp-coordinating-with-bpi-banko-to-address-customer-concerns/story/",
             "period": "2026-12-10T16:06:43+00:00",
             "published_at": "2026-12-10T16:06:43+00:00",
-            "category": "banking",
-            "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
-            "source_name": "GMA News headlines",
-            "publisher": "GMA News",
-            "checked_at": "2026-12-11T20:25:31+00:00"
+            "category": "economy",
+            "basis": "Publisher headline only. Open the original article for reporting and context.",
+            "source_name": "GMA Companies headlines",
+            "checked_at": "2026-12-11T20:48:01+00:00"
         },
         {
             "kind": "news",
@@ -13993,22 +14135,50 @@
             "source_url": "https://www.gmanetwork.com/news/money/companies/1012280/bsp-coordinating-with-bpi-banko-to-address-customer-concerns/story/",
             "period": "2026-12-10T16:06:43+00:00",
             "published_at": "2026-12-10T16:06:43+00:00",
-            "category": "economy",
-            "basis": "Publisher headline only. Open the original article for reporting and context.",
-            "source_name": "GMA Companies headlines",
-            "checked_at": "2026-12-11T20:48:01+00:00"
+            "category": "banking",
+            "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
+            "source_name": "GMA News headlines",
+            "publisher": "GMA News",
+            "checked_at": "2026-12-11T20:25:31+00:00"
         },
         {
             "kind": "news",
-            "key": "50076f81ad7e66d500b4002a1b077ccf49957b3b6ae898c8a8624890b9a52081",
-            "title": "Meralco hikes power rate by P0.0393 per kWh in December 2026",
-            "source_url": "https://www.gmanetwork.com/news/money/companies/1012332/meralco-hikes-power-rate-by-p0-393-per-kwh-in-december-2026/story/",
-            "period": "2026-12-11T05:40:57+00:00",
-            "published_at": "2026-12-11T05:40:57+00:00",
+            "key": "49fd18b7ac56458f92fe9b720ed015acab4c8c41d337b5bf5f8dcd256ba9a406",
+            "title": "Poultry industry calls for three-year import freeze",
+            "source_url": "https://bworldonline.com/economy/2026/12/06/799049/poultry-industry-calls-for-three-year-import-freeze/",
+            "period": "2026-12-06T12:30:14+00:00",
+            "published_at": "2026-12-06T12:30:14+00:00",
+            "category": "economy",
+            "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
+            "source_name": "BusinessWorld headlines",
+            "publisher": "BusinessWorld",
+            "checked_at": "2026-12-12T14:58:43+00:00"
+        },
+        {
+            "kind": "news",
+            "key": "4b35acc41ee45bd9bcb09d28e6355dfec7e3d07a4c4d7184cb3442b33e36d8c5",
+            "title": "DoE planning for additional 33.67 GW of power by 2032",
+            "source_url": "https://bworldonline.com/economy/2026/12/09/799898/doe-planning-for-additional-33-67-gw-of-power-by-2032/",
+            "period": "2026-12-09T12:10:30+00:00",
+            "published_at": "2026-12-09T12:10:30+00:00",
             "category": "energy",
-            "basis": "Publisher headline only. Open the original article for reporting and context.",
-            "source_name": "GMA Companies headlines",
-            "checked_at": "2026-12-11T20:48:01+00:00"
+            "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
+            "source_name": "BusinessWorld headlines",
+            "publisher": "BusinessWorld",
+            "checked_at": "2026-12-12T14:58:43+00:00"
+        },
+        {
+            "kind": "news",
+            "key": "4bb0faf7ce493c17edf9fc3eff8d210c694c2321d8138dfa9cf7ba64f15d03e3",
+            "title": "Rice imports could hit 5.5 MMT this year — DA",
+            "source_url": "https://bworldonline.com/economy/2026/12/08/799631/rice-imports-could-hit-5-5-mmt-this-year-da/",
+            "period": "2026-12-08T11:55:18+00:00",
+            "published_at": "2026-12-08T11:55:18+00:00",
+            "category": "economy",
+            "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
+            "source_name": "BusinessWorld headlines",
+            "publisher": "BusinessWorld",
+            "checked_at": "2026-12-12T14:58:43+00:00"
         },
         {
             "kind": "news",
@@ -14022,6 +14192,18 @@
             "source_name": "GMA News headlines",
             "publisher": "GMA News",
             "checked_at": "2026-12-12T13:43:24+00:00"
+        },
+        {
+            "kind": "news",
+            "key": "50076f81ad7e66d500b4002a1b077ccf49957b3b6ae898c8a8624890b9a52081",
+            "title": "Meralco hikes power rate by P0.0393 per kWh in December 2026",
+            "source_url": "https://www.gmanetwork.com/news/money/companies/1012332/meralco-hikes-power-rate-by-p0-393-per-kwh-in-december-2026/story/",
+            "period": "2026-12-11T05:40:57+00:00",
+            "published_at": "2026-12-11T05:40:57+00:00",
+            "category": "energy",
+            "basis": "Publisher headline only. Open the original article for reporting and context.",
+            "source_name": "GMA Companies headlines",
+            "checked_at": "2026-12-11T20:48:01+00:00"
         },
         {
             "kind": "news",
@@ -14140,6 +14322,19 @@
         },
         {
             "kind": "news",
+            "key": "5a9a591e6dcfd8733422f521a741210e809cb3284e7ba67887d95a57421e55d8",
+            "title": "PEZA roadshows to visit 14 countries next year",
+            "source_url": "https://bworldonline.com/economy/2026/12/10/800196/peza-roadshows-to-visit-14-countries-next-year/",
+            "period": "2026-12-10T13:01:18+00:00",
+            "published_at": "2026-12-10T13:01:18+00:00",
+            "category": "economy",
+            "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
+            "source_name": "BusinessWorld headlines",
+            "publisher": "BusinessWorld",
+            "checked_at": "2026-12-12T14:58:43+00:00"
+        },
+        {
+            "kind": "news",
             "key": "5b702bb0fd14a2f4712e30c90961d948266d0c3bf4153ff2d24525f7c7f2c4c6",
             "title": "Anwar hails China’s 'fairer' trade as Malaysia opens a major Beijing-backed rail link",
             "source_url": "https://www.manilatimes.net/2026/12/12/world/anwar-hails-chinas-fairer-trade-as-malaysia-opens-a-major-beijing-backed-rail-link/2488912",
@@ -14150,6 +14345,19 @@
             "source_name": "The Manila Times headlines",
             "publisher": "The Manila Times",
             "checked_at": "2026-12-12T13:43:28+00:00"
+        },
+        {
+            "kind": "news",
+            "key": "5bc61ef81b741feaec25074a44e3470651cd5a3c184783e96ee47e8fc84fbb43",
+            "title": "Japan provides ¥100 billion to fund crisis measures, support universal health",
+            "source_url": "https://bworldonline.com/economy/2026/12/09/799896/japan-provides-%c2%a5100-billion-to-fund-crisis-measures-support-universal-health/",
+            "period": "2026-12-09T12:10:10+00:00",
+            "published_at": "2026-12-09T12:10:10+00:00",
+            "category": "economy",
+            "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
+            "source_name": "BusinessWorld headlines",
+            "publisher": "BusinessWorld",
+            "checked_at": "2026-12-12T14:58:43+00:00"
         },
         {
             "kind": "news",
@@ -14192,6 +14400,19 @@
         },
         {
             "kind": "news",
+            "key": "5e1f2d2cbed8189d4b8175e6a5783f9de9e1137f459a2a6b5507dae08ac8c3ed",
+            "title": "‘Ample’ food supply to keep holiday prices stable",
+            "source_url": "https://bworldonline.com/economy/2026/12/08/799629/ample-food-supply-to-keep-holiday-prices-stable/",
+            "period": "2026-12-08T11:54:18+00:00",
+            "published_at": "2026-12-08T11:54:18+00:00",
+            "category": "economy",
+            "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
+            "source_name": "BusinessWorld headlines",
+            "publisher": "BusinessWorld",
+            "checked_at": "2026-12-12T14:58:43+00:00"
+        },
+        {
+            "kind": "news",
             "key": "5ecffc1d2623f31eab97eec89b8b06e363ed05a9acd3e1481595629c2988c081",
             "title": "ACEN pumps P7B into Zambales energy projects",
             "source_url": "https://business.inquirer.net/626032/acen-pumps-p7b-into-zambales-energy-projects",
@@ -14205,6 +14426,19 @@
         },
         {
             "kind": "news",
+            "key": "5ee4fb7a4a5f439490e4360220ebff37347d5755b5934b64fc48a4086f544662",
+            "title": "Only a third of European firms view PHL business environment as stable",
+            "source_url": "https://bworldonline.com/economy/2026/12/09/799892/only-a-third-of-european-firms-view-phl-business-environment-as-stable/",
+            "period": "2026-12-09T12:07:57+00:00",
+            "published_at": "2026-12-09T12:07:57+00:00",
+            "category": "economy",
+            "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
+            "source_name": "BusinessWorld headlines",
+            "publisher": "BusinessWorld",
+            "checked_at": "2026-12-12T14:58:43+00:00"
+        },
+        {
+            "kind": "news",
             "key": "5f050a0cfe7cd65e8cddd87233c9adf8ed1aacb57567c8bc49e357ae2f9f1146",
             "title": "Profit-taking, US Fed rate hike pull PSEi down; peso strengthens",
             "source_url": "https://www.pna.gov.ph/article/profit-taking-us-fed-rate-hike-pull-psei-down-peso-strengthens",
@@ -14213,6 +14447,19 @@
             "published_at": "2026-12-10T23:46:01.000000Z",
             "category": "economy",
             "basis": "Source headline; follow original for full context. Forecasts are not implemented price changes.",
+            "checked_at": "2026-12-12T13:41:44+00:00"
+        },
+        {
+            "kind": "news",
+            "key": "5f050a0cfe7cd65e8cddd87233c9adf8ed1aacb57567c8bc49e357ae2f9f1146",
+            "title": "Profit-taking, US Fed rate hike pull PSEi down; peso strengthens",
+            "source_url": "https://www.pna.gov.ph/article/profit-taking-us-fed-rate-hike-pull-psei-down-peso-strengthens",
+            "period": null,
+            "published_at": null,
+            "category": "economy",
+            "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
+            "source_name": "Philippine News Agency headlines",
+            "publisher": "Philippine News Agency",
             "checked_at": "2026-12-12T13:41:44+00:00"
         },
         {
@@ -14239,6 +14486,19 @@
             "source_name": "Inquirer Business headlines",
             "publisher": "Inquirer Business",
             "checked_at": "2026-12-12T13:43:25+00:00"
+        },
+        {
+            "kind": "news",
+            "key": "642cfa394e50445eef1dcf04633c692111b361c0d96bfed98445ebf95f37810b",
+            "title": "Regulatory barriers hindering medium-sized firms from joining electronics supply chain, PCCI says",
+            "source_url": "https://bworldonline.com/economy/2026/12/09/799893/regulatory-barriers-hindering-medium-sized-firms-from-joining-electronics-supply-chain-pcci-says/",
+            "period": "2026-12-09T12:09:13+00:00",
+            "published_at": "2026-12-09T12:09:13+00:00",
+            "category": "economy",
+            "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
+            "source_name": "BusinessWorld headlines",
+            "publisher": "BusinessWorld",
+            "checked_at": "2026-12-12T14:58:43+00:00"
         },
         {
             "kind": "news",
@@ -14307,6 +14567,19 @@
         },
         {
             "kind": "news",
+            "key": "698e78a06d8726fb1a17ab293313ba92ece34724085628bd801e3d2181f690d0",
+            "title": "Canadian interest in Luzon Economic Corridor focused on clean energy, transport, digital infrastructure projects",
+            "source_url": "https://bworldonline.com/economy/2026/12/06/799045/canadian-interest-in-luzon-economic-corridor-focused-on-clean-energy-transport-digital-infrastructure-projects/",
+            "period": "2026-12-06T12:25:59+00:00",
+            "published_at": "2026-12-06T12:25:59+00:00",
+            "category": "energy",
+            "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
+            "source_name": "BusinessWorld headlines",
+            "publisher": "BusinessWorld",
+            "checked_at": "2026-12-12T14:58:43+00:00"
+        },
+        {
+            "kind": "news",
             "key": "69d77b947f302953b8643054a80cb20406d2ce2fa4a18297fceaec9552bedefe",
             "title": "Meghan Markle’s father pleads not guilty to child pornography charge",
             "source_url": "https://bworldonline.com/world/2026/12/11/800289/meghan-markles-father-pleads-not-guilty-to-child-pornography-charge/",
@@ -14317,6 +14590,19 @@
             "source_name": "BusinessWorld headlines",
             "publisher": "BusinessWorld",
             "checked_at": "2026-12-12T13:43:25+00:00"
+        },
+        {
+            "kind": "news",
+            "key": "6a6a7bd41c82f677ec94f0b4aa97a04f7a456c7fbd8196ab64e8e63351b32005",
+            "title": "VinFast to build EV facility in New Clark City next year",
+            "source_url": "https://bworldonline.com/economy/2026/12/07/799352/vinfast-to-build-ev-facility-in-new-clark-city-next-year/",
+            "period": "2026-12-07T12:59:08+00:00",
+            "published_at": "2026-12-07T12:59:08+00:00",
+            "category": "economy",
+            "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
+            "source_name": "BusinessWorld headlines",
+            "publisher": "BusinessWorld",
+            "checked_at": "2026-12-12T14:58:43+00:00"
         },
         {
             "kind": "news",
@@ -14422,6 +14708,19 @@
         },
         {
             "kind": "news",
+            "key": "744d212e9146f65059ece853e0b18ba7c6307d40a804d0ece548d0e137dd1ed8",
+            "title": "NSCR Valenzuela-Malolos segment seen completed by 2028",
+            "source_url": "https://bworldonline.com/economy/2026/12/07/799350/nscr-valenzuela-malolos-segment-seen-completed-by-2028/",
+            "period": "2026-12-07T12:57:14+00:00",
+            "published_at": "2026-12-07T12:57:14+00:00",
+            "category": "economy",
+            "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
+            "source_name": "BusinessWorld headlines",
+            "publisher": "BusinessWorld",
+            "checked_at": "2026-12-12T14:58:43+00:00"
+        },
+        {
+            "kind": "news",
             "key": "751aa3e68fa01a5490ec9b1b12bb33b039456ba606d50c7e37b56031dccc6f20",
             "title": "‘Grand Theft Auto VI’ caps record-breaking run with top Game Awards win",
             "source_url": "https://bworldonline.com/arts-and-leisure/2026/12/11/800350/grand-theft-auto-vi-caps-record-breaking-run-with-top-game-awards-win/",
@@ -14445,6 +14744,19 @@
             "source_name": "Philstar headlines",
             "publisher": "Philstar",
             "checked_at": "2026-12-12T13:43:25+00:00"
+        },
+        {
+            "kind": "news",
+            "key": "7833329f1ac22c229fdd78c18133c9a6c460f77d32233156f43e60de4a3fb02c",
+            "title": "ERC sets price caps for natural gas auction",
+            "source_url": "https://bworldonline.com/economy/2026/12/08/799630/erc-sets-price-caps-for-natural-gas-auction/",
+            "period": "2026-12-08T11:55:02+00:00",
+            "published_at": "2026-12-08T11:55:02+00:00",
+            "category": "economy",
+            "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
+            "source_name": "BusinessWorld headlines",
+            "publisher": "BusinessWorld",
+            "checked_at": "2026-12-12T14:58:43+00:00"
         },
         {
             "kind": "news",
@@ -14514,12 +14826,38 @@
             "key": "7bbce1c1ddf5539777fdedb763a346649495ee4a9104cd2421cf1d5827039b98",
             "title": "HSBC: 94% of PH firms confident of international trade growth",
             "source_url": "https://www.pna.gov.ph/article/hsbc-94-of-ph-firms-confident-of-international-trade-growth",
+            "period": null,
+            "published_at": null,
+            "category": "economy",
+            "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
+            "source_name": "Philippine News Agency headlines",
+            "publisher": "Philippine News Agency",
+            "checked_at": "2026-12-12T13:41:44+00:00"
+        },
+        {
+            "kind": "news",
+            "key": "7bbce1c1ddf5539777fdedb763a346649495ee4a9104cd2421cf1d5827039b98",
+            "title": "HSBC: 94% of PH firms confident of international trade growth",
+            "source_url": "https://www.pna.gov.ph/article/hsbc-94-of-ph-firms-confident-of-international-trade-growth",
             "source_name": "PNA business",
             "period": null,
             "published_at": null,
             "category": "economy",
             "basis": "Source headline; follow original for full context. Forecasts are not implemented price changes.",
             "checked_at": "2026-12-11T19:34:31+00:00"
+        },
+        {
+            "kind": "news",
+            "key": "7ce7a26517c79e8f610516e5493150079b05705f31811eb44143ac7c7eae3c85",
+            "title": "DPWH suspends EDSA rehabilitation for Christmas",
+            "source_url": "https://bworldonline.com/economy/2026/12/08/799632/dpwh-suspends-edsa-rehabilitation-for-christmas/",
+            "period": "2026-12-08T11:55:39+00:00",
+            "published_at": "2026-12-08T11:55:39+00:00",
+            "category": "economy",
+            "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
+            "source_name": "BusinessWorld headlines",
+            "publisher": "BusinessWorld",
+            "checked_at": "2026-12-12T14:58:43+00:00"
         },
         {
             "kind": "news",
@@ -14536,6 +14874,19 @@
         },
         {
             "kind": "news",
+            "key": "7d7ab7e85c10be45ab3c4a351707302cd0841e4b9eca436b71b6ef6bd9a02a8e",
+            "title": "Siargao co-op taps DENR grant to make farms more sustainable",
+            "source_url": "https://bworldonline.com/economy/2026/12/08/799628/siargao-co-op-taps-denr-grant-to-make-farms-more-sustainable/",
+            "period": "2026-12-08T11:51:31+00:00",
+            "published_at": "2026-12-08T11:51:31+00:00",
+            "category": "economy",
+            "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
+            "source_name": "BusinessWorld headlines",
+            "publisher": "BusinessWorld",
+            "checked_at": "2026-12-12T14:58:43+00:00"
+        },
+        {
+            "kind": "news",
             "key": "7d9fa34f5ad041daf45083af1bf64c4e5fa6d2e3b772a322404a2ba085be7448",
             "title": "Europeans split on Tesla’s self-driving tech as EU vote nears",
             "source_url": "https://bworldonline.com/technology/2026/12/11/800361/europeans-split-on-teslas-self-driving-tech-as-eu-vote-nears/",
@@ -14546,6 +14897,19 @@
             "source_name": "BusinessWorld headlines",
             "publisher": "BusinessWorld",
             "checked_at": "2026-12-12T13:43:25+00:00"
+        },
+        {
+            "kind": "news",
+            "key": "7eaa668bba5fa0d6a202d7db34e4391dd22bbb3e799be7846b0c681801515094",
+            "title": "DOE bares goal to raise domestic power supply by 33K MW by 2032",
+            "source_url": "https://www.pna.gov.ph/article/doe-bares-goal-to-raise-domestic-power-supply-by-33k-mw-by-2032",
+            "period": null,
+            "published_at": null,
+            "category": "energy",
+            "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
+            "source_name": "Philippine News Agency headlines",
+            "publisher": "Philippine News Agency",
+            "checked_at": "2026-12-12T13:41:44+00:00"
         },
         {
             "kind": "news",
@@ -14690,6 +15054,19 @@
         },
         {
             "kind": "news",
+            "key": "895417262c00fb79d2aa36094f9af7e16985b17002806caec87cbee590a322eb",
+            "title": "Mactan Airport adds Japan, China services",
+            "source_url": "https://bworldonline.com/economy/2026/12/06/799046/mactan-airport-adds-japan-china-services/",
+            "period": "2026-12-06T12:26:06+00:00",
+            "published_at": "2026-12-06T12:26:06+00:00",
+            "category": "economy",
+            "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
+            "source_name": "BusinessWorld headlines",
+            "publisher": "BusinessWorld",
+            "checked_at": "2026-12-12T14:58:43+00:00"
+        },
+        {
+            "kind": "news",
             "key": "896f4f93286d06f0bd1c821a58ca62da960ed5c1cfb9678d77ceeed3755c612f",
             "title": "Over P3/liter diesel price rollback, up to P0.40/liter gasoline hike seen next week",
             "source_url": "https://www.gmanetwork.com/news/money/companies/1012308/over-p3-liter-diesel-price-rollback-up-to-p0-40-liter-gasoline-hike-seen-next-week/story/",
@@ -14725,6 +15102,19 @@
             "source_name": "Philstar headlines",
             "publisher": "Philstar",
             "checked_at": "2026-12-12T13:43:25+00:00"
+        },
+        {
+            "kind": "news",
+            "key": "8bff855feea80593866cca899e526df16a8713ce04be0b81653e4704c7c709e9",
+            "title": "BARMM LGUs turn climate challenges into investment-ready proposals via DOF-led caravan",
+            "source_url": "https://www.dof.gov.ph/barmm-lgus-turn-climate-challenges-into-investment-ready-proposals-via-dof-led-caravan/",
+            "period": "2026-11-23T04:08:37+00:00",
+            "published_at": "2026-11-23T04:08:37+00:00",
+            "category": "economy",
+            "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
+            "source_name": "Department of Finance headlines",
+            "publisher": "Department of Finance",
+            "checked_at": "2026-12-12T14:58:44+00:00"
         },
         {
             "kind": "news",
@@ -14819,6 +15209,19 @@
         },
         {
             "kind": "news",
+            "key": "94c5ceffaf96178d9723dd30597b5a62413c79e52a57f88f6ff74f77cc2c0fcc",
+            "title": "Nickel industry pledges for SDG programs hit P1.22B",
+            "source_url": "https://bworldonline.com/economy/2026/12/10/800269/nickel-industry-pledges-for-sdg-programs-hit-p1-22b/",
+            "period": "2026-12-10T13:00:56+00:00",
+            "published_at": "2026-12-10T13:00:56+00:00",
+            "category": "economy",
+            "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
+            "source_name": "BusinessWorld headlines",
+            "publisher": "BusinessWorld",
+            "checked_at": "2026-12-12T14:58:43+00:00"
+        },
+        {
+            "kind": "news",
             "key": "981322f0b49b1f0a39b4e4edce53b1a0f815c693c4a2dd1acf84e726545b5ccf",
             "title": "Can smartphones power PH’s digital future?",
             "source_url": "https://www.manilatimes.net/2026/12/06/business/sunday-business-it/can-smartphones-power-phs-digital-future/2484201",
@@ -14838,10 +15241,9 @@
             "period": "2026-12-11T10:23:14+00:00",
             "published_at": "2026-12-11T10:23:14+00:00",
             "category": "economy",
-            "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
-            "source_name": "GMA News headlines",
-            "publisher": "GMA News",
-            "checked_at": "2026-12-12T13:43:24+00:00"
+            "basis": "Publisher headline only. Open the original article for reporting and context.",
+            "source_name": "GMA Companies headlines",
+            "checked_at": "2026-12-11T20:48:01+00:00"
         },
         {
             "kind": "news",
@@ -14851,9 +15253,10 @@
             "period": "2026-12-11T10:23:14+00:00",
             "published_at": "2026-12-11T10:23:14+00:00",
             "category": "economy",
-            "basis": "Publisher headline only. Open the original article for reporting and context.",
-            "source_name": "GMA Companies headlines",
-            "checked_at": "2026-12-11T20:48:01+00:00"
+            "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
+            "source_name": "GMA News headlines",
+            "publisher": "GMA News",
+            "checked_at": "2026-12-12T13:43:24+00:00"
         },
         {
             "kind": "news",
@@ -14894,6 +15297,19 @@
             "source_name": "The Manila Times headlines",
             "publisher": "The Manila Times",
             "checked_at": "2026-12-11T21:14:01+00:00"
+        },
+        {
+            "kind": "news",
+            "key": "99e7659ea94663e6a20a4b593f0d3d037ee105231f5fa3103e20d5916186ba2f",
+            "title": "Holiday spending, pickup in gov’t activities to lift Q4 economic growth",
+            "source_url": "https://www.pna.gov.ph/article/holiday-spending-pickup-in-govt-activities-to-lift-q4-economic-growth",
+            "period": null,
+            "published_at": null,
+            "category": "economy",
+            "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
+            "source_name": "Philippine News Agency headlines",
+            "publisher": "Philippine News Agency",
+            "checked_at": "2026-12-12T13:41:44+00:00"
         },
         {
             "kind": "news",
@@ -14959,6 +15375,19 @@
             "source_name": "Philstar headlines",
             "publisher": "Philstar",
             "checked_at": "2026-12-12T13:43:25+00:00"
+        },
+        {
+            "kind": "news",
+            "key": "9ed184a9de2cda4fed642eb63e3ba143d8c630ca7c54a6e4ab6b87bb2b71f076",
+            "title": "DTI: BOI hits PHP 1 trillion investment target for 2026",
+            "source_url": "https://www.pna.gov.ph/article/dti-boi-hits-php-1-trillion-investment-target-for-2026",
+            "period": null,
+            "published_at": null,
+            "category": "economy",
+            "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
+            "source_name": "Philippine News Agency headlines",
+            "publisher": "Philippine News Agency",
+            "checked_at": "2026-12-12T13:41:44+00:00"
         },
         {
             "kind": "news",
@@ -15077,6 +15506,19 @@
         },
         {
             "kind": "news",
+            "key": "a84a5b8cf5c8ea1411c677284427a0144c2d8f9189eee4aff5f726216eed98e6",
+            "title": "House panel advances tax amnesty bill, approves global minimum tax measure",
+            "source_url": "https://bworldonline.com/economy/2026/12/07/799353/house-panel-advances-tax-amnesty-bill-approves-global-minimum-tax-measure/",
+            "period": "2026-12-07T13:01:19+00:00",
+            "published_at": "2026-12-07T13:01:19+00:00",
+            "category": "taxes",
+            "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
+            "source_name": "BusinessWorld headlines",
+            "publisher": "BusinessWorld",
+            "checked_at": "2026-12-12T14:58:43+00:00"
+        },
+        {
+            "kind": "news",
             "key": "a96fd425ade5610c9ff513c7bb38ab8fc80c5ea78e43dce921db1fad635c20bf",
             "title": "BSP, PNP Anti-Cybercrime Group sign info sharing pact to fight financial crimes",
             "source_url": "https://www.gmanetwork.com/news/money/economy/1012414/bsp-pnp-anti-cybercrime-group-sign-info-sharing-pact-to-fight-financial-crimes/story/",
@@ -15105,6 +15547,19 @@
             "key": "aae26568999c373fdd3927a77fd7da32925b30b85ec11d6958aec7dfa33a2573",
             "title": "DOF, JICA ink 100-B yen financing deals to improve PH healthcare, economic resilience",
             "source_url": "https://www.pna.gov.ph/article/dof-jica-ink-100-b-yen-financing-deals-to-improve-ph-healthcare-economic-resilience",
+            "period": null,
+            "published_at": null,
+            "category": "economy",
+            "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
+            "source_name": "Philippine News Agency headlines",
+            "publisher": "Philippine News Agency",
+            "checked_at": "2026-12-12T13:41:44+00:00"
+        },
+        {
+            "kind": "news",
+            "key": "aae26568999c373fdd3927a77fd7da32925b30b85ec11d6958aec7dfa33a2573",
+            "title": "DOF, JICA ink 100-B yen financing deals to improve PH healthcare, economic resilience",
+            "source_url": "https://www.pna.gov.ph/article/dof-jica-ink-100-b-yen-financing-deals-to-improve-ph-healthcare-economic-resilience",
             "source_name": "PNA business",
             "period": null,
             "published_at": null,
@@ -15124,6 +15579,19 @@
             "source_name": "BusinessWorld headlines",
             "publisher": "BusinessWorld",
             "checked_at": "2026-12-12T13:43:25+00:00"
+        },
+        {
+            "kind": "news",
+            "key": "aee86765c6e5705c8b8baef054f4cefcd4e0cd076fe807cbd44cdf9d99df4503",
+            "title": "Business registrations drop in November",
+            "source_url": "https://bworldonline.com/economy/2026/12/10/800198/business-registrations-drop-in-november/",
+            "period": "2026-12-10T13:02:40+00:00",
+            "published_at": "2026-12-10T13:02:40+00:00",
+            "category": "economy",
+            "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
+            "source_name": "BusinessWorld headlines",
+            "publisher": "BusinessWorld",
+            "checked_at": "2026-12-12T14:58:43+00:00"
         },
         {
             "kind": "news",
@@ -15241,6 +15709,32 @@
         },
         {
             "kind": "news",
+            "key": "b8d67214386e5f73bc91857713ca93d01d7f91d1950fcd08065c412a79c91fd9",
+            "title": "ADB, partners provide $1.07B to support PHL climate resilience",
+            "source_url": "https://bworldonline.com/economy/2026/12/08/799627/adb-partners-provide-1-07b-to-support-phl-climate-resilience/",
+            "period": "2026-12-08T11:51:04+00:00",
+            "published_at": "2026-12-08T11:51:04+00:00",
+            "category": "economy",
+            "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
+            "source_name": "BusinessWorld headlines",
+            "publisher": "BusinessWorld",
+            "checked_at": "2026-12-12T14:58:43+00:00"
+        },
+        {
+            "kind": "news",
+            "key": "b8ef85f83dc405abdb3108fceefa81ba521515d818e04976b807d33959c89fac",
+            "title": "Value creation, not company registry, the true measure of enterprises — PIDS",
+            "source_url": "https://bworldonline.com/economy/2026/12/07/799349/value-creation-not-company-registry-the-true-measure-of-enterprises-pids/",
+            "period": "2026-12-07T12:56:23+00:00",
+            "published_at": "2026-12-07T12:56:23+00:00",
+            "category": "economy",
+            "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
+            "source_name": "BusinessWorld headlines",
+            "publisher": "BusinessWorld",
+            "checked_at": "2026-12-12T14:58:43+00:00"
+        },
+        {
+            "kind": "news",
             "key": "ba7f6d56f3f5db8c58c8cde9830a215fe86374e2f452aefb3ed4fcabbf0d58e7",
             "title": "PH, Japan sign ¥100-B loan deals on healthcare access, economic shocks shield",
             "source_url": "https://www.gmanetwork.com/news/money/economy/1012249/ph-japan-sign-100-b-loan-deals-on-healthcare-access-economic-shocks-shield/story/",
@@ -15352,6 +15846,19 @@
             "category": "economy",
             "basis": "Source headline; follow original for full context. Forecasts are not implemented price changes.",
             "checked_at": "2026-12-11T19:34:31+00:00"
+        },
+        {
+            "kind": "news",
+            "key": "c1fef9afaa85a7bed6afc51147c415da158509b0f8b8a83e15d91680673b0dc9",
+            "title": "Mixed movement for oil prices next week",
+            "source_url": "https://www.pna.gov.ph/article/mixed-movement-for-oil-prices-next-week",
+            "period": null,
+            "published_at": null,
+            "category": "energy",
+            "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
+            "source_name": "Philippine News Agency headlines",
+            "publisher": "Philippine News Agency",
+            "checked_at": "2026-12-12T13:41:44+00:00"
         },
         {
             "kind": "news",
@@ -15472,6 +15979,19 @@
         },
         {
             "kind": "news",
+            "key": "cde4fb7c68d28677d902d3e7e5610b63b20cd8f22ad743d75fc182052a65a582",
+            "title": "FSCC cites resilience of PH financial system",
+            "source_url": "https://www.dof.gov.ph/fscc-cites-resilience-of-ph-financial-system/",
+            "period": "2026-12-04T01:48:42+00:00",
+            "published_at": "2026-12-04T01:48:42+00:00",
+            "category": "economy",
+            "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
+            "source_name": "Department of Finance headlines",
+            "publisher": "Department of Finance",
+            "checked_at": "2026-12-12T14:58:44+00:00"
+        },
+        {
+            "kind": "news",
             "key": "cfcda2df22d07a6e264fe7413b5c80df2ba77d572142185b5f58ca39a680f3f5",
             "title": "DOE Rolls Out Plans to Secure Fuel Supply and Reduce Dependence on Imported Fuels",
             "source_url": "https://doe.gov.ph/doe-rolls-out-plans-to-secure-fuel-supply-and-reduce-dependence-on-imported-fuels",
@@ -15573,6 +16093,19 @@
         },
         {
             "kind": "news",
+            "key": "dae7f6bf04ec398e892ce6bb673e4f6ff77cb804b9f329b795894e583e982d8f",
+            "title": "Financial executives call for gov’t agencies to initiate their own corruption investigations",
+            "source_url": "https://bworldonline.com/economy/2026/12/09/799894/financial-executives-call-for-govt-agencies-to-initiate-their-own-corruption-investigations/",
+            "period": "2026-12-09T12:09:52+00:00",
+            "published_at": "2026-12-09T12:09:52+00:00",
+            "category": "economy",
+            "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
+            "source_name": "BusinessWorld headlines",
+            "publisher": "BusinessWorld",
+            "checked_at": "2026-12-12T14:58:43+00:00"
+        },
+        {
+            "kind": "news",
             "key": "dcb82708a50b93be52ca530fc5fd90fc62aab0e40bda1826a50f01b3816bf8e0",
             "title": "PH nickel sector puts P1.22B toward UN goals",
             "source_url": "https://business.inquirer.net/625771/ph-nickel-sector-puts-p1-22b-toward-un-goals",
@@ -15612,15 +16145,16 @@
         },
         {
             "kind": "news",
-            "key": "e1261fad44f327ad3fe7236517a104a83b5b295acdf2ce6bc75c1cbbe1748c16",
-            "title": "Globe's 917Ventures backs Whale's PH expansion",
-            "source_url": "https://www.gmanetwork.com/news/money/companies/1012376/globe-s-917ventures-backs-whale-s-ph-expansion/story/",
-            "period": "2026-12-11T13:19:53+00:00",
-            "published_at": "2026-12-11T13:19:53+00:00",
+            "key": "df1907cdc02116017a84f916663be980440a06593d14f7c20cd95e403996cef8",
+            "title": "ADB joins talks on Luzon Economic Corridor financing",
+            "source_url": "https://www.dof.gov.ph/adb-joins-talks-on-luzon-economic-corridor-financing/",
+            "period": "2026-12-02T04:17:52+00:00",
+            "published_at": "2026-12-02T04:17:52+00:00",
             "category": "economy",
-            "basis": "Publisher headline only. Open the original article for reporting and context.",
-            "source_name": "GMA Companies headlines",
-            "checked_at": "2026-12-11T20:48:01+00:00"
+            "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
+            "source_name": "Department of Finance headlines",
+            "publisher": "Department of Finance",
+            "checked_at": "2026-12-12T14:58:44+00:00"
         },
         {
             "kind": "news",
@@ -15637,6 +16171,18 @@
         },
         {
             "kind": "news",
+            "key": "e1261fad44f327ad3fe7236517a104a83b5b295acdf2ce6bc75c1cbbe1748c16",
+            "title": "Globe's 917Ventures backs Whale's PH expansion",
+            "source_url": "https://www.gmanetwork.com/news/money/companies/1012376/globe-s-917ventures-backs-whale-s-ph-expansion/story/",
+            "period": "2026-12-11T13:19:53+00:00",
+            "published_at": "2026-12-11T13:19:53+00:00",
+            "category": "economy",
+            "basis": "Publisher headline only. Open the original article for reporting and context.",
+            "source_name": "GMA Companies headlines",
+            "checked_at": "2026-12-11T20:48:01+00:00"
+        },
+        {
+            "kind": "news",
             "key": "e3053f84c9adc88f936be96df56dc2b920359414eec0bae181925dc3dfc3a1fd",
             "title": "Bicam begins deliberations on P7.2-T budget for 2027",
             "source_url": "https://www.pna.gov.ph/article/bicam-begins-deliberations-on-p72-t-budget-for-2027",
@@ -15646,6 +16192,19 @@
             "category": "budget",
             "basis": "Source headline; follow original for full context. Forecasts are not implemented price changes.",
             "checked_at": "2026-12-12T13:41:48+00:00"
+        },
+        {
+            "kind": "news",
+            "key": "e3977e1b1915c5f4669de815f6354152aa702bdbdb2db3bb5b016f4f39c1a861",
+            "title": "From creative talent to creative value: ASEAN’s next growth story",
+            "source_url": "https://bworldonline.com/economy/2026/12/09/799891/from-creative-talent-to-creative-value-aseans-next-growth-story/",
+            "period": "2026-12-09T12:07:35+00:00",
+            "published_at": "2026-12-09T12:07:35+00:00",
+            "category": "economy",
+            "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
+            "source_name": "BusinessWorld headlines",
+            "publisher": "BusinessWorld",
+            "checked_at": "2026-12-12T14:58:43+00:00"
         },
         {
             "kind": "news",
@@ -15700,6 +16259,19 @@
         },
         {
             "kind": "news",
+            "key": "eae8eda639845d33acc63d6b7253ed4a8735dd8cb160a21c809439a229c00d99",
+            "title": "AI readiness held back by gaps in PHL employer guidance, access to training",
+            "source_url": "https://bworldonline.com/economy/2026/12/06/798920/ai-readiness-held-back-by-gaps-in-phl-employer-guidance-access-to-training/",
+            "period": "2026-12-06T12:27:23+00:00",
+            "published_at": "2026-12-06T12:27:23+00:00",
+            "category": "economy",
+            "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
+            "source_name": "BusinessWorld headlines",
+            "publisher": "BusinessWorld",
+            "checked_at": "2026-12-12T14:58:43+00:00"
+        },
+        {
+            "kind": "news",
             "key": "ecdbf45ee4d3b17485e8f05e40b8729fc6cc35392be1938385f3a366e6c81520",
             "title": "FDI net inflows reach $5.4-B in Jan-Sept",
             "source_url": "https://www.pna.gov.ph/article/fdi-net-inflows-reach-54-b-in-jan-sept",
@@ -15737,6 +16309,19 @@
         },
         {
             "kind": "news",
+            "key": "ef15a2fffda8d805ca22e622b12bfd3c1838656b868a6a515756b4169a984637",
+            "title": "Maharlika, Bain in talks to co-invest in Luzon Economic Corridor projects",
+            "source_url": "https://bworldonline.com/economy/2026/12/07/799351/maharlika-bain-in-talks-to-co-invest-in-luzon-economic-corridor-projects/",
+            "period": "2026-12-07T12:58:07+00:00",
+            "published_at": "2026-12-07T12:58:07+00:00",
+            "category": "economy",
+            "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
+            "source_name": "BusinessWorld headlines",
+            "publisher": "BusinessWorld",
+            "checked_at": "2026-12-12T14:58:43+00:00"
+        },
+        {
+            "kind": "news",
             "key": "ef2f47beac1411839791b035e0eb478d9584d8b75e3b58837bcbc92d1c674c9c",
             "title": "Bills seek wider deposit insurance coverage",
             "source_url": "https://www.philstar.com/business/2026/12/12/2576196/bills-seek-wider-deposit-insurance-coverage",
@@ -15747,6 +16332,19 @@
             "source_name": "Philstar headlines",
             "publisher": "Philstar",
             "checked_at": "2026-12-12T13:43:25+00:00"
+        },
+        {
+            "kind": "news",
+            "key": "f074e8bd6f83572a08a438adad999a3c3e6fe55c864ee9d24acea0ba1fca3f39",
+            "title": "DEPDev: Growing labor force calls for more investments, skills dev’t",
+            "source_url": "https://www.pna.gov.ph/article/depdev-growing-labor-force-calls-for-more-investments-skills-devt",
+            "period": null,
+            "published_at": null,
+            "category": "economy",
+            "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
+            "source_name": "Philippine News Agency headlines",
+            "publisher": "Philippine News Agency",
+            "checked_at": "2026-12-12T13:41:44+00:00"
         },
         {
             "kind": "news",
@@ -15918,6 +16516,19 @@
         },
         {
             "kind": "news",
+            "key": "fe7138fa5f2f0b1e269bcb1deafa126625045f92324d7c9043981a54761b7ceb",
+            "title": "Public comment sought on appliance safety rules",
+            "source_url": "https://bworldonline.com/economy/2026/12/10/800197/public-comment-sought-on-appliance-safety-rules/",
+            "period": "2026-12-10T13:01:57+00:00",
+            "published_at": "2026-12-10T13:01:57+00:00",
+            "category": "economy",
+            "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
+            "source_name": "BusinessWorld headlines",
+            "publisher": "BusinessWorld",
+            "checked_at": "2026-12-12T14:58:43+00:00"
+        },
+        {
+            "kind": "news",
             "key": "ff22d1e95dc5afd391e36677caee13f9665d2113ec45b2d1ed6fdadfebfaf5d0",
             "title": "Investing in the frontlines: Unilab Foundation, Iloilo province partner to elevate barangay health workers",
             "source_url": "https://business.inquirer.net/626201/investing-in-the-frontlines-unilab-foundation-iloilo-province-partner-to-elevate-barangay-health-workers",
@@ -15980,6 +16591,18 @@
             "next_check_at": "2026-12-13T13:43:30+00:00"
         },
         {
+            "fingerprint": "1d9b11ddf08c3c629ef544b81acb7191b898cf67d766cc3b070e38a47586da9d",
+            "name": "BusinessWorld headlines",
+            "url": "https://bworldonline.com/category/economy/feed/",
+            "cadence": "daily",
+            "status": "ok",
+            "message": null,
+            "sha256": "03dc5dcab098b0234b821238f7953017fc71e1de1cce8e4463241846b242ea4b",
+            "cached": false,
+            "checked_at": "2026-12-12T14:58:43+00:00",
+            "next_check_at": "2026-12-13T14:58:43+00:00"
+        },
+        {
             "fingerprint": "a5549a0d374e226ffe06c71463f2fa926efbd0de023a6f36af236e6fd77edd64",
             "name": "BusinessWorld headlines",
             "url": "https://bworldonline.com/feed/",
@@ -16002,6 +16625,18 @@
             "cached": true,
             "checked_at": "2026-12-12T13:43:29+00:00",
             "next_check_at": "2026-12-13T13:43:29+00:00"
+        },
+        {
+            "fingerprint": "cf63627fb9cfb37555b5a76ad832ef8c070d17f6516cd234e76b45cc114cfb27",
+            "name": "Department of Finance headlines",
+            "url": "https://www.dof.gov.ph/feed/",
+            "cadence": "daily",
+            "status": "ok",
+            "message": null,
+            "sha256": "1ba050b20053ec066d49736f9e9611c4c35e3c005aa61481b5ddfaf4cf2b0fbc",
+            "cached": false,
+            "checked_at": "2026-12-12T14:58:44+00:00",
+            "next_check_at": "2026-12-13T14:58:44+00:00"
         },
         {
             "fingerprint": "82a9a1fc5c65e92ee57ad170faeb329cf4989dd1f780980c9428ddd1932db901",
@@ -16158,6 +16793,18 @@
             "cached": true,
             "checked_at": "2026-12-12T13:43:30+00:00",
             "next_check_at": "2026-12-13T13:43:30+00:00"
+        },
+        {
+            "fingerprint": "b6aecff6a40ecc5fc95e2ac75dda0423fb95c93acc698ce4a87b72983dc4b552",
+            "name": "Philippine News Agency headlines",
+            "url": "https://www.pna.gov.ph/news/business",
+            "cadence": "daily",
+            "status": "ok",
+            "message": null,
+            "sha256": "9ce7940e52c8f53c9ade39d379135fa75062b7abe81ef46b078c03d20d624a87",
+            "cached": true,
+            "checked_at": "2026-12-12T13:41:44+00:00",
+            "next_check_at": "2026-12-13T13:41:44+00:00"
         },
         {
             "fingerprint": "32994f6197da51557ef184c8a81d6827ea38ab938a9da85cb18ca8f730bef8fc",
@@ -16688,18 +17335,6 @@
             "next_check_at": "2026-12-19T13:39:59+00:00"
         },
         {
-            "fingerprint": "b6aecff6a40ecc5fc95e2ac75dda0423fb95c93acc698ce4a87b72983dc4b552",
-            "name": "PNA business",
-            "url": "https://www.pna.gov.ph/news/business",
-            "cadence": "weekly",
-            "status": "ok",
-            "message": null,
-            "sha256": "9ce7940e52c8f53c9ade39d379135fa75062b7abe81ef46b078c03d20d624a87",
-            "cached": false,
-            "checked_at": "2026-12-12T13:41:44+00:00",
-            "next_check_at": "2026-12-19T13:41:44+00:00"
-        },
-        {
             "fingerprint": "b52f3fe7d521dd79ef869677df67495680d239491f2356365238f1ab2e36d6fd",
             "name": "PNA business article 1",
             "url": "https://www.pna.gov.ph/article/ipophl-eyes-financing-program-for-creatives",
@@ -16760,18 +17395,6 @@
             "next_check_at": "2026-12-19T13:41:47+00:00"
         },
         {
-            "fingerprint": "ecdbf45ee4d3b17485e8f05e40b8729fc6cc35392be1938385f3a366e6c81520",
-            "name": "PNA business article 6",
-            "url": "https://www.pna.gov.ph/article/fdi-net-inflows-reach-54-b-in-jan-sept",
-            "cadence": "weekly",
-            "status": "ok",
-            "message": null,
-            "sha256": "6442ad4ae2d19cd1e5e4c3d762a5bda1ad8b6768f9a4cc54bc86fcaa63271050",
-            "cached": true,
-            "checked_at": "2026-12-11T19:51:35+00:00",
-            "next_check_at": "2026-12-18T19:51:35+00:00"
-        },
-        {
             "fingerprint": "aae26568999c373fdd3927a77fd7da32925b30b85ec11d6958aec7dfa33a2573",
             "name": "PNA business article 6",
             "url": "https://www.pna.gov.ph/article/dof-jica-ink-100-b-yen-financing-deals-to-improve-ph-healthcare-economic-resilience",
@@ -16782,6 +17405,18 @@
             "cached": false,
             "checked_at": "2026-12-12T13:41:48+00:00",
             "next_check_at": "2026-12-19T13:41:48+00:00"
+        },
+        {
+            "fingerprint": "ecdbf45ee4d3b17485e8f05e40b8729fc6cc35392be1938385f3a366e6c81520",
+            "name": "PNA business article 6",
+            "url": "https://www.pna.gov.ph/article/fdi-net-inflows-reach-54-b-in-jan-sept",
+            "cadence": "weekly",
+            "status": "ok",
+            "message": null,
+            "sha256": "6442ad4ae2d19cd1e5e4c3d762a5bda1ad8b6768f9a4cc54bc86fcaa63271050",
+            "cached": true,
+            "checked_at": "2026-12-11T19:51:35+00:00",
+            "next_check_at": "2026-12-18T19:51:35+00:00"
         },
         {
             "fingerprint": "c1eeb2a14bb4620d53cbd458aff48a64082defe33d4b333e4a501db558162c15",
