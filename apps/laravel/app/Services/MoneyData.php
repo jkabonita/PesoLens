@@ -39,7 +39,7 @@ class MoneyData
             'fx_stale' => $fxDate ? Carbon::parse($fxDate, 'Asia/Manila')->lt(now('Asia/Manila')->startOfDay()->subDays(4)) : true,
             'economy_history' => $all->where('kind', 'economy')->values(),
             'budgets' => $all->where('kind', 'budget')->values(),
-            'bank_fees' => $all->where('kind', 'bank_fee')->unique('key')->values(),
+            'bank_fees' => $all->where('kind', 'bank_fee')->unique('key')->sortBy('title')->values(),
             'institutions' => $all->where('kind', 'institution')->unique('key')->sortBy('title')->values(),
             'fuel_news' => $all->where('kind', 'fuel_news')->unique('key')->values(),
             'transfers' => $all->where('kind', 'bank_transfer')->unique('key')->values(),

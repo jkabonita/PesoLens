@@ -62,8 +62,43 @@ CURATED={
  'DBP':('https://www.dbp.ph/',['Development Bank of the Philippines']),
  'BanKo':('https://www.banko.com.ph/',['BPI Direct BanKO, Inc., A Savings Bank']),
  'J.P. Morgan':('https://www.jpmorgan.com/',['JP Morgan Chase Bank, N.A.']),
+ 'AllBank':('https://www.allbank.ph/',['AllBank (A Thrift Bank), Inc.']),
+ 'PSBank':('https://www.psbank.com.ph/',['Philippine Savings Bank']),
+ 'City Savings Bank':('https://www.citysavings.com.ph/',['City Savings Bank, Inc.']),
+ 'Maybank':('https://www.maybank.com.ph/',['Maybank Philippines, Incorporated','Maybank Philippines, Inc.']),
+ 'UNO Digital Bank':('https://www.uno.bank/',['UNObank, Inc.','UNO Digital Bank, Inc.']),
+ 'UnionDigital Bank':('https://uniondigitalbank.io/',['UnionDigital Bank Inc.']),
+ 'MUFG Bank':('https://www.bk.mufg.jp/global/',['MUFG Bank, Ltd.','MUFG Bank, Ltd. - Manila Branch']),
+ 'HSBC':('https://www.hsbc.com.ph/',['The Hongkong and Shanghai Banking Corporation Limited']),
+ 'CTBC Bank':('https://www.ctbcbank.com.ph/',['CTBC Bank (Philippines) Corp.','CTBC Bank (Philippines) Corporation']),
+ 'Sterling Bank of Asia':('https://www.sterlingbankasia.com/',['Sterling Bank of Asia, Inc. (A Savings Bank)']),
+ 'Philippine Business Bank':('https://www.pbb.com.ph/',['Philippine Business Bank, Inc., A Savings Bank']),
+ 'China Bank Savings':('https://www.cbs.com.ph/',['China Bank Savings, Inc.']),
+ 'OFBank':('https://www.ofbank.com.ph/',['Overseas Filipino Bank, Inc.','Overseas Filipino Bank, Inc., A Digital Bank of LANDBANK']),
+ 'Standard Chartered Bank':('https://www.sc.com/ph/',['Standard Chartered Bank']),
+ 'Cebuana Lhuillier Bank':('https://www.cebuanalhuillierbank.com/',['Cebuana Lhuillier Rural Bank, Inc.']),
+ 'CARD Bank':('https://www.cardbankph.com/',['Card Bank, Inc. (A Microfinance - Oriented Rural Bank)']),
+ 'Cantilan Bank':('https://www.cantilanbank.com/',['Cantilan Bank, Inc. (A Rural Bank)']),
+ 'WealthBank':('https://www.wealthbank.com.ph/',['Wealth Development Bank Corporation']),
+ 'Yuanta Savings Bank':('https://www.yuanta.com.ph/',['Yuanta Savings Bank Philippines, Inc.']),
+ 'UOB':('https://www.uobgroup.com/',['United Overseas Bank Limited, Manila Branch']),
+ 'Bank of China Manila':('https://www.bankofchina.com.ph/',['Bank of China (Hongkong) Limited-Manila Branch']),
 }
 REVIEWED_ASSETS={
+ 'BDO':'https://www.bdo.com.ph/content/dam/bdounibank/en-ph/global/logos/logo-BDO-transparent.svg',
+ 'UnionBank':'https://www.unionbankph.com/modules/unionbank/js/build/static/media/ubLogo.d104ba37.svg',
+ 'Security Bank':'https://www.securitybank.com/wp-content/themes/sb/img/sbc-logo-new.svg',
+ 'PSBank':'https://www.psbank.com.ph/media/1065/psbank-logo.png',
+ 'Netbank':'https://netbank.ph/wp-content/uploads/2024/08/Netbank-logo-1.svg',
+ 'China Bank Savings':'https://www.cbs.com.ph/assets/images/cbs_logo.png',
+ 'CTBC Bank':'https://www.ctbcbank.com.ph/images/logo.jpg',
+ 'Inquirer Business':'https://business.inquirer.net/inq2016/nav2022/images/inq2016.svg',
+ 'Cebuana Lhuillier Bank':'https://www.cebuanalhuillierbank.com/wp-content/themes/clrb/images/clrb-logo.png',
+ 'City Savings Bank':'https://www.citysavings.com.ph/assets/img/csb_logo.png',
+ 'UNO Digital Bank':'https://www.uno.bank/wp-content/uploads/2022/05/unobankweb2-01.png',
+ 'Department of Finance':'https://www.dof.gov.ph/wp-content/uploads/2024/04/DOF.png',
+ 'Philippine News Agency':'https://www.pna.gov.ph/_ipx/f_webp&q_75&s_80x80/images/logo.webp',
+ 'OFBank':'https://www.ofbank.com.ph/images/OFBank_newLogo_09012025.png',
  'LANDBANK':'https://www.landbank.com/assets/landbank-logo.png',
  'Bank of Commerce':'https://www.bankcom.com.ph/wp-content/uploads/2018/12/BOC-Logo-1.png',
  'Chinabank':'https://www.chinabank.ph/view-file/header/ATqwC37k19R1hWZ6Ch4cCH618sQEox-metaQ0JDX05FV19MT0dPX1dISVRFX2Nyb3BwZWQucG5n-.png',
@@ -78,7 +113,7 @@ REJECTED_URLS={
  'Mindanao Times':'soledad/images/.*logo.png|monsterinsights', 'BPI Direct BanKO, Inc., A Savings Bank':'bpi/main-navigation', 'BanKo':'bpi/main-navigation', 'DZRH':'rhtv-logo',
  'J.P. Morgan':'chase.com',
 }
-DARK_BACKGROUNDS={'Metrobank','RCBC','EastWest','CIMB','OwnBank','Philippine Bank of Communications','Bank of Commerce','Chinabank','Luzon Development Bank'}
+DARK_BACKGROUNDS={'BDO','Security Bank','Inquirer Business','China Bank Savings','Cebuana Lhuillier Bank','OFBank','Metrobank','RCBC','EastWest','CIMB','OwnBank','Philippine Bank of Communications','Bank of Commerce','Chinabank','Luzon Development Bank'}
 
 def rejected(row):
     return row['name'] in REJECTED_URLS and bool(re.search(REJECTED_URLS[row['name']],row.get('remote_url',row.get('url','')),re.I))
@@ -125,7 +160,9 @@ def image_asset(body):
         return body,'svg'
     with Image.open(io.BytesIO(body)) as img:
         if img.width<16 or img.height<16 or img.width*img.height>16_000_000:raise ValueError('Image dimensions unsuitable for logo')
-        img=img.convert('RGBA');img.thumbnail((320,160));out=io.BytesIO();img.save(out,format='PNG',optimize=True)
+        img=img.convert('RGBA')
+        if not img.getchannel('A').getbbox():raise ValueError('Institution image is fully transparent')
+        img.thumbnail((320,160));out=io.BytesIO();img.save(out,format='PNG',optimize=True)
         return out.getvalue(),'png'
 
 def candidates(body,base):
@@ -144,7 +181,7 @@ def candidates(body,base):
         except (ValueError,TypeError):pass
     for node in soup.select('header img, .navbar img, .logo img, img'):
         description=' '.join([str(node.get('alt','')),str(node.get('class','')),str(node.get('id','')),str(node.get('src',''))]).lower()
-        parent=node.find_parent('a');parent_url=urlparse(urljoin(base,parent.get('href',''))) if parent else None
+        parent=node.find_parent('a');parent_url=urlparse(urljoin(base,parent['href'])) if parent and parent.get('href') else None
         home_link=parent_url and parent_url.hostname==urlparse(base).hostname and parent_url.path in {'/',''}
         identity_parent=node.find_parent(class_=re.compile(r'^(?:logo|brand|navbar-brand|site-branding)$',re.I)) or node.find_parent(id=re.compile(r'^(?:logo|brand)$',re.I))
         if not (home_link or identity_parent or (node.find_parent('header') and 'logo' in description)):continue
@@ -199,7 +236,7 @@ def build_tasks(records_path=None):
 def inspect(task):
     row={'name':task['name'],'source_url':task['site'],'checked_at':datetime.now(timezone.utc).isoformat(),'aliases':sorted(task['aliases'])}
     try:
-        with httpx.Client(timeout=httpx.Timeout(10,connect=6),headers={'User-Agent':'PesoLensBot/1.0 (+public-civic-tracker; weekly identity cache)'}) as client:
+        with httpx.Client(timeout=httpx.Timeout(20,connect=8),headers={'User-Agent':'Mozilla/5.0 (compatible; PesoLensBot/1.0; +public-civic-tracker; weekly identity cache)'}) as client:
             options=[]
             if task.get('known'):options.append((task['known'],'site icon' if re.search(r'favicon|apple-touch-icon|\.ico(?:[?#]|$)',task['known'],re.I) else 'logo'))
             # Known official assets are checked before a page request.
