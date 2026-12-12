@@ -1109,7 +1109,7 @@
     "sha256": "f588a267082591c41ed6ad98f90e0620e0a10f0f9e7578760145a985c96c2671",
     "match": "Bank of Commerce",
     "checked_on": "2026-12-12",
-    "dark_background": true,
+    "dark_background": false,
     "review_method": "Official rendered page asset; validated and cached locally"
   },
   {

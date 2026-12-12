@@ -113,7 +113,7 @@ REJECTED_URLS={
  'Mindanao Times':'soledad/images/.*logo.png|monsterinsights', 'BPI Direct BanKO, Inc., A Savings Bank':'bpi/main-navigation', 'BanKo':'bpi/main-navigation', 'DZRH':'rhtv-logo',
  'J.P. Morgan':'chase.com',
 }
-DARK_BACKGROUNDS={'BDO','Security Bank','Inquirer Business','China Bank Savings','Cebuana Lhuillier Bank','OFBank','Metrobank','RCBC','EastWest','CIMB','OwnBank','Philippine Bank of Communications','Bank of Commerce','Chinabank','Luzon Development Bank'}
+DARK_BACKGROUNDS={'BDO','Security Bank','Inquirer Business','China Bank Savings','Cebuana Lhuillier Bank','OFBank','Metrobank','RCBC','EastWest','CIMB','OwnBank','Philippine Bank of Communications','Chinabank','Luzon Development Bank'}
 
 def rejected(row):
     return row['name'] in REJECTED_URLS and bool(re.search(REJECTED_URLS[row['name']],row.get('remote_url',row.get('url','')),re.I))

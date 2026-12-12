@@ -4,7 +4,7 @@ import hashlib
 import json
 import time
 from pathlib import Path
-from urllib.parse import urlparse
+from urllib.parse import urljoin, urlparse
 
 import httpx
 from bs4 import BeautifulSoup
@@ -34,9 +34,10 @@ def smoke(url, wait, revision=None):
             page = BeautifulSoup(response.content, 'lxml')
             assert page.find('h1') and len(page.select('main')) == 1, path
             assert len(page.select('nav[aria-label="Main navigation"] a')) == 8, path
-            assets.update(node['src'] for node in page.select('img[src]') if node['src'].startswith('/assets/'))
-            assets.update(node['href'] for node in page.select('link[rel="stylesheet"][href]') if node['href'].startswith('/'))
-            assets.update(node['src'] for node in page.select('script[src]') if node['src'].startswith('/'))
+            for node in page.select('img[src], link[rel="stylesheet"][href], script[src]'):
+                asset = urljoin(url, node.get('src') or node['href'])
+                if urlparse(asset).netloc == urlparse(url).netloc:
+                    assets.add(asset)
         money = client.get('/api/v1/money')
         assert money.status_code == 200
         data = money.json()
