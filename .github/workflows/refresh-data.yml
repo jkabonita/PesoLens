@@ -111,7 +111,7 @@ jobs:
           git switch -C main origin/main
           git merge --no-ff "$branch" -m "Merge validated public data refresh $RUN_ID"
           python scripts/validate_public_data.py
-          php apps/laravel/artisan test
+          (cd apps/laravel && php artisan test)
           git push origin main
           echo "revision=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
           echo "Validated $branch and merged it into main." >> "$GITHUB_STEP_SUMMARY"
