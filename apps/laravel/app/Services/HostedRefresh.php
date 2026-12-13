@@ -7,6 +7,8 @@ use Illuminate\Support\Facades\Cache;
 
 class HostedRefresh
 {
+    private const CRYPTO_RETRY_SECONDS = 300;
+
     // A sleeping instance only needs the most recent slot for each feed.
     public const JOBS = [
         'fx' => ['30 10 * * 1-5', 'pesolens:refresh --fx'],
@@ -26,9 +28,15 @@ class HostedRefresh
             $slot = (new CronExpression($cron))->getPreviousRunDate($now, 0, true, 'Asia/Manila');
             $last = $results[$mode] ?? [];
             $current = ($last['slot'] ?? 0) >= $slot->getTimestamp();
+            $state = $current ? $last['state'] : 'pending';
+            // A failed feed can recover after the provider cooldown. Older workers only stored the slot.
+            if ($mode === 'crypto' && $state === 'failed' && ($last['attempts'] ?? 1) < 2) {
+                $retryAt = ($last['failed_at'] ?? $last['slot']) + self::CRYPTO_RETRY_SECONDS;
+                $state = $now->getTimestamp() < $retryAt ? 'retrying' : 'pending';
+            }
             $status[$mode] = [
                 'due' => $slot->format(DATE_ATOM),
-                'state' => $current ? $last['state'] : 'pending',
+                'state' => $state,
                 'last_success' => $last['last_success'] ?? null,
             ];
         }
@@ -39,7 +47,7 @@ class HostedRefresh
     public function runDue(callable $run): void
     {
         foreach ($this->status() as $mode => $candidate) {
-            if (in_array($candidate['state'], ['ok', 'failed'], true)) {
+            if (! in_array($candidate['state'], ['pending', 'running'], true)) {
                 continue;
             }
             $command = self::JOBS[$mode][1];
@@ -50,12 +58,15 @@ class HostedRefresh
             }
             try {
                 $job = $this->status()[$mode];
-                if (in_array($job['state'], ['ok', 'failed'], true)) {
+                if (! in_array($job['state'], ['pending', 'running'], true)) {
                     continue;
                 }
                 $results = Cache::get('hosted-refresh-results', []);
+                $slot = strtotime($job['due']);
+                $previous = $results[$mode] ?? [];
                 $results[$mode] = [
-                    'slot' => strtotime($job['due']), 'state' => 'running',
+                    'slot' => $slot, 'state' => 'running',
+                    'attempts' => ($previous['slot'] ?? null) === $slot ? ($previous['attempts'] ?? 1) + 1 : 1,
                     'last_success' => $job['last_success'],
                 ];
                 Cache::forever('hosted-refresh-results', $results);
@@ -63,6 +74,8 @@ class HostedRefresh
                 $results[$mode]['state'] = $success ? 'ok' : 'failed';
                 if ($success) {
                     $results[$mode]['last_success'] = now('Asia/Manila')->toIso8601String();
+                } else {
+                    $results[$mode]['failed_at'] = now()->getTimestamp();
                 }
                 Cache::forever('hosted-refresh-results', $results);
             } finally {

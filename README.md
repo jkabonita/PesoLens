@@ -33,7 +33,7 @@ All pages share the same desktop/mobile navigation and footer, including /wages.
 
 ## Automatic updates
 
-GitHub Actions is configured to refresh Neon from the default branch. In Philippine time, crypto runs hourly at minute 45, headlines every three hours at minute 15, and economic, budget, bank, fuel and tax sources plus section links daily at 09:05. Official FX runs weekdays at 10:30. Tuesday jobs check regional wages and the bulk snapshot at 08:00 and up to 40 institution images at 08:20. Render serves the application without a cron service. Schedules depend on GitHub Actions availability. Check /sources for actual retrieval times.
+Render deploys GitLab main after CI passes. A worker in the web service updates Neon, and [GitLab schedules](DEPLOYMENT.md#temporary-gitlab-cicd) verify its progress. In Philippine time, crypto runs hourly at minute 45, headlines every three hours at minute 15, and economic, budget, bank, fuel and tax sources plus section links daily at 09:05. Official FX runs weekdays at 10:30. Regional wage checks run on Tuesdays at 08:00. Institution images ship with each release. After sleep, the worker catches up on the most recent check for each feed. Check /sources for actual retrieval times.
 
 ~~~powershell
 php apps/laravel/artisan sahod:refresh

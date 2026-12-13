@@ -2,15 +2,31 @@ services:
   - type: web
     name: pesolens-neon-render
     runtime: docker
-    repo: https://github.com/jkabonita/PesoLens
+    repo: https://gitlab.com/jkabonita/pesolens
     branch: main
     region: singapore
     plan: free
     dockerfilePath: ./Dockerfile
     dockerContext: .
-    autoDeployTrigger: commit
+    autoDeployTrigger: checksPass
     healthCheckPath: /healthz
     envVars:
+      - key: APP_URL
+        value: https://pesolens-neon-render.onrender.com
+      - key: DB_CONNECTION
+        value: pgsql
+      - key: DB_SSLMODE
+        value: require
+      - key: TRUST_PROXIES
+        value: "true"
+      - key: CACHE_STORE
+        value: database
+      - key: SESSION_DRIVER
+        value: database
+      - key: QUEUE_CONNECTION
+        value: sync
+      - key: PESOLENS_HOSTED_REFRESH
+        value: "true"
       - key: APP_KEY
         sync: false
       - key: DATABASE_URL

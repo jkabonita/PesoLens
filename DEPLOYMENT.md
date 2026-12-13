@@ -1,6 +1,6 @@
 PesoLens runs as one Render Docker web service with Laravel, nginx and native Python. Neon project tiny-moon-46309142 (organization org-orange-sun-54648310) holds persistent PostgreSQL data. The existing Neon Realtime and private uploads configuration is preserved in neon.ts.
 
-Render deploys main. Deployment changes were developed on codex/neon-render-deploy. Use the repository's Verify application and deployment workflow before merging code: it runs Laravel and Python tests, builds the Docker image, starts it against PostgreSQL 18, checks all pages, calculators, APIs, exports and visible assets, and repeats initialization to check safe startup.
+Render deploys [GitLab main](https://gitlab.com/jkabonita/pesolens/-/tree/main) after the GitLab pipeline passes. See [Temporary GitLab CI/CD](#temporary-gitlab-cicd) for the active refresh schedules. The GitHub workflows described below are paused during the migration.
 
 Required Render environment variables:
 
@@ -50,9 +50,9 @@ When GitHub is unavailable, local commits and backups remain usable. They do not
 
 ## Temporary GitLab CI/CD
 
-The private GitLab mirror uses main. The existing Render Docker service tracks that branch with **After CI Checks Pass**. Render waits for GitLab tests and the container smoke test. Keep the GitHub Blueprint on manual sync during this period because its YAML still specifies the original repository. The GitHub instructions above apply after switching back.
+The public GitLab repository uses `main`. The existing Render Docker service tracks that branch with **After CI Checks Pass**. Render waits for GitLab tests and the container smoke test. The GitLab copy of `render.yaml` describes this setup. Keep the original GitHub Blueprint paused to prevent it from switching the service back. Check that `/healthz` reports the full GitLab commit SHA after deployment. The GitHub instructions above apply after switching back.
 
-Set PESOLENS_HOSTED_REFRESH=true on the Render service. The supervised worker serializes Laravel and Python checks, stores completed slots in the Neon database cache, and catches up on the newest missed slot after sleep. It runs independently of web requests. The read-only /api/v1/refresh-status endpoint reports pending, running, ok or failed for each mode. A successful run can still have individual unavailable sources. See /sources for details. Python response caches are local to the running instance. The weekly wage job stages changes for review. The daily economic check includes the money sources that the GitHub weekly task also visits.
+Set PESOLENS_HOSTED_REFRESH=true on the Render service. The supervised worker serializes Laravel and Python checks, stores completed slots in the Neon database cache, and catches up on the newest missed slot after sleep. It runs independently of web requests. The read-only /api/v1/refresh-status endpoint reports pending, running, retrying, ok or failed for each mode. A failed crypto check gets one retry after five minutes if the same hourly slot is still current. The GitLab job waits during this cooldown. A successful run can still have individual unavailable sources. See /sources for details. Python response caches are local to the running instance. The weekly wage job stages changes for review. The daily economic check includes the money sources that the GitHub weekly task also visits.
 
 Use these GitLab pipeline schedule descriptions on main. The first word selects the check. GitLab lists Asia/Singapore for the same UTC+8 hours as Asia/Manila. The schedule job reads the status endpoint and waits for the relevant checks. Database access, app credentials, and scraper settings remain on Render. No deploy hook or separate cron service is required.
 
