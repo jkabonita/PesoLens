@@ -74,7 +74,14 @@ jobs:
           LOG_CHANNEL: stderr
           SAHOD_PYTHON: python
           GROK_ENABLED: 'false'
+          CRAWL4AI_ENABLED: 'true'
+          CRAWL4AI_API_KEY: ${{ secrets.CRAWL4AI_API_KEY }}
+          CRAWL4AI_MAX_REQUESTS: '12'
+          CRAWL4AI_TIMEOUT: '45'
         run: |
+          if [[ -z "$CRAWL4AI_API_KEY" ]]; then
+            echo 'Missing CRAWL4AI_API_KEY repository secret'; exit 1
+          fi
           mode="$INPUT_MODE"
           if [[ -z "$mode" ]]; then
             case "$EVENT_SCHEDULE" in

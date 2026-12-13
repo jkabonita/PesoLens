@@ -13,7 +13,7 @@ if environment.exists():
  for line in environment.read_text(encoding='utf-8').splitlines():
   name,separator,value=line.partition('=')
   value=value.strip().strip('"').strip("'")
-  if separator and name in {'GROQ_API_KEY','GROK_API_KEY','APP_KEY'} and len(value)>20:
+  if separator and name in {'GROQ_API_KEY','GROK_API_KEY','APP_KEY','CRAWL4AI_API_KEY'} and len(value)>20:
    secrets.append(value.encode())
 violations=[];total=0;count=0;identities=[];image_hashes={}
 for filename in files:
@@ -29,7 +29,7 @@ for filename in files:
   image_hashes[filename]=hashlib.sha256(content).hexdigest()
  total+=len(content);count+=1
  if len(content)>50_000_000:violations.append({'path':filename,'reason':'oversized file'})
- if any(value in content for value in secrets) or re.search(rb'(?:gsk_[A-Za-z0-9]{25,}|xai-[A-Za-z0-9]{25,}|gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{40,})',content):
+ if any(value in content for value in secrets) or re.search(rb'(?:sk_live_[A-Za-z0-9]{25,}|gsk_[A-Za-z0-9]{25,}|xai-[A-Za-z0-9]{25,}|gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{40,})',content):
   violations.append({'path':filename,'reason':'credential-shaped content'})
 for identity in identities:
  filename='apps/laravel/public'+identity['url']

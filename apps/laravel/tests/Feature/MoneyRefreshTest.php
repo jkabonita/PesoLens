@@ -77,4 +77,18 @@ class MoneyRefreshTest extends TestCase
         $this->artisan('pesolens:refresh', ['--fx' => true, '--news' => true])->assertFailed();
         Process::assertNothingRan();
     }
+
+    public function test_cloud_settings_reach_python_through_cached_application_config(): void
+    {
+        config(['sahodcheck.crawl4ai' => [
+            'CRAWL4AI_ENABLED' => 'true', 'CRAWL4AI_API_KEY' => 'test-only-key',
+            'CRAWL4AI_MAX_REQUESTS' => '2', 'CRAWL4AI_TIMEOUT' => '30',
+        ]]);
+        $this->prepareResult('ok', '2026-12-12T10:30:00+08:00');
+        $this->artisan('pesolens:refresh', ['--fx' => true])->assertSuccessful();
+        Process::assertRan(fn ($process) => $process->environment['CRAWL4AI_API_KEY'] === 'test-only-key'
+            && $process->environment['CRAWL4AI_ENABLED'] === 'true'
+            && $process->environment['CRAWL4AI_MAX_REQUESTS'] === '2'
+            && ! str_contains(implode(' ', $process->command), 'test-only-key'));
+    }
 }

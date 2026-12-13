@@ -196,7 +196,7 @@ def collect_news(fetcher,records):
     for name,url,hosts in FEEDS:
         try:
             config=next((s for s in NEWS_SOURCES if s['name']==name),{'mode':'feed','business':True})
-            content=fetcher.get(name+' headlines',url,True)
+            content=fetcher.render(name+' headlines',url,True) if config['mode']=='html' and hasattr(fetcher,'render') else fetcher.get(name+' headlines',url,True)
             if config['mode']=='discovery':
                 listing=BeautifulSoup(content,'lxml');links=[]
                 for node in listing.select('a[href],link[href]'):

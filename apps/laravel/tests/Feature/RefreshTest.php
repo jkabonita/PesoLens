@@ -59,6 +59,19 @@ class RefreshTest extends TestCase
         $this->assertDatabaseHas('update_runs', ['status' => 'failed']);
     }
 
+    public function test_cloud_settings_reach_the_weekly_wage_process(): void
+    {
+        config(['sahodcheck.crawl4ai' => [
+            'CRAWL4AI_ENABLED' => 'true', 'CRAWL4AI_API_KEY' => 'test-only-key',
+            'CRAWL4AI_MAX_REQUESTS' => '2', 'CRAWL4AI_TIMEOUT' => '30',
+        ]]);
+        $this->prepareResult();
+        $this->artisan('sahod:refresh')->assertSuccessful();
+        Process::assertRan(fn ($process) => $process->environment['CRAWL4AI_API_KEY'] === 'test-only-key'
+            && $process->environment['CRAWL4AI_TIMEOUT'] === '30'
+            && ! str_contains(implode(' ', $process->command), 'test-only-key'));
+    }
+
     public function test_missing_observation_does_not_erase_a_published_value(): void
     {
         $before = DB::table('cpi_observations')->where('region', 'I')->where('component', '0 - ALL ITEMS')->where('period', '2026-11-01')->value('value');

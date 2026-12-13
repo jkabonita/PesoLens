@@ -31,7 +31,7 @@ class RefreshMoney extends Command
         }
         try {
             $output = storage_path('app/private/money-'.$mode.'.json');
-            $result = Process::timeout(900)->env(['PYTHONUTF8' => '1'])->run([
+            $result = Process::timeout(900)->env(array_merge(config('sahodcheck.crawl4ai'), ['PYTHONUTF8' => '1']))->run([
                 config('sahodcheck.python'), base_path('../../services/ingestion/money.py'), '--mode', $mode,
                 '--output', $output, '--cache', storage_path('app/private/money-cache'),
             ]);
