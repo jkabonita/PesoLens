@@ -50,15 +50,20 @@ When GitHub is unavailable, local commits and backups remain usable. They do not
 
 ## Temporary GitLab CI/CD
 
-The private GitLab mirror uses its `main` branch for production. In the existing Render service, change the connected repository to `jkabonita/pesolens` in GitLab, choose `main`, and turn off automatic deploys so the GitLab pipeline controls deployment. Keep the existing service and database. In GitLab CI/CD variables, set `RENDER_DEPLOY_HOOK_URL` as a masked, protected variable scoped to `production` and set `RENDER_DEPLOY_ENABLED=true` after confirming Render points to GitLab. The deploy job waits for the matching commit at `/healthz` and checks public pages, assets and APIs.
+The private GitLab mirror uses main. The existing Render Docker service tracks that branch with **After CI Checks Pass**. Render waits for GitLab tests and the container smoke test. Keep the GitHub Blueprint on manual sync during this period because its YAML still specifies the original repository. The GitHub instructions above apply after switching back.
 
-For scheduled refreshes, add protected, masked `APP_KEY`, `DATABASE_URL` and `DATABASE_URL_UNPOOLED` variables scoped to `production-data`. Set the optional Crawl4AI or LlamaParse settings in the same scope if using those providers. Create pipeline schedules for `main` with time zone `Asia/Manila` and the following `REFRESH_MODE` variables:
+Set PESOLENS_HOSTED_REFRESH=true on the Render service. The supervised worker serializes Laravel and Python checks, stores completed slots in the Neon database cache, and catches up on the newest missed slot after sleep. It runs independently of web requests. The read-only /api/v1/refresh-status endpoint reports pending, running, ok or failed for each mode. A successful run can still have individual unavailable sources. See /sources for details. Python response caches are local to the running instance. The weekly wage job stages changes for review. The daily economic check includes the money sources that the GitHub weekly task also visits.
 
-| Refresh mode | Cron (Manila time) |
+Use these GitLab pipeline schedule descriptions on main. The first word selects the check. GitLab lists Asia/Singapore for the same UTC+8 hours as Asia/Manila. The schedule job reads the status endpoint and waits for the relevant checks. Database access, app credentials, and scraper settings remain on Render. No deploy hook or separate cron service is required.
+
+| Description | Cron at UTC+8 |
 | --- | --- |
-| `daily` (official data and section links) | `5 9 * * *` |
-| `news` (news and confirmed fuel reports) | `15 8 * * *` |
-| `fx` (official BSP rates) | `30 10 * * 1-5` |
-| `weekly` (wages and weekly economic sources) | `0 8 * * 2` |
+| Daily economic data and section links | 5 9 * * * |
+| News and confirmed fuel reports | 15 2-23/3 * * * |
+| FX official BSP rates | 30 10 * * 1-5 |
+| Weekly wage and statistics review | 0 8 * * 2 |
+| Crypto quotes and history | 45 * * * * |
 
-Refresh jobs are serialized and persist source request caches. Validated observations go directly into the existing database; schedules do not require a Render cron service or a new deploy. Run each schedule once from GitLab to check its credentials and source results. When switching back to GitHub, disable these GitLab schedules to avoid duplicate production refreshes and reconnect the original Render repository.
+Scheduled pipelines use GitLab runner minutes. If a schedule is delayed or the quota is exhausted, the worker checks due sources when the service next runs. Institution images ship in the tested container. Use the existing image refresh and validation scripts when updating the bundled catalog.
+
+Before restoring GitHub Actions, pause the GitLab schedules, set PESOLENS_HOSTED_REFRESH=false on Render and switch the service back to the original GitHub main branch. Check /healthz for the expected revision before restoring Blueprint auto-sync.

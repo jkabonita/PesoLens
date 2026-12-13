@@ -1,4 +1,4 @@
-stages: [test, build, deploy, refresh]
+stages: [test, build, refresh]
 
 variables:
   DEPLOYMENT_URL: https://pesolens-neon-render.onrender.com
@@ -61,56 +61,13 @@ container_smoke:
   after_script:
     - docker logs --tail 100 pesolens || true
 
-deploy_render:
-  stage: deploy
-  image: python:3.13-slim-bookworm
-  resource_group: render-production
-  environment:
-    name: production
-    url: $DEPLOYMENT_URL
-  rules:
-    - if: '$CI_PIPELINE_SOURCE != "schedule" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $RENDER_DEPLOY_ENABLED == "true"'
-  script:
-    - pip install -r services/ingestion/requirements.lock
-    - python scripts/deploy_render.py
-    - python scripts/smoke_deployment.py "$DEPLOYMENT_URL" --wait 900 --revision "$CI_COMMIT_SHA"
-
 refresh_public_data:
-  extends: .laravel_runtime
   stage: refresh
-  resource_group: public-data-refresh
-  environment:
-    name: production-data
-    action: access
+  image: python:3.13-alpine
+  variables:
+    GIT_DEPTH: '1'
   rules:
     - if: '$CI_PIPELINE_SOURCE == "schedule" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
-  timeout: 60 minutes
-  variables:
-    APP_ENV: production
-    APP_DEBUG: 'false'
-    DB_CONNECTION: pgsql
-    CACHE_STORE: database
-    SESSION_DRIVER: database
-    QUEUE_CONNECTION: sync
-    LOG_CHANNEL: stderr
-    SAHOD_PYTHON: /tmp/pesolens-venv/bin/python
-    GROK_ENABLED: 'false'
-  cache:
-    key: pesolens-source-cache-v1
-    paths:
-      - apps/laravel/storage/app/private/money-cache/
-      - apps/laravel/storage/app/private/updates/source_hashes.json
-      - apps/laravel/storage/app/private/updates/llm_attempt_hashes.json
-    when: always
+  timeout: 45 minutes
   script:
-    - test -n "${APP_KEY:-}" && test -n "${DATABASE_URL:-}" && test -n "${DATABASE_URL_UNPOOLED:-}"
-    - >-
-      curl --fail --silent --show-error --location
-      https://github.com/astral-sh/uv/releases/download/0.10.0/uv-x86_64-unknown-linux-gnu.tar.gz
-      --output /tmp/pesolens-uv.tar.gz
-    - tar -xzf /tmp/pesolens-uv.tar.gz -C /tmp
-    - /tmp/uv-x86_64-unknown-linux-gnu/uv venv --python 3.13 --seed /tmp/pesolens-venv
-    - export PATH="/tmp/pesolens-venv/bin:$PATH"
-    - pip install -r services/ingestion/requirements.lock
-    - bash scripts/refresh_hosted.sh "${REFRESH_MODE:-daily}"
-    - python scripts/smoke_deployment.py "$DEPLOYMENT_URL" --wait 180
+    - python scripts/check_refresh.py

@@ -64,7 +64,15 @@ class MoneyData
             'publishers' => $publishers,
             'documents' => $all->where('kind', 'document')->values(), 'sources' => $sources,
             'section_context' => $all->where('kind', 'source_context')->values(),
-            'schedule' => ['daily' => 'Daily 09:05 Asia/Manila for economic data and section links. Section links become stale after 48 hours.', 'weekly' => 'Tuesday 08:00 Asia/Manila', 'fx' => 'Weekdays 10:30 Asia/Manila', 'news' => 'Every three hours at minute 15 Asia/Manila; Actions may be delayed; stale after six hours', 'crypto' => 'Hourly at minute 45; Actions may be delayed; stale after two hours', 'institution_images' => 'Tuesday 08:20 Asia/Manila; seven-day per-site cache; at most 40 sites per run', 'financial_source_requests_on_page_load' => false, 'llm_requests_on_page_load' => false, 'location_requests_on_page_load' => 'Automatic unless disabled; browser permission applies', 'remote_logos' => false],
+            'schedule' => [
+                'daily' => 'Daily 09:05 Asia/Manila for economic data and section links. Section links become stale after 48 hours.',
+                'weekly' => 'Tuesday 08:00 Asia/Manila', 'fx' => 'Weekdays 10:30 Asia/Manila',
+                'news' => 'Every three hours at minute 15 Asia/Manila. Stale after six hours.',
+                'crypto' => 'Hourly at minute 45. Stale after two hours.',
+                'institution_images' => config('sahodcheck.hosted_refresh') ? 'Bundled with each release' : 'Tuesday 08:20 Asia/Manila',
+                'financial_source_requests_on_page_load' => false, 'llm_requests_on_page_load' => false,
+                'location_requests_on_page_load' => 'Automatic unless disabled. Browser permission applies.', 'remote_logos' => false,
+            ],
         ];
     }
 }
