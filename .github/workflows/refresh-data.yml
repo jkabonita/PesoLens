@@ -49,7 +49,7 @@ jobs:
         run: |
           python -m pytest services/ingestion -q
           cd apps/laravel && php artisan test
-      - uses: actions/cache@v4
+      - uses: actions/cache/restore@v4
         with:
           path: |
             apps/laravel/storage/app/private/money-cache
@@ -58,6 +58,7 @@ jobs:
           key: source-cache-${{ github.run_id }}
           restore-keys: source-cache-
       - name: Crawl sources, validate observations and update Neon
+        id: crawl
         env:
           EVENT_SCHEDULE: ${{ github.event.schedule }}
           INPUT_MODE: ${{ inputs.mode }}
@@ -85,6 +86,15 @@ jobs:
             esac
           fi
           bash scripts/refresh_hosted.sh "$mode"
+      - name: Persist source request limits even if later publication fails
+        if: always() && (steps.crawl.outcome == 'success' || steps.crawl.outcome == 'failure')
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            apps/laravel/storage/app/private/money-cache
+            apps/laravel/storage/app/private/updates/source_hashes.json
+            apps/laravel/storage/app/private/updates/llm_attempt_hashes.json
+          key: source-cache-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Validate public changes and merge successful update into main
         id: publish
         env:

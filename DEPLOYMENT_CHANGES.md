@@ -60,3 +60,11 @@ Automated execution verified after account requirements were resolved:
 - Scheduled workflows are enabled and use the verified execution path. Their next clock-triggered run has not yet occurred during this verification; GitHub can delay scheduled starts. Failed or restricted upstream sources remain visible and retain previously verified records.
 
 Code was developed on codex/neon-render-deploy and merged into main. Production data exports use a separate codex/data-refresh branch before merging. No paid Render cron, background worker or Render database was created. Previously cancelled Wasmer resources remain removed.
+
+December 13, 2026 hosted refresh verification:
+
+- Kept GitHub Actions scheduling at the user's request, without adding a paid Render cron service. News/inflation remains daily 08:15 Philippine time, FX weekdays 10:30, and bulk data/images weekly Tuesday.
+- Manually dispatched the production news refresh in Actions run 49048199869. It passed 27 Python tests and 35 Laravel tests / 201 assertions, processed 203 observations with four source issues, updated Neon, exported public snapshots, merged commit 23b9871eaa96a181ada5db3cbfbc7ce70bd2a69e and deployed it.
+- Render confirmed deployment dep-dceuq9k0916s7399h2q0 live with that exact revision. The workflow verified 11 pages, APIs, calculations, CSV exports and 99 assets. Known source restrictions/review states remain visible and verified records are retained.
+- Paused all three former local Codex refresh automations after the hosted run succeeded, avoiding duplicate laptop scraping. Production schedules require neither the laptop nor Codex to be open.
+- Split Actions source-cache restore/save, saving after ingestion even if publication later fails. Run-attempt cache keys preserve retry state. Updated README and architecture documents to describe the actual Render/Neon deployment.
