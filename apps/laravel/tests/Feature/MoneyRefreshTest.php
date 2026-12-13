@@ -112,4 +112,31 @@ class MoneyRefreshTest extends TestCase
         $this->artisan('pesolens:refresh', ['--crypto' => true])->assertFailed();
         $this->getJson('/api/v1/money')->assertOk()->assertJsonPath('crypto.0.value', 50000)->assertJsonPath('crypto.0.source_status', 'failed');
     }
+
+    public function test_history_updates_one_series_and_retains_chart_during_provider_failure(): void
+    {
+        $stamp = now()->startOfHour();
+        $prices = [];
+        for ($i = 0; $i <= 168; $i++) {
+            $prices[] = [$stamp->copy()->subHours(168 - $i)->getTimestampMs(), 100 + $i / 10];
+        }
+        $row = ['kind' => 'crypto_history', 'key' => 'bitcoin', 'title' => 'Bitcoin history', 'period' => 'rolling-7d',
+            'prices' => $prices, 'currency' => 'USD', 'provider' => 'CoinGecko direct fallback',
+            'provider_updated_at' => $stamp->toIso8601String(), 'source_name' => 'CoinGecko history bitcoin',
+            'source_url' => 'https://api.coingecko.com/api/v3/coins/bitcoin/market_chart?vs_currency=usd&days=7'];
+        $check = ['name' => $row['source_name'], 'url' => $row['source_url'], 'status' => 'ok', 'cadence' => 'hourly',
+            'checked_at' => $stamp->toIso8601String(), 'next_check_at' => $stamp->copy()->addHour()->toIso8601String(), 'cached' => false];
+        $path = $this->temporaryStorage.'/app/private/money-crypto.json';
+        file_put_contents($path, json_encode(['records' => [$row], 'checks' => [$check]]));
+        $this->artisan('pesolens:refresh', ['--crypto' => true])->assertSuccessful();
+        $row['prices'][168][1] = 120;
+        file_put_contents($path, json_encode(['records' => [$row], 'checks' => [$check]]));
+        $this->artisan('pesolens:refresh', ['--crypto' => true])->assertSuccessful();
+        $this->assertDatabaseCount('money_records', 1);
+        $this->getJson('/api/v1/money')->assertJsonPath('crypto_history.bitcoin.prices.168.1', 120)->assertJsonPath('crypto_history.bitcoin.stale', false);
+        $check['status'] = 'failed';
+        file_put_contents($path, json_encode(['records' => [], 'checks' => [$check]]));
+        $this->artisan('pesolens:refresh', ['--crypto' => true])->assertFailed();
+        $this->getJson('/api/v1/money')->assertJsonPath('crypto_history.bitcoin.prices.168.1', 120)->assertJsonPath('crypto_history.bitcoin.source_status', 'failed');
+    }
 }

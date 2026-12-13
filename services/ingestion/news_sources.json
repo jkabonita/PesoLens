@@ -581,5 +581,65 @@
         "business": false
       }
     ]
+  },
+  {
+    "name": "BitPinas",
+    "url": "https://bitpinas.com/feed/",
+    "home": "https://bitpinas.com/",
+    "hosts": [
+      "bitpinas.com",
+      "www.bitpinas.com"
+    ],
+    "mode": "feed",
+    "business": false,
+    "verified_on": "2026-12-13",
+    "provenance": "https://bitpinas.com/",
+    "source_type": "publisher",
+    "coverage": "national"
+  },
+  {
+    "name": "Bilyonaryo",
+    "url": "https://bilyonaryo.com/feed/",
+    "home": "https://bilyonaryo.com/",
+    "hosts": [
+      "bilyonaryo.com",
+      "www.bilyonaryo.com"
+    ],
+    "mode": "feed",
+    "business": true,
+    "verified_on": "2026-12-13",
+    "provenance": "https://bilyonaryo.com/",
+    "source_type": "publisher",
+    "coverage": "national"
+  },
+  {
+    "name": "Baguio Herald Express",
+    "url": "https://baguioheraldexpressonline.com/feed/",
+    "home": "https://baguioheraldexpressonline.com/",
+    "hosts": [
+      "baguioheraldexpressonline.com",
+      "www.baguioheraldexpressonline.com"
+    ],
+    "mode": "feed",
+    "business": false,
+    "verified_on": "2026-12-13",
+    "provenance": "https://baguioheraldexpressonline.com/",
+    "source_type": "publisher",
+    "coverage": "regional"
+  },
+  {
+    "name": "Department of Energy",
+    "url": "https://doe.gov.ph/press-releases",
+    "home": "https://doe.gov.ph/press-releases",
+    "hosts": [
+      "doe.gov.ph",
+      "www.doe.gov.ph"
+    ],
+    "mode": "html",
+    "business": false,
+    "verified_on": "2026-12-13",
+    "provenance": "https://doe.gov.ph/press-releases",
+    "source_type": "government",
+    "coverage": "national"
   }
 ]

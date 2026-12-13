@@ -4,7 +4,7 @@ from datetime import datetime, timezone, timedelta
 import httpx
 import pytest
 
-from crypto import COINS, parse_market, collect_crypto
+from crypto import COINS, parse_market, parse_history, collect_crypto
 from llamaparse_client import LlamaParser, ParseError, ENDPOINT
 from expansion import parse_markdown_links, parse_feed
 
@@ -34,13 +34,29 @@ def test_crypto_provider_failure_uses_validated_fallback():
     class Fetcher:
         def __init__(self):self.errors=[]
         def get(self,name,url,daily,ttl_seconds):
-            assert ttl_seconds==3600
-            if name=='Crypto Data Aggregator':return b'{"error":"unavailable"}'
+            assert ttl_seconds==3000
+            if name.startswith('Crypto Data Aggregator'):return b'{"error":"unavailable"}'
+            if 'history' in name:return json.dumps({'prices':history_prices()})
             return json.dumps(markets())
         def invalid(self,name,error):self.errors.append(name)
     f=Fetcher();records=[];collect_crypto(f,records)
-    assert len(records)==5 and f.errors==['Crypto Data Aggregator']
-    assert all(r['source_name']=='CoinGecko direct fallback' for r in records)
+    assert len(records)==10 and len(f.errors)==6
+    assert all(r['provider']=='CoinGecko direct fallback' for r in records)
+    assert len([r for r in records if r['kind']=='crypto_history'])==5
+
+
+def history_prices():
+    end=datetime.now(timezone.utc)
+    return [[(end-timedelta(hours=168-i)).timestamp()*1000,100+i/10] for i in range(169)]
+
+
+def test_history_preserves_provider_points_and_rejects_bad_series():
+    prices=history_prices()
+    row=parse_history(json.dumps({'prices':prices}),'bitcoin','Provider')
+    assert row['prices']==prices and row['currency']=='USD' and row['period']=='rolling-7d'
+    for bad in [prices[:30],list(reversed(prices)),prices[:-10],prices[:60]+prices[70:],prices+[prices[-1]],
+            [[p[0],False] for p in prices],[[p[0],float('nan')] for p in prices]]:
+        with pytest.raises(ValueError):parse_history(json.dumps({'prices':bad}),'bitcoin','Provider')
 
 
 def parser(monkeypatch,tmp_path,handler):

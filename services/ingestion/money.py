@@ -73,8 +73,8 @@ class Fetcher:
   from llamaparse_client import LlamaParser
   self.fallback=LlamaParser(directory)
   self.client=httpx.Client(timeout=15,follow_redirects=False,transport=httpx.HTTPTransport(retries=2),headers={'User-Agent':'PesoLensBot/1.0 (+public-civic-tracker; bounded cached requests)'})
- def render(self,name,url,daily=False):
-  return self.get(name,url,daily,render=True)
+ def render(self,name,url,daily=False,ttl_seconds=None):
+  return self.get(name,url,daily,render=True,ttl_seconds=ttl_seconds)
  def get(self,name,url,daily=False,render=False,ttl_seconds=None):
   if urlparse(url).scheme!='https' or urlparse(url).hostname not in HOSTS:raise ValueError('Source is not allowlisted')
   key=hashlib.sha256(url.encode()).hexdigest();meta=self.directory/(key+'.json');body=self.directory/(key+'.bin')
@@ -86,7 +86,8 @@ class Fetcher:
     if current['status']=='failed':raise ValueError('Source already failed in this run')
     return body.read_bytes()
   old=json.loads(meta.read_text()) if meta.exists() else {};ttl=ttl_seconds or (86400 if daily else 604800)
-  retry_with_crawler=self.crawler.enabled and html_source(url) and (render or old.get('status') in {'failed','review'}) and not old.get('crawl4ai_attempted')
+  cooldown=old.get('crawl4ai_retry_at') and NOW()<datetime.fromisoformat(old['crawl4ai_retry_at'])
+  retry_with_crawler=self.crawler.enabled and html_source(url) and (render or old.get('status') in {'failed','review'}) and not old.get('crawl4ai_attempted') and not cooldown
   if old and not retry_with_crawler and (NOW()-datetime.fromisoformat(old['checked_at'])).total_seconds()<ttl:
    self.checks.append({**old,'name':name,'url':url,'cached':True,'cadence':'hourly' if ttl<86400 else ('daily' if daily else 'weekly'),'next_check_at':(datetime.fromisoformat(old['checked_at'])+timedelta(seconds=ttl)).isoformat()})
    if old['status']=='failed':raise ValueError('Previous check failed; next scheduled retry pending')
@@ -98,9 +99,15 @@ class Fetcher:
   if '/_api/' in url:headers['Accept']='application/json;odata=nometadata'
   checked=NOW()
   row={'name':name,'url':url,'checked_at':checked.isoformat(),'next_check_at':(checked+timedelta(seconds=ttl)).isoformat(),'cadence':'hourly' if ttl<86400 else ('daily' if daily else 'weekly'),'cached':False}
+  if old.get('crawl4ai_retry_at') and checked < datetime.fromisoformat(old['crawl4ai_retry_at']):
+   row['crawl4ai_retry_at']=old['crawl4ai_retry_at']
   def cloud_page():
    row['crawl4ai_attempted']=True
+   if row.get('crawl4ai_retry_at'):
+    raise ValueError('Crawl4AI failed-source cooldown active; direct publisher checks continue')
+   row['crawl4ai_retry_at']=(checked+timedelta(hours=12)).isoformat()
    page=self.crawler.get(url,HOSTS)
+   row.pop('crawl4ai_retry_at',None)
    row.update(status='ok',transport='crawl4ai',final_url=page.final_url,crawl4ai_engine=page.engine,crawl4ai_credits=page.credits)
    return page.content
   try:
@@ -138,6 +145,7 @@ class Fetcher:
   for row in reversed(self.checks):
    if row['name']==name and row['status']=='ok':
     row.update(status='review',message='Parser needs review: '+str(error)[:180])
+    if row.get('transport')=='crawl4ai':row['crawl4ai_retry_at']=(NOW()+timedelta(hours=12)).isoformat()
     (self.directory/(hashlib.sha256(row['url'].encode()).hexdigest()+'.json')).write_text(json.dumps(row),encoding='utf-8');break
 
 def parse_gotyme_transfer(content):

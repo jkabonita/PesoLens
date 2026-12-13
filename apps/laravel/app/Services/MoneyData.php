@@ -23,10 +23,11 @@ class MoneyData
             $item['checked_date'] = Carbon::parse($row->checked_at, 'UTC')->timezone('Asia/Manila')->toDateString();
             $item['source_status'] = $source?->status ?? 'unknown';
             $item['stale'] = Carbon::parse($row->checked_at, 'UTC')->lt(now()->subDays($row->kind === 'fx' ? 2 : 8));
-            if ($row->kind === 'crypto') {
+            if (in_array($row->kind, ['crypto', 'crypto_history'])) {
                 $item['stale'] = Carbon::parse($item['provider_updated_at'] ?? $row->checked_at, 'UTC')->lt(now()->subHours(2));
             }
             if ($row->kind === 'news') {
+                $item['stale'] = Carbon::parse($row->checked_at, 'UTC')->lt(now()->subHours(6));
                 $host = parse_url($row->source_url, PHP_URL_HOST);
                 $publisher = $publishers->first(fn ($publisher) => in_array($host, $publisher['hosts'], true));
                 $item['publisher'] = $publisher['name'] ?? $item['publisher'] ?? preg_replace('/ (headlines|feed)$/', '', $row->source_name);
@@ -35,12 +36,16 @@ class MoneyData
             return $item;
         });
         $fxDate = $all->where('kind', 'fx')->max('period');
+        $news = $all->where('kind', 'news')->groupBy('key')->map(fn ($rows) => $rows->sortBy(fn ($row) => empty($row['published_at']) ? 2 : (($row['retrieval_method'] ?? '') === 'crawl4ai-google-news' ? 1 : 0)
+        )->first())->sortByDesc(fn ($row) => $row['published_at'] ?? '')->values();
 
         return [
             'brand' => 'PesoLens', 'fx' => $all->where('kind', 'fx')->where('period', $fxDate)->sortBy('key')->values(),
             'fx_date' => $fxDate, 'economy' => $all->where('kind', 'economy')->unique('key')->values(),
             'crypto' => $all->where('kind', 'crypto')->unique('key')->sortBy('rank')->values(),
-            'crypto_news' => $all->where('kind', 'news')->where('category', 'crypto')->unique('key')->take(30)->values(),
+            'crypto_history' => $all->where('kind', 'crypto_history')->sortByDesc('provider_updated_at')->unique('key')->keyBy('key'),
+            'news_checked_at' => $sources->filter(fn ($source) => $source->status === 'ok' && str_ends_with($source->name, ' headlines'))->max('checked_at'),
+            'crypto_news' => $news->where('category', 'crypto')->take(30)->values(),
             'fx_stale' => $fxDate ? Carbon::parse($fxDate, 'Asia/Manila')->lt(now('Asia/Manila')->startOfDay()->subDays(4)) : true,
             'economy_history' => $all->where('kind', 'economy')->values(),
             'budgets' => $all->where('kind', 'budget')->values(),
@@ -51,10 +56,10 @@ class MoneyData
             'savings' => $all->where('kind', 'bank_savings')->unique('key')->values(),
             'fuel' => $all->where('kind', 'fuel')->unique('key')->values(),
             'fuel_history' => $all->where('kind', 'fuel')->values(),
-            'news' => $all->where('kind', 'news')->reject(fn ($item) => preg_match('/rice terraces.*cultural|cultural.*rice terraces/i', $item['title']))->unique('key')->take(500)->values(),
+            'news' => $news->reject(fn ($item) => preg_match('/rice terraces.*cultural|cultural.*rice terraces/i', $item['title']))->take(500)->values(),
             'publishers' => $publishers,
             'documents' => $all->where('kind', 'document')->values(), 'sources' => $sources,
-            'schedule' => ['weekly' => 'Tuesday 08:00 Asia/Manila', 'fx' => 'Weekdays 10:30 Asia/Manila', 'news' => 'Daily 08:15 Asia/Manila', 'crypto' => 'Hourly at minute 45; Actions may be delayed; stale after two hours', 'institution_images' => 'Tuesday 08:20 Asia/Manila; seven-day per-site cache; at most 40 sites per run', 'financial_source_requests_on_page_load' => false, 'llm_requests_on_page_load' => false, 'location_requests_on_page_load' => 'Automatic unless disabled; browser permission applies', 'remote_logos' => false],
+            'schedule' => ['weekly' => 'Tuesday 08:00 Asia/Manila', 'fx' => 'Weekdays 10:30 Asia/Manila', 'news' => 'Every three hours at minute 15 Asia/Manila; Actions may be delayed; stale after six hours', 'crypto' => 'Hourly at minute 45; Actions may be delayed; stale after two hours', 'institution_images' => 'Tuesday 08:20 Asia/Manila; seven-day per-site cache; at most 40 sites per run', 'financial_source_requests_on_page_load' => false, 'llm_requests_on_page_load' => false, 'location_requests_on_page_load' => 'Automatic unless disabled; browser permission applies', 'remote_logos' => false],
         ];
     }
 }

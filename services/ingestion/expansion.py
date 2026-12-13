@@ -93,7 +93,8 @@ def news_topic(title):
 def headline(title,link,hosts,published=None,business=False):
     title=clean(BeautifulSoup(title,'lxml').get_text(' ',strip=True))
     link=canonical_link(link)
-    if urlparse(link).scheme!='https' or urlparse(link).hostname not in hosts or not 10<=len(title)<=400:return None
+    parsed=urlparse(link)
+    if parsed.scheme!='https' or parsed.hostname not in hosts or parsed.username or parsed.password or parsed.port not in {None,443} or not 10<=len(title)<=400:return None
     if not business and not MONEY_TOPICS.search(title) and news_topic(title)!='crypto':return None
     if re.search(r'rice terraces.*cultural|cultural.*rice terraces',title,re.I):return None
     day=None
@@ -214,7 +215,7 @@ def retrieve_news(fetcher,name,url,hosts,config):
         source=name+' headlines' if index==0 else name+' alternate '+str(index)
         target=endpoint['url'];mode=endpoint['mode']
         try:
-            content=fetcher.get(source,target,True)
+            content=fetcher.get(source,target,True,ttl_seconds=9000)
             if mode=='discovery':
                 links=[]
                 for node in BeautifulSoup(content,'lxml').select('a[href],link[href]'):
@@ -222,12 +223,12 @@ def retrieve_news(fetcher,name,url,hosts,config):
                     if urlparse(candidate).hostname in hosts and candidate!=target and re.search(r'feed|rss|\.xml',candidate,re.I):links.append(candidate)
                 links=sorted(set(links),key=lambda v:('business' not in v.lower(),len(v)))
                 if not links:raise ValueError('Publisher RSS directory exposes no retrievable feed')
-                target=links[0];source=name+' feed';content=fetcher.get(source,target,True);mode='feed'
+                target=links[0];source=name+' feed';content=fetcher.get(source,target,True,ttl_seconds=9000);mode='feed'
             if mode=='html':
                 try:rows=parse_listing(content,target,hosts)
                 except ValueError:
                     if not hasattr(fetcher,'render'):raise
-                    rows=parse_listing(fetcher.render(source,target,True),target,hosts)
+                    rows=parse_listing(fetcher.render(source,target,True,ttl_seconds=9000),target,hosts)
             else:rows=parse_feed(content,hosts,endpoint.get('business',config.get('business',False)))
             # Successful alternate gets the stable publisher health name. Failed endpoints remain visible.
             if hasattr(fetcher,'checks'):
@@ -263,8 +264,12 @@ def retrieve_news(fetcher,name,url,hosts,config):
 
 
 def collect_news(fetcher,records):
+    from news_discovery import collect_discovery
+    collect_discovery(fetcher,records)
     fuel_count=0
-    for name,url,hosts in FEEDS:
+    # Rotate the first source so restricted publishers share the finite paid fallback budget.
+    offset=(int(datetime.now(timezone.utc).timestamp())//10800)%len(FEEDS) if FEEDS else 0
+    for name,url,hosts in FEEDS[offset:]+FEEDS[:offset]:
         try:
             config=next((s for s in NEWS_SOURCES if s['name']==name),{'mode':'feed','business':True})
             rows,record_source=retrieve_news(fetcher,name,url,hosts,config)

@@ -1,6 +1,6 @@
 # PesoLens
 
-**Your sahod. A clearer picture.** A Laravel + Python app for Philippine wages, inflation, budgets, official FX, bank/e-wallet fees, fuel, daily news, crypto and take-home pay. Local development uses SQLite; the live Render application uses persistent Neon PostgreSQL.
+**Your sahod. A clearer picture.** A Laravel + Python app for Philippine wages, inflation, budgets, official FX, bank/e-wallet fees, fuel, Philippine news, crypto and take-home pay. Local development uses SQLite; the live Render application uses persistent Neon PostgreSQL.
 
 Live app: https://pesolens-neon-render.onrender.com. See [DEPLOYMENT.md](DEPLOYMENT.md) for hosted setup and verification.
 
@@ -23,8 +23,8 @@ Open http://127.0.0.1:8000. Setup imports bundled public snapshots. No Node buil
 - /economy and /exchange: PSA/BSP indicators, policy rate, reserves and official reference FX.
 - /budgets: distinct proposed/approved/signed stages, evidence and unavailable-stage labels.
 - /banks: 105 BSP transfer disclosures, 457 BSP bank-directory entries, personal/corporate fees, wallet issuers and verified product terms.
-- /fuel and /news: dated DOE changes, confirmed news adjustments and daily attributed publisher links and short feed descriptions.
-- /crypto: five major digital assets, USD quotes, market cap, volume, provider timestamps and Philippine crypto news.
+- /fuel and /news: dated DOE changes, confirmed news adjustments and frequently checked publisher links and short feed descriptions.
+- /crypto: five major digital assets, interactive 24-hour/seven-day USD graphs, exact observations, daily ranges, supply, market cap, volume, provider timestamps and Philippine crypto news.
 - /taxes: TRAIN, employee/employer SSS, PhilHealth, Pag-IBIG and other deductions.
 - /location and /sources: automatic GPS/IP suggestions, workplace region and visible freshness.
 
@@ -32,7 +32,7 @@ All pages share the same desktop/mobile navigation and footer, including /wages.
 
 ## Automatic updates
 
-GitHub Actions refreshes the hosted Neon database and deploys validated public snapshots to Render. Philippine time: weekly bulk sources Tuesday 08:00, daily news/inflation 08:15, official FX weekdays 10:30, crypto hourly at minute 45, and institution images Tuesday 08:20 (up to 40 due sites, oldest checks first). This runs independently of the development device. Duplicate local Codex jobs are paused. No paid Render cron or worker is used. GitHub can delay scheduled starts; daily checks can reuse responses younger than 24 hours.
+GitHub Actions refreshes the hosted Neon database and deploys validated public snapshots to Render. Philippine time: weekly bulk sources Tuesday 08:00, news every three hours at minute 15 (02:15, 05:15, 08:15, 11:15, 14:15, 17:15, 20:15, 23:15), daily inflation at the first due check, official FX weekdays 10:30, crypto hourly at minute 45, and institution images Tuesday 08:20 (up to 40 due sites, oldest checks first). This runs independently of the development device. Duplicate local Codex jobs are paused. No paid Render cron or worker is used. GitHub can delay scheduled starts; news caches last 150 minutes and market caches 50 minutes, leaving room for schedule jitter.
 
 ~~~powershell
 php apps/laravel/artisan sahod:refresh
@@ -42,11 +42,11 @@ php apps/laravel/artisan pesolens:refresh --news
 php apps/laravel/artisan pesolens:refresh-brandmarks
 ~~~
 
-Persistent seven-day/24-hour caches also limit manual reruns and failed-source retries. Pages never trigger financial scraping or LLM calls. Optional Groq extraction is hash-deduplicated and capped; legal wage changes remain pending review. Keep keys only in apps/laravel/.env.
+Source-specific persistent caches also limit manual reruns and failed-source retries. Pages never trigger financial scraping or LLM calls. Optional Groq extraction is hash-deduplicated and capped; legal wage changes remain pending review. Keep keys only in apps/laravel/.env.
 
 Direct publisher requests run first. Crawl4AI Cloud recovers HTML listings and retries blocked or JavaScript-only bank/wage pages. Set `CRAWL4AI_API_KEY` to a read key in GitHub Actions Secrets; the refresh workflow enables it automatically. For local refreshes, set `CRAWL4AI_ENABLED=true` and the key in `apps/laravel/.env`. Existing parsers still validate every financial value. Feeds, APIs, PDFs and spreadsheets use their original retrieval. Each ingestion process allows at most 12 cloud requests, spaces them at least 6.1 seconds apart, and stops cloud calls on credential, credit or account-rate failures. Successful and failed money-source checks share the existing persistent cache. `Verify Crawl4AI cloud integration` checks the real key and a publisher parser without changing Neon or public snapshots. See [DEPLOYMENT.md](DEPLOYMENT.md) for limits and operation.
 
-The daily news registry in services/ingestion/news_sources.json covers 28 national, regional and government sources. See [crawler operations](docs/CRAWLING.md) and the [dated source audit](docs/source-audit.json) for the complete coverage and tested endpoint status. Python reads publisher-owned feeds/listings and filters general/regional coverage for money topics. Headlines link directly to original reporting. Publisher health is visible; a successful connection can legitimately yield no matching stories.
+The Philippine news registry in services/ingestion/news_sources.json covers 32 national, regional and government sources. See [crawler operations](docs/CRAWLING.md) and the [dated source audit](docs/source-audit.json) for the complete coverage and tested endpoint status. Python reads publisher-owned feeds/listings and filters general/regional coverage for money topics. Headlines link directly to original reporting. Publisher health is visible; a successful connection can legitimately yield no matching stories.
 
 ## Accuracy and limits
 

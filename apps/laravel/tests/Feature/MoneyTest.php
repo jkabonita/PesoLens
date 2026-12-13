@@ -111,6 +111,26 @@ class MoneyTest extends TestCase
         $this->assertStringContainsString('https://doe.gov.ph/', $csv);
     }
 
+    public function test_news_prefers_publisher_metadata_over_google_duplicate_and_marks_overdue_checks(): void
+    {
+        $url = 'https://bitpinas.com/news/bitcoin-test/';
+        $key = hash('sha256', $url);
+        foreach (['publisher', 'discovery'] as $method) {
+            $published = now()->subHours($method === 'publisher' ? 2 : 1)->toIso8601String();
+            $row = ['kind' => 'news', 'key' => $key, 'title' => 'Philippine bitcoin market update', 'category' => 'crypto',
+                'period' => $published, 'published_at' => $published, 'source_url' => $url,
+                'source_name' => $method === 'publisher' ? 'BitPinas headlines' : 'Google News PH crypto'];
+            if ($method === 'discovery') {
+                $row['retrieval_method'] = 'crawl4ai-google-news';
+            }
+            DB::table('money_records')->insert(['fingerprint' => hash('sha256', $method), 'kind' => 'news',
+                'record_key' => $key, 'period' => $published, 'title' => $row['title'], 'source_url' => $url,
+                'source_name' => $row['source_name'], 'checked_at' => now()->utc()->subHours(7), 'payload' => json_encode($row)]);
+        }
+        $this->getJson('/api/v1/money')->assertOk()->assertJsonCount(1, 'news')->assertJsonPath('news.0.publisher', 'BitPinas')
+            ->assertJsonPath('news.0.source_name', 'BitPinas headlines')->assertJsonPath('news.0.stale', true);
+    }
+
     public function test_offline_money_import_preserves_timezones_and_existing_verified_values(): void
     {
         Http::preventStrayRequests();

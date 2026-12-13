@@ -11,7 +11,7 @@ use Illuminate\Support\Facades\Validator;
 
 class RefreshMoney extends Command
 {
-    protected $signature = 'pesolens:refresh {--fx : Check only daily official exchange rates} {--news : Daily publisher headlines and confirmed fuel reports} {--crypto : Hourly indicative cryptocurrency quotes}';
+    protected $signature = 'pesolens:refresh {--fx : Check only daily official exchange rates} {--news : Three-hour publisher headlines and confirmed fuel reports} {--crypto : Hourly indicative cryptocurrency quotes}';
 
     protected $description = 'Refresh cached economy, budgets, banks, energy news or daily BSP rates';
 
@@ -41,7 +41,7 @@ class RefreshMoney extends Command
             $data = json_decode(file_get_contents($output), true, 512, JSON_THROW_ON_ERROR);
             Validator::make($data, [
                 'records' => 'present|array|max:3000', 'checks' => 'required|array|max:160',
-                'records.*.kind' => 'required|in:fx,economy,budget,bank_transfer,bank_savings,bank_fee,institution,fuel,fuel_news,news,document,tax_rule,crypto',
+                'records.*.kind' => 'required|in:fx,economy,budget,bank_transfer,bank_savings,bank_fee,institution,fuel,fuel_news,news,document,tax_rule,crypto,crypto_history',
                 'records.*.key' => 'required|string|max:200', 'records.*.title' => 'required|string|max:500',
                 'records.*.source_url' => 'required|url:https', 'records.*.source_name' => 'required|string|max:200',
                 'records.*.period' => 'nullable|string|max:60', 'records.*.value' => 'nullable|numeric|between:-100000000000000,100000000000000',
