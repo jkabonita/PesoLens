@@ -1,0 +1,112 @@
+{
+  "checked_on": "2026-12-12",
+  "routes": {
+    "/": 200,
+    "/wages": 200,
+    "/economy": 200,
+    "/exchange": 200,
+    "/budgets": 200,
+    "/banks": 200,
+    "/fuel": 200,
+    "/news": 200,
+    "/taxes": 200,
+    "/location": 200,
+    "/sources": 200,
+    "/api/v1/money": 200,
+    "/api/v1/dashboard?region=I": 200,
+    "/exports/money.csv": 200,
+    "/exports/regional-data.csv": 200,
+    "/up": 200
+  },
+  "latest_view_counts": {
+    "fx": 31,
+    "economy": 5,
+    "budgets": 12,
+    "bank_fees": 105,
+    "institutions": 457,
+    "transfers": 2,
+    "savings": 3,
+    "fuel": 3,
+    "fuel_news": 0,
+    "news": 153,
+    "documents": 12,
+    "sources": 75
+  },
+  "publisher_connections": 15,
+  "shared_navigation": "passed on all 11 pages",
+  "source_issues": [
+    {
+      "name": "ABS-CBN headlines",
+      "status": "failed",
+      "url": "https://www.abs-cbn.com/rss/business"
+    },
+    {
+      "name": "BusinessMirror headlines",
+      "status": "failed",
+      "url": "https://businessmirror.com.ph/feed/"
+    },
+    {
+      "name": "GMA News fuel report 1",
+      "status": "review",
+      "url": "https://www.gmanetwork.com/news/money/companies/1012332/meralco-hikes-power-rate-by-p0-393-per-kwh-in-december-2026/story/"
+    },
+    {
+      "name": "GMA News fuel report 2",
+      "status": "review",
+      "url": "https://www.gmanetwork.com/news/money/companies/1012308/over-p3-liter-diesel-price-rollback-up-to-p0-40-liter-gasoline-hike-seen-next-week/story/"
+    },
+    {
+      "name": "Inquirer Business fuel report 4",
+      "status": "failed",
+      "url": "https://business.inquirer.net/625868/diesel-set-for-up-to-p3-50-rollback-next-week"
+    },
+    {
+      "name": "Panay News headlines",
+      "status": "failed",
+      "url": "https://www.panaynews.net/"
+    },
+    {
+      "name": "Philstar fuel report 3",
+      "status": "review",
+      "url": "https://www.philstar.com/business/2026/12/11/2576135/diesel-kerosene-prices-may-drop-p390-next-week"
+    },
+    {
+      "name": "Maya savings",
+      "status": "failed",
+      "url": "https://www.mayabank.ph/savings/"
+    },
+    {
+      "name": "Pag-IBIG contribution circular",
+      "status": "review",
+      "url": "https://www.pagibigfund.gov.ph/document/pdf/circulars/provident/HDMF%20Circular%20No.%20460%20-%20Increase%20in%20the%20Maximum%20Fund%20Salary.pdf"
+    },
+    {
+      "name": "Senate budget releases",
+      "status": "failed",
+      "url": "https://www.senate.gov.ph/rss.asp"
+    },
+    {
+      "name": "Senate budget transparency portal",
+      "status": "failed",
+      "url": "https://budget-transparency-portal.senate.gov.ph/"
+    }
+  ],
+  "fx_bulletin": "2026-12-11",
+  "fuel_latest": "2026-11-24",
+  "schedule": {
+    "weekly": "Tuesday 08:00 Asia/Manila",
+    "fx": "Weekdays 10:30 Asia/Manila",
+    "news": "Daily 08:15 Asia/Manila",
+    "institution_images": "Tuesday 08:20 Asia/Manila; seven-day per-site cache; at most 40 sites per run",
+    "financial_source_requests_on_page_load": false,
+    "llm_requests_on_page_load": false,
+    "location_requests_on_page_load": "Automatic unless disabled; browser permission applies",
+    "remote_logos": false
+  },
+  "tax_30000_monthly_take_home": 26542.45,
+  "sqlite": {
+    "journal_mode": "wal",
+    "integrity": "ok"
+  },
+  "verified_local_identity_images": 73
+}

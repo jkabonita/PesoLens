@@ -1,0 +1,397 @@
+[
+  {
+    "path": "sources/cpi_metadata.json",
+    "bytes": 22518,
+    "sha256": "20829ee3663c5da2d27574877b0060ecbe1570d98613b4bdcd365e3e5ba242c8"
+  },
+  {
+    "path": "sources/cpi_query.json",
+    "bytes": 1310,
+    "sha256": "afccc241ad2e9a007cda6310321251eed81ea95adc047dc9f7720ed1e90103e9"
+  },
+  {
+    "path": "sources/cpi_response.json",
+    "bytes": 250654,
+    "sha256": "19c36ea7567c798b6b34deb6858ad9df5137c5a550e08f42f4200412cdd86a93"
+  },
+  {
+    "path": "sources/crop_root.json",
+    "bytes": 3239,
+    "sha256": "01b7ba8ea498bb1c8af25a5f94f7560c44b3b01af59cb1b24030700eef7c08c3"
+  },
+  {
+    "path": "sources/current_wages.pdf",
+    "bytes": 63970,
+    "sha256": "2a23b4fdacf932450134f6deb2f76e7d52c0b62bfd42a5af9fbf2ace733088df"
+  },
+  {
+    "path": "sources/current_wages.txt",
+    "bytes": 9993,
+    "sha256": "9adadb31e4a93fa28193a493095b6f37f49188072ce2e4c0174a07287377f120"
+  },
+  {
+    "path": "sources/food_metadata.json",
+    "bytes": 5031,
+    "sha256": "3c9d3be840dc75f5b028a580997b6a2acd8d03f983239fa3d6b0bc1bad2a9425"
+  },
+  {
+    "path": "sources/food_query.json",
+    "bytes": 2390,
+    "sha256": "a9d04b52530999cff4763515fa9ece9ec11a2dfe2db05e26b1e9dab81487c3a7"
+  },
+  {
+    "path": "sources/food_response.json",
+    "bytes": 14091,
+    "sha256": "6adcc876d069a37afd6476db04e3e22a0ca1627e3d59ec9476f70b7ab442ce56"
+  },
+  {
+    "path": "sources/https___nwpc_dole_gov_ph_region_i_.html",
+    "bytes": 391824,
+    "sha256": "8f694ad6b803ea2999eb728233007260964bbdf14381fec7f045d3e115a1ac7b"
+  },
+  {
+    "path": "sources/https___nwpc_dole_gov_ph_region_nir_.html",
+    "bytes": 179837,
+    "sha256": "5ec8b6d353c4a345dc3ca14734629b032d59944798f3605d8e6d78d7846380d2"
+  },
+  {
+    "path": "sources/https___nwpc_dole_gov_ph__page_id_2394.html",
+    "bytes": 167044,
+    "sha256": "dcb0f40b23875a9e699b4191e67c1bb9867fa37241b7aa440aac3bd3e0b5ef68"
+  },
+  {
+    "path": "sources/https___nwpc_dole_gov_ph__page_id_2439.html",
+    "bytes": 167295,
+    "sha256": "977bda5b04ebda8fbf419bdce0da25a35a61ede6d14548f1f1aaae22ac73b612"
+  },
+  {
+    "path": "sources/https___nwpc_dole_gov_ph__page_id_2488.html",
+    "bytes": 166786,
+    "sha256": "6d09b84566de25e3fb43ad1c7f13a0b941a38f459d874ce9863304b80e77b101"
+  },
+  {
+    "path": "sources/https___nwpc_dole_gov_ph__page_id_2495.html",
+    "bytes": 167305,
+    "sha256": "39351cc562d3f22fb7864a75780803947801917e20cf0a1f27e603f19882816f"
+  },
+  {
+    "path": "sources/https___nwpc_dole_gov_ph__page_id_2500.html",
+    "bytes": 166781,
+    "sha256": "dcaeb5281783602b8c63c70f922dd2963d43c5531c427179e8cf15fad5cf184d"
+  },
+  {
+    "path": "sources/https___nwpc_dole_gov_ph__page_id_2504.html",
+    "bytes": 167031,
+    "sha256": "f10c93c6ee998a3a89b9329d31e1218c58b7804e7fea9fb3e1841fbf60d5b2d8"
+  },
+  {
+    "path": "sources/https___nwpc_dole_gov_ph__page_id_2512.html",
+    "bytes": 167187,
+    "sha256": "99c24e39db5915b26dfa76c4a0ccd6f6ed4d8c5f6507526c3f8a3dfdef1acffc"
+  },
+  {
+    "path": "sources/latest_matrix.pdf",
+    "bytes": 98106,
+    "sha256": "eaef14e7271d44aa721686030c2f7face84bc80fa198f3607975088431d31e14"
+  },
+  {
+    "path": "sources/latest_matrix.txt",
+    "bytes": 21260,
+    "sha256": "aea2cf47891f4c7c92525d78ec3b4ea54d8078048a0a5ab3e30139b95424736f"
+  },
+  {
+    "path": "sources/nir_page.txt",
+    "bytes": 179837,
+    "sha256": "5ec8b6d353c4a345dc3ca14734629b032d59944798f3605d8e6d78d7846380d2"
+  },
+  {
+    "path": "sources/nwpc-home.html",
+    "bytes": 322951,
+    "sha256": "8381164c550976dfe807f7277c84c82e863227000b4577f18f7d554e982561d3"
+  },
+  {
+    "path": "sources/nwpc-statistics.html",
+    "bytes": 169316,
+    "sha256": "6e7eccce903360638f99fd7a93909d01f8fe5488afd4c00ff11e55c3388b68bd"
+  },
+  {
+    "path": "sources/openstat_db.txt",
+    "bytes": 1434,
+    "sha256": "30ff21409d59ad3d6daaca40f632682928eaf8204186f5246ec100efe9f4ce82"
+  },
+  {
+    "path": "sources/poverty_api.txt",
+    "bytes": 404,
+    "sha256": "47a6bce6ee6405d721812af360086e70c6b74c4bba3968938a1a91d6510e5758"
+  },
+  {
+    "path": "sources/poverty_metadata.json",
+    "bytes": 3400,
+    "sha256": "d9c83a2f8f561697ecbd1dfe9a7f29e44008c981cb25848d9d83b640379027e7"
+  },
+  {
+    "path": "sources/poverty_query.json",
+    "bytes": 2390,
+    "sha256": "a9d04b52530999cff4763515fa9ece9ec11a2dfe2db05e26b1e9dab81487c3a7"
+  },
+  {
+    "path": "sources/poverty_response.json",
+    "bytes": 14071,
+    "sha256": "884903798fde270059862fc074b8cd850e8a4a27854166c02eaf289d7f327cf2"
+  },
+  {
+    "path": "sources/poverty_root.json",
+    "bytes": 203,
+    "sha256": "ded3d7015ac42818f476d8571c6f1ef4cb457b749f5ad181a76d861b507c3290"
+  },
+  {
+    "path": "sources/poverty_tables.json",
+    "bytes": 5534,
+    "sha256": "f428923defb4da650ccb039c384e512aa1a0ea844ddad95baa994db08db51a4f"
+  },
+  {
+    "path": "sources/prices_discovery.json",
+    "bytes": 287,
+    "sha256": "5fbe7a3fe9ef596e91e9d806314edd1d4a0293d83e6881f9d2ff6b821059dec1"
+  },
+  {
+    "path": "sources/price_newgeo.json",
+    "bytes": 1911,
+    "sha256": "7cd1da0c0082862e410d281e848163a5a07fd69ea3a6d63d4fb73383f7533f81"
+  },
+  {
+    "path": "sources/price_root.json",
+    "bytes": 679,
+    "sha256": "17108fd7dec72df033aae3136d3c3cbf1414fa5b13182c2d6bdb7626cdb83ace"
+  },
+  {
+    "path": "sources/psa_poverty_api.txt",
+    "bytes": 676,
+    "sha256": "0837a339ee582cab9b8e7d2484c3bd27e25d48bb12c87abbb6f826abed643889"
+  },
+  {
+    "path": "sources/region_BARMM.html",
+    "bytes": 241134,
+    "sha256": "e85c86ee0ace5972ca9a0856e57d8429ebcff6d0427be818be20ad364dddfc92"
+  },
+  {
+    "path": "sources/region_BARMM_page.txt",
+    "bytes": 6865,
+    "sha256": "f9c125b868a34e35069f706ad963b7f87ea8d7ae084c791175ce0e5c23eac4e9"
+  },
+  {
+    "path": "sources/region_CAR.html",
+    "bytes": 350128,
+    "sha256": "c2e09818bb3c8be237a31e993b139668fc74834c431b52771d8342b96cea111d"
+  },
+  {
+    "path": "sources/region_CARAGA.html",
+    "bytes": 287691,
+    "sha256": "ca8e6b8dd3603d669d845d2232cd83f7cb851785c14686007b261475ed31c27d"
+  },
+  {
+    "path": "sources/region_CARAGA_page.txt",
+    "bytes": 8965,
+    "sha256": "1f61bfe741f0ba91722a5e4f66c8d92fd025cacd946044c4da1405e18a55721c"
+  },
+  {
+    "path": "sources/region_CAR_page.txt",
+    "bytes": 12255,
+    "sha256": "87a1b4b2d40fd1c06164d4e49cb092073482fa464adb00bd781ea0a8389b3643"
+  },
+  {
+    "path": "sources/region_I.html",
+    "bytes": 391824,
+    "sha256": "8f694ad6b803ea2999eb728233007260964bbdf14381fec7f045d3e115a1ac7b"
+  },
+  {
+    "path": "sources/region_II.html",
+    "bytes": 305107,
+    "sha256": "47f696f77e90fdf175d79199705bf99b85562a76b6c1ecf318d41610d130bd98"
+  },
+  {
+    "path": "sources/region_III.html",
+    "bytes": 432478,
+    "sha256": "ceb5d677b99d4be3a5243999bf8ee2e7563fa330aabb5ac0d9ec9eee667b386c"
+  },
+  {
+    "path": "sources/region_III_page.txt",
+    "bytes": 13932,
+    "sha256": "19fb335d639f4abc9234f8dbcd82d3211187cd223c9ab9fd247d3e2a050e59a2"
+  },
+  {
+    "path": "sources/region_II_page.txt",
+    "bytes": 10571,
+    "sha256": "d227b33ed734bca62d57f75692dcb4dd12a52a46b2a093d8b59bf80662ac7ac8"
+  },
+  {
+    "path": "sources/region_IV-A.html",
+    "bytes": 303023,
+    "sha256": "6319a13e2b01586205d231cf13ecd4cf15d4dd74baa8bbb4f07bae3d0eacfe6a"
+  },
+  {
+    "path": "sources/region_IV-A_page.txt",
+    "bytes": 8813,
+    "sha256": "ad8fd801fc0bccddf518e72195aef43a2d97359a6a04bea4bda550d7b410bd46"
+  },
+  {
+    "path": "sources/region_IV-B.html",
+    "bytes": 311775,
+    "sha256": "bfce9f57d42d581e64c52226df79d4a64e24ee3a532e1efc0086874bc4aec324"
+  },
+  {
+    "path": "sources/region_IV-B_page.txt",
+    "bytes": 10361,
+    "sha256": "e3a3380d02d73d6b6bc327338c4b2f30b6a9895b30abc65c357aba45db15028c"
+  },
+  {
+    "path": "sources/region_IX.html",
+    "bytes": 341343,
+    "sha256": "5aa20fb2df919b3ad14c9a90920361cf2fa7682eddb91b26c127f6b68206e7fa"
+  },
+  {
+    "path": "sources/region_IX_page.txt",
+    "bytes": 11878,
+    "sha256": "7a58c0c66f90555b62519837d9e3015617090f6a79f2f38ce3a7b65304990d2b"
+  },
+  {
+    "path": "sources/region_i_25.pdf",
+    "bytes": 277836,
+    "sha256": "64caf0f2d9fd3786759bbab4bb91fd7bc2e42412e8336fb20e8473dea1c80544"
+  },
+  {
+    "path": "sources/region_i_25.txt",
+    "bytes": 13666,
+    "sha256": "c80092c8541639d364bef472657b3fa58e7ff084345dfd324d445ee9a2230198"
+  },
+  {
+    "path": "sources/region_I_page.txt",
+    "bytes": 13760,
+    "sha256": "02220b55a99619c6a05171cc87464ec7b4e68f8df40cc4c9a4c6f1716ddb889d"
+  },
+  {
+    "path": "sources/region_NCR.html",
+    "bytes": 516012,
+    "sha256": "6cf0d9dd81278f91f49263b77e3a61c7113c103b5e7c12968f8f9c91a6aef27d"
+  },
+  {
+    "path": "sources/region_NCR_page.txt",
+    "bytes": 16469,
+    "sha256": "99564a111d819ed24686741f7cd2e569d3cbe111065ba03fbef2f97024b67127"
+  },
+  {
+    "path": "sources/region_NIR.html",
+    "bytes": 179837,
+    "sha256": "5ec8b6d353c4a345dc3ca14734629b032d59944798f3605d8e6d78d7846380d2"
+  },
+  {
+    "path": "sources/region_NIR_page.txt",
+    "bytes": 3325,
+    "sha256": "cfe6920d00db9a27f74915d04b4810321f1e11681576fe3b94911533a7f6542d"
+  },
+  {
+    "path": "sources/region_V.html",
+    "bytes": 316354,
+    "sha256": "4a0b8c86c13f4bc426774268a25ed23e31d737c23f36a268051cbf9438aee4d9"
+  },
+  {
+    "path": "sources/region_VI.html",
+    "bytes": 386889,
+    "sha256": "b801e1716a7d9cd3422f449c9d3129c27811a939f473c573ac6bc910824d9ebe"
+  },
+  {
+    "path": "sources/region_VII.html",
+    "bytes": 346801,
+    "sha256": "42658691db2e27ae655d50d978dfa853c6caf7d2dc836f4d62b4c41407958211"
+  },
+  {
+    "path": "sources/region_VIII.html",
+    "bytes": 350607,
+    "sha256": "0716328455c17e052bb396de7f252c173cb9580facf8fdb900d6446eb61f831c"
+  },
+  {
+    "path": "sources/region_VIII_page.txt",
+    "bytes": 12521,
+    "sha256": "fad07361ed8c235651700008c9ba35ed03135a1e09212a0b34db42b0250e6843"
+  },
+  {
+    "path": "sources/region_VII_page.txt",
+    "bytes": 12046,
+    "sha256": "5fbc6ed5afcf52f4fb9d2685dff4413fd3a2b0d21276bcc521bd06f3bce2b854"
+  },
+  {
+    "path": "sources/region_VI_page.txt",
+    "bytes": 11834,
+    "sha256": "154799f1f76e30e131177436a516854a2c007beab90eef7a587ca8182b97a652"
+  },
+  {
+    "path": "sources/region_V_page.txt",
+    "bytes": 11082,
+    "sha256": "51a4649b0de8087c82d7ae4daa2f0df84de54f3f3c0170c4c3bfd4f0ccdef842"
+  },
+  {
+    "path": "sources/region_X.html",
+    "bytes": 368064,
+    "sha256": "4943b69c2a069f918e92bba9e29fc9a1a574c3399912f076f2b6026d21835128"
+  },
+  {
+    "path": "sources/region_XI.html",
+    "bytes": 329961,
+    "sha256": "55eaa46d6efc52295f589afc3e5e8ab7d0f43cf39a9465a8e3b825e295940db6"
+  },
+  {
+    "path": "sources/region_XII.html",
+    "bytes": 408633,
+    "sha256": "1a9412deead1b13e6d0737f680c84cb00dc912fb9e57f01373dd8be0ea01fb1b"
+  },
+  {
+    "path": "sources/region_XII_page.txt",
+    "bytes": 14483,
+    "sha256": "c36566a04dc793628a11df5297618e2d4e6ee72b44a4193578f1d5ecca13a245"
+  },
+  {
+    "path": "sources/region_XI_page.txt",
+    "bytes": 12394,
+    "sha256": "b9f86b6ab26bc485a812bf9537c056bacdad050efeb939ba2194f82573b45f98"
+  },
+  {
+    "path": "sources/region_X_page.txt",
+    "bytes": 14516,
+    "sha256": "ecdb6b200f232dfe98b05515fa515dfd0520b8fa89d5d26f355da7020eea3fbe"
+  },
+  {
+    "path": "sources/retail_metadata.json",
+    "bytes": 4951,
+    "sha256": "a3ee087bed04022803fb6da91a797da7ea94c5bfaa0048764feb26e9019160c6"
+  },
+  {
+    "path": "sources/retail_query.json",
+    "bytes": 1415,
+    "sha256": "a5078922ea6d23478395f270200dcf8c80bdbdb35719075fa033a3d1408125bc"
+  },
+  {
+    "path": "sources/retail_response.json",
+    "bytes": 218390,
+    "sha256": "956908334eb2db285f73a2f060db7ebdba4c722e3bd2116a4b89134b2ae315d9"
+  },
+  {
+    "path": "sources/retail_tables.json",
+    "bytes": 1485,
+    "sha256": "cbb7cf996051676b7f14652864ecd43d03d7ca1d477d88fda85d650e74dc29a6"
+  },
+  {
+    "path": "sources/source_registry.json",
+    "bytes": 562,
+    "sha256": "c9c594b8cadc08510cebdef940c66089fa6ed1685bdb57d0ae9b69e06f8ee06e"
+  },
+  {
+    "path": "sources/wage_history.pdf",
+    "bytes": 206571,
+    "sha256": "e29f152c0f7cc6cd741a41a9ac718b44e1f7ec6e741162bbee45f6419e7cd7ac"
+  },
+  {
+    "path": "sources/wage_history.txt",
+    "bytes": 89123,
+    "sha256": "b216e27e265ea6e575cc0000865a46329df85e55e70ce98b47ea0ec0f13efe2b"
+  }
+]

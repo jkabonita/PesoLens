@@ -1,0 +1,40 @@
+{
+  "sheets": [
+    "Summary",
+    "Rates",
+    "History",
+    "CPI",
+    "Thresholds",
+    "Rice",
+    "Orders",
+    "Coverage",
+    "Notes"
+  ],
+  "current_regions": 18,
+  "category_tranche_rows": 49,
+  "history_rows": 566,
+  "unresolved_history_records": 4,
+  "pdf_catalog_links": 619,
+  "cpi_rows_displayed": 4280,
+  "retail_rows_displayed": 4066,
+  "threshold_rows": 324,
+  "native_source_hyperlinks": 10865,
+  "excel_errors": [],
+  "checks": [
+    "numeric sources reconciled row by row for CPI and retail",
+    "threshold and historical wage totals reconciled",
+    "future effective dates separated",
+    "summary recalculation perturbation passed before export",
+    "source hyperlinks validated",
+    "all sheet previews rendered and inspected"
+  ],
+  "limitations": [
+    "Desktop Excel engine not opened",
+    "2025 poverty PDF retrieval HTTP 403; values not included",
+    "Agricultural wage history not fully normalized",
+    "Four historical date/status records require review"
+  ],
+  "style_check": "passed",
+  "formula_check": "passed",
+  "worksheet_xml_order": "passed"
+}

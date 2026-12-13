@@ -1,0 +1,110 @@
+stages: [test, build, deploy, refresh]
+
+variables:
+  DEPLOYMENT_URL: https://pesolens-neon-render.onrender.com
+
+.verify_rules:
+  rules:
+    - if: '$CI_PIPELINE_SOURCE != "schedule"'
+
+python_tests:
+  extends: .verify_rules
+  stage: test
+  image: python:3.13-slim-bookworm
+  script:
+    - pip install -r services/ingestion/requirements.lock
+    - python -m pytest services/ingestion -q
+    - python scripts/validate_public_data.py
+
+.laravel_runtime:
+  image: php:8.4-cli-bookworm
+  before_script:
+    - apt-get update -qq
+    - apt-get install -y --no-install-recommends curl git unzip libpq-dev libsqlite3-dev libonig-dev libicu-dev libzip-dev python3 python3-venv
+    - docker-php-ext-install -j2 pdo_pgsql pdo_sqlite mbstring intl zip bcmath
+    - curl --fail --silent --show-error https://getcomposer.org/download/latest-2.x/composer.phar --output /usr/local/bin/composer
+    - php /usr/local/bin/composer install --working-dir=apps/laravel --no-interaction --prefer-dist
+
+laravel_tests:
+  extends: [.verify_rules, .laravel_runtime]
+  stage: test
+  script:
+    - export APP_KEY="base64:$(openssl rand -base64 32)"
+    - php apps/laravel/artisan test
+
+container_smoke:
+  extends: .verify_rules
+  stage: build
+  image: docker:28-cli
+  services:
+    - name: docker:28-dind
+      alias: docker
+  variables:
+    DOCKER_HOST: tcp://docker:2375
+    DOCKER_TLS_CERTDIR: ''
+  script:
+    - docker build --tag pesolens:ci .
+    - docker network create pesolens-ci
+    - docker run -d --name db --network pesolens-ci -e POSTGRES_DB=pesolens_ci -e POSTGRES_USER=pesolens_ci -e POSTGRES_PASSWORD=ci-only-password postgres:18
+    - for i in $(seq 1 30); do if docker exec db pg_isready -h localhost -U pesolens_ci; then break; fi; sleep 2; done
+    - docker exec db pg_isready -h localhost -U pesolens_ci
+    - >-
+      docker run -d --name pesolens --network pesolens-ci
+      -e APP_KEY="base64:$(head -c 32 /dev/urandom | base64)"
+      -e DB_CONNECTION=pgsql
+      -e DATABASE_URL=postgresql://pesolens_ci:ci-only-password@db:5432/pesolens_ci
+      -e DATABASE_URL_UNPOOLED=postgresql://pesolens_ci:ci-only-password@db:5432/pesolens_ci
+      -e DB_SSLMODE=disable -e APP_URL=http://127.0.0.1:10000
+      -e CACHE_STORE=database -e SESSION_DRIVER=database -e QUEUE_CONNECTION=sync pesolens:ci
+    - docker exec pesolens /opt/venv/bin/python /app/scripts/smoke_deployment.py http://127.0.0.1:10000 --wait 180
+  after_script:
+    - docker logs --tail 100 pesolens || true
+
+deploy_render:
+  stage: deploy
+  image: python:3.13-slim-bookworm
+  resource_group: render-production
+  environment:
+    name: production
+    url: $DEPLOYMENT_URL
+  rules:
+    - if: '$CI_PIPELINE_SOURCE != "schedule" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $RENDER_DEPLOY_ENABLED == "true"'
+  script:
+    - pip install -r services/ingestion/requirements.lock
+    - python scripts/deploy_render.py
+    - python scripts/smoke_deployment.py "$DEPLOYMENT_URL" --wait 900 --revision "$CI_COMMIT_SHA"
+
+refresh_public_data:
+  extends: .laravel_runtime
+  stage: refresh
+  resource_group: public-data-refresh
+  environment:
+    name: production-data
+    action: access
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "schedule" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+  timeout: 60 minutes
+  variables:
+    APP_ENV: production
+    APP_DEBUG: 'false'
+    DB_CONNECTION: pgsql
+    CACHE_STORE: database
+    SESSION_DRIVER: database
+    QUEUE_CONNECTION: sync
+    LOG_CHANNEL: stderr
+    SAHOD_PYTHON: /tmp/pesolens-venv/bin/python
+    GROK_ENABLED: 'false'
+  cache:
+    key: pesolens-source-cache-v1
+    paths:
+      - apps/laravel/storage/app/private/money-cache/
+      - apps/laravel/storage/app/private/updates/source_hashes.json
+      - apps/laravel/storage/app/private/updates/llm_attempt_hashes.json
+    when: always
+  script:
+    - test -n "${APP_KEY:-}" && test -n "${DATABASE_URL:-}" && test -n "${DATABASE_URL_UNPOOLED:-}"
+    - python3 -m venv /tmp/pesolens-venv
+    - export PATH="/tmp/pesolens-venv/bin:$PATH"
+    - pip install -r services/ingestion/requirements.lock
+    - bash scripts/refresh_hosted.sh "${REFRESH_MODE:-daily}"
+    - python scripts/smoke_deployment.py "$DEPLOYMENT_URL" --wait 180

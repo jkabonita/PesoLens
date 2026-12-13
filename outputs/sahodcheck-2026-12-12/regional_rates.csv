@@ -1,0 +1,50 @@
+﻿region,wage_order,effective_date,category,daily_min_php,daily_max_php,currency,unit,as_of,status,note,source_url
+NCR,NCR-28,2026-09-26,Non-agriculture general,755,755,PHP,per normal working day,2026-12-12,Effective at compilation date,NCR-27 litigation is recorded separately in the source matrix.,https://nwpc.dole.gov.ph/ncr/
+NCR,NCR-28,2026-09-26,Agriculture; retail/service <=15 workers; manufacturing <10 workers,718,718,PHP,per normal working day,2026-12-12,Effective at compilation date,,https://nwpc.dole.gov.ph/ncr/
+CAR,CAR-24,2025-12-30,All sectors,505,505,PHP,per normal working day,2026-12-12,Effective at compilation date,,https://nwpc.dole.gov.ph/car/
+I,RB1-24,2025-11-19,Non-agriculture >=10 employees,505,505,PHP,per normal working day,2026-12-12,Effective at compilation date,,https://nwpc.dole.gov.ph/region-i/
+I,RB1-24,2025-11-19,Non-agriculture <10 employees; agriculture,480,480,PHP,per normal working day,2026-12-12,Effective at compilation date,,https://nwpc.dole.gov.ph/region-i/
+I,I (ILOCOS REGION)-25,2026-12-14,Non-agriculture >=10 employees,545,545,PHP,per normal working day,2026-12-12,Scheduled,,https://nwpc.dole.gov.ph/region-i/
+I,I (ILOCOS REGION)-25,2026-12-14,Non-agriculture <10 employees; agriculture,505,505,PHP,per normal working day,2026-12-12,Scheduled,,https://nwpc.dole.gov.ph/region-i/
+I,I (ILOCOS REGION)-25,2027-05-20,Non-agriculture <10 employees; agriculture,515,515,PHP,per normal working day,2026-12-12,Scheduled,,https://nwpc.dole.gov.ph/region-i/
+II,RTWPB 2-24,2025-11-05,All sectors,500,500,PHP,per normal working day,2026-12-12,Effective at compilation date,,https://nwpc.dole.gov.ph/region-ii/
+II,RTWPB II (CAGAYAN VALLEY)-25,2026-12-16,"All sectors: Tuguegarao, Cauayan, Ilagan, Santiago cities",530,530,PHP,per normal working day,2026-12-12,Scheduled,,https://nwpc.dole.gov.ph/region-ii/
+II,RTWPB II (CAGAYAN VALLEY)-25,2026-12-16,All sectors: other municipalities,520,520,PHP,per normal working day,2026-12-12,Scheduled,,https://nwpc.dole.gov.ph/region-ii/
+II,RTWPB II (CAGAYAN VALLEY)-25,2027-05-01,"All sectors: Tuguegarao, Cauayan, Ilagan, Santiago cities",540,540,PHP,per normal working day,2026-12-12,Scheduled,,https://nwpc.dole.gov.ph/region-ii/
+II,RTWPB II (CAGAYAN VALLEY)-25,2027-05-01,All sectors: other municipalities,530,530,PHP,per normal working day,2026-12-12,Scheduled,,https://nwpc.dole.gov.ph/region-ii/
+III,RBIII-26,2026-04-16,Non-agriculture: six provinces excluding Aurora,600,600,PHP,per normal working day,2026-12-12,Effective at compilation date,,https://nwpc.dole.gov.ph/region-iii/
+III,RBIII-26,2026-04-16,Agriculture: six provinces excluding Aurora,570,570,PHP,per normal working day,2026-12-12,Effective at compilation date,,https://nwpc.dole.gov.ph/region-iii/
+III,RBIII-26,2026-04-16,Retail/service: six provinces excluding Aurora,590,590,PHP,per normal working day,2026-12-12,Effective at compilation date,,https://nwpc.dole.gov.ph/region-iii/
+III,RBIII-26,2026-04-16,Non-agriculture: Aurora,560,560,PHP,per normal working day,2026-12-12,Effective at compilation date,,https://nwpc.dole.gov.ph/region-iii/
+III,RBIII-26,2026-04-16,Agriculture: Aurora,545,545,PHP,per normal working day,2026-12-12,Effective at compilation date,,https://nwpc.dole.gov.ph/region-iii/
+III,RBIII-26,2026-04-16,Retail/service: Aurora,515,515,PHP,per normal working day,2026-12-12,Effective at compilation date,,https://nwpc.dole.gov.ph/region-iii/
+IV-A,IVA-23,2026-10-26,Non-agriculture; varies by locality/class,550,645,PHP,per normal working day,2026-12-12,Effective at compilation date,Range only: resolve municipality and worker category from original order.,https://nwpc.dole.gov.ph/region-iva/
+IV-A,IVA-23,2026-10-26,Agriculture; retail/service <=10 workers,550,550,PHP,per normal working day,2026-12-12,Effective at compilation date,,https://nwpc.dole.gov.ph/region-iva/
+IV-B,MIMAROPA-13,2026-01-01,All sectors,455,455,PHP,per normal working day,2026-12-12,Effective at compilation date,,https://nwpc.dole.gov.ph/region-ivb/
+V,RBV-23,2026-12-01,All sectors; second tranche,480,480,PHP,per normal working day,2026-12-12,Effective at compilation date,,https://nwpc.dole.gov.ph/region-v/
+VI,VI (WESTERN VISAYAS)-30,2026-11-20,Non-agriculture >10 workers,590,590,PHP,per normal working day,2026-12-12,Effective at compilation date,,https://nwpc.dole.gov.ph/region-vi/
+VI,VI (WESTERN VISAYAS)-30,2026-11-20,Non-agriculture <=10 workers,565,565,PHP,per normal working day,2026-12-12,Effective at compilation date,,https://nwpc.dole.gov.ph/region-vi/
+VI,VI (WESTERN VISAYAS)-30,2026-11-20,Agriculture,565,565,PHP,per normal working day,2026-12-12,Effective at compilation date,,https://nwpc.dole.gov.ph/region-vi/
+NIR,VI (WESTERN VISAYAS)-30,2026-11-20,Non-agriculture >10 workers: Negros Occidental/Bacolod,590,590,PHP,per normal working day,2026-12-12,Effective at compilation date,NIR provincial coverage under Region VI order.,https://nwpc.dole.gov.ph/region-vi/
+NIR,VI (WESTERN VISAYAS)-30,2026-11-20,Non-agriculture <=10 workers: Negros Occidental/Bacolod,565,565,PHP,per normal working day,2026-12-12,Effective at compilation date,NIR provincial coverage under Region VI order.,https://nwpc.dole.gov.ph/region-vi/
+NIR,VI (WESTERN VISAYAS)-30,2026-11-20,Agriculture: Negros Occidental/Bacolod,565,565,PHP,per normal working day,2026-12-12,Effective at compilation date,NIR provincial coverage under Region VI order.,https://nwpc.dole.gov.ph/region-vi/
+VII,ROVII-27,2026-10-14,Class A: Expanded Metro Cebu,582,582,PHP,per normal working day,2026-12-12,Effective at compilation date,,https://nwpc.dole.gov.ph/region-vii/
+VII,ROVII-27,2026-10-14,Class B: all other covered areas,542,542,PHP,per normal working day,2026-12-12,Effective at compilation date,,https://nwpc.dole.gov.ph/region-vii/
+NIR,ROVII-27,2026-10-14,All sectors: Negros Oriental and Siquijor; Class B,542,542,PHP,per normal working day,2026-12-12,Effective at compilation date,NIR provincial coverage under Region VII order.,https://nwpc.dole.gov.ph/region-vii/
+VIII,RB VIII-25,2026-06-01,Non-agriculture; retail/service >10 workers,470,470,PHP,per normal working day,2026-12-12,Effective at compilation date,,https://nwpc.dole.gov.ph/region-viii/
+VIII,RB VIII-25,2026-06-01,Agriculture; retail/service 1-10 workers; cottage/handicraft,440,440,PHP,per normal working day,2026-12-12,Effective at compilation date,,https://nwpc.dole.gov.ph/region-viii/
+IX,RIX-24,2026-06-01,Non-agriculture; retail/service >=10 workers,464,464,PHP,per normal working day,2026-12-12,Effective at compilation date,Do not infer Sulu private-sector coverage solely from regional reassignment; verify applicable issuance.,https://nwpc.dole.gov.ph/region-ix/
+IX,RIX-24,2026-06-01,Agriculture; retail/service 1-9 workers,451,451,PHP,per normal working day,2026-12-12,Effective at compilation date,Do not infer Sulu private-sector coverage solely from regional reassignment; verify applicable issuance.,https://nwpc.dole.gov.ph/region-ix/
+X,RX-24,2026-05-01,Wage category I: covered named cities/municipalities,500,500,PHP,per normal working day,2026-12-12,Effective at compilation date,,https://nwpc.dole.gov.ph/region-x/
+X,RX-24,2026-05-01,Wage category II: other areas; retail/service <=10 workers,485,485,PHP,per normal working day,2026-12-12,Effective at compilation date,,https://nwpc.dole.gov.ph/region-x/
+XI,RB XI-24,2026-09-01,Non-agriculture,540,540,PHP,per normal working day,2026-12-12,Effective at compilation date,,https://nwpc.dole.gov.ph/region-xi/
+XI,RB XI-24,2026-09-01,Agriculture,525,525,PHP,per normal working day,2026-12-12,Effective at compilation date,,https://nwpc.dole.gov.ph/region-xi/
+XII,XII (SOCCSKSARGEN)-26,2026-11-22,Non-agriculture; retail/service,476,476,PHP,per normal working day,2026-12-12,Effective at compilation date,,https://nwpc.dole.gov.ph/region-xii/
+XII,XII (SOCCSKSARGEN)-26,2026-11-22,Agriculture,459,459,PHP,per normal working day,2026-12-12,Effective at compilation date,,https://nwpc.dole.gov.ph/region-xii/
+XII,XII (SOCCSKSARGEN)-26,2027-01-01,Non-agriculture; retail/service,501,501,PHP,per normal working day,2026-12-12,Scheduled,,https://nwpc.dole.gov.ph/region-xii/
+XII,XII (SOCCSKSARGEN)-26,2027-01-01,Agriculture,484,484,PHP,per normal working day,2026-12-12,Scheduled,,https://nwpc.dole.gov.ph/region-xii/
+CARAGA,RXIII-20,2026-05-01,All sectors,475,475,PHP,per normal working day,2026-12-12,Effective at compilation date,,https://nwpc.dole.gov.ph/region-xiii/
+BARMM,BARMM-05,2026-12-01,"Non-agriculture: Cotabato, Lamitan, Marawi cities",461,461,PHP,per normal working day,2026-12-12,Effective at compilation date,Coverage per original order; do not automatically extend to Sulu.,https://nwpc.dole.gov.ph/barmm/
+BARMM,BARMM-05,2026-12-01,"Agriculture: Cotabato, Lamitan, Marawi cities",436,436,PHP,per normal working day,2026-12-12,Effective at compilation date,Coverage per original order; do not automatically extend to Sulu.,https://nwpc.dole.gov.ph/barmm/
+BARMM,BARMM-05,2026-12-01,Non-agriculture: other covered areas,436,436,PHP,per normal working day,2026-12-12,Effective at compilation date,Coverage per original order; do not automatically extend to Sulu.,https://nwpc.dole.gov.ph/barmm/
+BARMM,BARMM-05,2026-12-01,Agriculture: other covered areas,426,426,PHP,per normal working day,2026-12-12,Effective at compilation date,Coverage per original order; do not automatically extend to Sulu.,https://nwpc.dole.gov.ph/barmm/

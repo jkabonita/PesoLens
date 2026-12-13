@@ -1,0 +1,19 @@
+server {
+    listen __PORT__;
+    server_name _;
+    root /app/apps/laravel/public;
+    index index.php;
+    charset utf-8;
+    server_tokens off;
+    access_log /dev/stdout;
+    error_log /dev/stderr warn;
+    location / { try_files $uri $uri/ /index.php?$query_string; }
+    location = /index.php {
+        include fastcgi_params;
+        fastcgi_param SCRIPT_FILENAME $document_root/index.php;
+        fastcgi_pass 127.0.0.1:9000;
+        fastcgi_read_timeout 60s;
+    }
+    location ~ \.(?:php|env)$ { deny all; }
+    location ~ /\. { deny all; }
+}

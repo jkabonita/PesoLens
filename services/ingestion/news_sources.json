@@ -1,0 +1,645 @@
+[
+  {
+    "name": "GMA News",
+    "url": "https://data.gmanetwork.com/gno/rss/money/feed.xml",
+    "home": "https://www.gmanetwork.com/news/money/",
+    "hosts": [
+      "www.gmanetwork.com"
+    ],
+    "mode": "feed",
+    "business": true,
+    "verified_on": "2026-12-13",
+    "provenance": "https://www.gmanetwork.com/news/money/",
+    "source_type": "publisher",
+    "coverage": "national",
+    "alternates": [
+      {
+        "url": "https://www.gmanetwork.com/news/money/",
+        "mode": "html",
+        "business": true
+      }
+    ]
+  },
+  {
+    "name": "Philstar",
+    "url": "https://www.philstar.com/rss/business",
+    "home": "https://www.philstar.com/business",
+    "hosts": [
+      "www.philstar.com"
+    ],
+    "mode": "feed",
+    "business": true,
+    "verified_on": "2026-12-13",
+    "provenance": "https://www.philstar.com/business",
+    "source_type": "publisher",
+    "coverage": "national",
+    "alternates": [
+      {
+        "url": "https://www.philstar.com/business",
+        "mode": "html",
+        "business": true
+      }
+    ]
+  },
+  {
+    "name": "BusinessWorld",
+    "url": "https://bworldonline.com/category/economy/feed/",
+    "home": "https://bworldonline.com/",
+    "hosts": [
+      "bworldonline.com",
+      "www.bworldonline.com"
+    ],
+    "mode": "feed",
+    "business": true,
+    "verified_on": "2026-12-13",
+    "provenance": "https://bworldonline.com/",
+    "source_type": "publisher",
+    "coverage": "national",
+    "alternates": [
+      {
+        "url": "https://bworldonline.com/",
+        "mode": "html",
+        "business": true
+      }
+    ]
+  },
+  {
+    "name": "Inquirer Business",
+    "url": "https://business.inquirer.net/feed",
+    "home": "https://business.inquirer.net/",
+    "hosts": [
+      "business.inquirer.net"
+    ],
+    "mode": "feed",
+    "business": true,
+    "verified_on": "2026-12-13",
+    "provenance": "https://business.inquirer.net/",
+    "source_type": "publisher",
+    "coverage": "national",
+    "alternates": [
+      {
+        "url": "https://business.inquirer.net/",
+        "mode": "html",
+        "business": true
+      }
+    ]
+  },
+  {
+    "name": "ABS-CBN",
+    "url": "https://www.abs-cbn.com/rss/business",
+    "home": "https://www.abs-cbn.com/news/business",
+    "hosts": [
+      "www.abs-cbn.com"
+    ],
+    "mode": "feed",
+    "business": true,
+    "verified_on": "2026-12-13",
+    "provenance": "https://www.abs-cbn.com/news/business",
+    "source_type": "publisher",
+    "coverage": "national",
+    "alternates": [
+      {
+        "url": "https://www.abs-cbn.com/news/business",
+        "mode": "html",
+        "business": true
+      }
+    ]
+  },
+  {
+    "name": "Rappler",
+    "url": "https://www.rappler.com/feed/",
+    "home": "https://www.rappler.com/",
+    "hosts": [
+      "www.rappler.com",
+      "rappler.com"
+    ],
+    "mode": "feed",
+    "business": false,
+    "verified_on": "2026-12-13",
+    "provenance": "https://www.rappler.com/",
+    "source_type": "publisher",
+    "coverage": "national",
+    "alternates": [
+      {
+        "url": "https://www.rappler.com/",
+        "mode": "html",
+        "business": false
+      }
+    ]
+  },
+  {
+    "name": "VERA Files",
+    "url": "https://verafiles.org/",
+    "home": "https://verafiles.org/",
+    "hosts": [
+      "verafiles.org",
+      "www.verafiles.org"
+    ],
+    "mode": "html",
+    "business": false,
+    "verified_on": "2026-12-13",
+    "provenance": "https://verafiles.org/",
+    "source_type": "publisher",
+    "coverage": "national",
+    "alternates": [
+      {
+        "url": "https://verafiles.org/feed",
+        "mode": "feed",
+        "business": false
+      }
+    ]
+  },
+  {
+    "name": "Manila Bulletin",
+    "url": "https://mb.com.ph/rss",
+    "home": "https://mb.com.ph/",
+    "hosts": [
+      "mb.com.ph",
+      "www.mb.com.ph"
+    ],
+    "mode": "discovery",
+    "business": false,
+    "verified_on": "2026-12-13",
+    "provenance": "https://mb.com.ph/",
+    "source_type": "publisher",
+    "coverage": "national",
+    "alternates": [
+      {
+        "url": "https://mb.com.ph/business",
+        "mode": "html",
+        "business": true
+      }
+    ]
+  },
+  {
+    "name": "The Manila Times",
+    "url": "https://www.manilatimes.net/",
+    "home": "https://www.manilatimes.net/",
+    "hosts": [
+      "www.manilatimes.net",
+      "manilatimes.net"
+    ],
+    "mode": "html",
+    "business": false,
+    "verified_on": "2026-12-13",
+    "provenance": "https://www.manilatimes.net/",
+    "source_type": "publisher",
+    "coverage": "national",
+    "alternates": [
+      {
+        "url": "https://www.manilatimes.net/business",
+        "mode": "html",
+        "business": true
+      }
+    ]
+  },
+  {
+    "name": "One News",
+    "url": "https://www.onenews.ph/",
+    "home": "https://www.onenews.ph/",
+    "hosts": [
+      "www.onenews.ph",
+      "onenews.ph"
+    ],
+    "mode": "html",
+    "business": false,
+    "verified_on": "2026-12-13",
+    "provenance": "https://www.onenews.ph/",
+    "source_type": "publisher",
+    "coverage": "national"
+  },
+  {
+    "name": "DZRH",
+    "url": "https://www.dzrh.com.ph/",
+    "home": "https://www.dzrh.com.ph/",
+    "hosts": [
+      "www.dzrh.com.ph",
+      "dzrh.com.ph"
+    ],
+    "mode": "html",
+    "business": false,
+    "verified_on": "2026-12-13",
+    "provenance": "https://www.dzrh.com.ph/",
+    "source_type": "publisher",
+    "coverage": "national"
+  },
+  {
+    "name": "BusinessMirror",
+    "url": "https://businessmirror.com.ph/feed/",
+    "home": "https://businessmirror.com.ph/",
+    "hosts": [
+      "businessmirror.com.ph",
+      "www.businessmirror.com.ph"
+    ],
+    "mode": "feed",
+    "business": true,
+    "verified_on": "2026-12-13",
+    "provenance": "https://businessmirror.com.ph/",
+    "source_type": "publisher",
+    "coverage": "national",
+    "alternates": [
+      {
+        "url": "https://businessmirror.com.ph/",
+        "mode": "html",
+        "business": true
+      }
+    ]
+  },
+  {
+    "name": "Panay News",
+    "url": "https://www.panaynews.net/",
+    "home": "https://www.panaynews.net/",
+    "hosts": [
+      "www.panaynews.net",
+      "panaynews.net"
+    ],
+    "mode": "html",
+    "business": false,
+    "verified_on": "2026-12-13",
+    "provenance": "https://www.panaynews.net/",
+    "source_type": "publisher",
+    "coverage": "regional",
+    "alternates": [
+      {
+        "url": "https://www.panaynews.net/feed/",
+        "mode": "feed",
+        "business": false
+      }
+    ]
+  },
+  {
+    "name": "Mindanao Times",
+    "url": "https://www.mindanaotimes.com.ph/feed/",
+    "home": "https://www.mindanaotimes.com.ph/",
+    "hosts": [
+      "www.mindanaotimes.com.ph",
+      "mindanaotimes.com.ph"
+    ],
+    "mode": "feed",
+    "business": false,
+    "verified_on": "2026-12-13",
+    "provenance": "https://www.mindanaotimes.com.ph/",
+    "source_type": "publisher",
+    "coverage": "regional",
+    "alternates": [
+      {
+        "url": "https://mindanaotimes.com.ph/feed/",
+        "mode": "feed",
+        "business": false
+      }
+    ]
+  },
+  {
+    "name": "Mindanao Daily News",
+    "url": "https://mindanaodailynews.com/feed/",
+    "home": "https://mindanaodailynews.com/",
+    "hosts": [
+      "mindanaodailynews.com",
+      "www.mindanaodailynews.com"
+    ],
+    "mode": "feed",
+    "business": false,
+    "verified_on": "2026-12-13",
+    "provenance": "https://mindanaodailynews.com/",
+    "source_type": "publisher",
+    "coverage": "regional",
+    "alternates": [
+      {
+        "url": "https://mindanaodailynews.com/",
+        "mode": "html",
+        "business": false
+      }
+    ]
+  },
+  {
+    "name": "Department of Finance",
+    "url": "https://www.dof.gov.ph/feed/",
+    "home": "https://www.dof.gov.ph/",
+    "hosts": [
+      "www.dof.gov.ph",
+      "dof.gov.ph"
+    ],
+    "mode": "feed",
+    "business": false,
+    "verified_on": "2026-12-13",
+    "provenance": "https://www.dof.gov.ph/",
+    "source_type": "government",
+    "coverage": "national",
+    "alternates": [
+      {
+        "url": "https://www.dof.gov.ph/",
+        "mode": "html",
+        "business": false
+      }
+    ]
+  },
+  {
+    "name": "Philippine News Agency",
+    "url": "https://www.pna.gov.ph/news/business",
+    "home": "https://www.pna.gov.ph/",
+    "hosts": [
+      "www.pna.gov.ph",
+      "pna.gov.ph"
+    ],
+    "mode": "html",
+    "business": false,
+    "verified_on": "2026-12-13",
+    "provenance": "https://www.pna.gov.ph/",
+    "source_type": "government",
+    "coverage": "national"
+  },
+  {
+    "name": "SunStar",
+    "url": "https://www.sunstar.com.ph/",
+    "home": "https://www.sunstar.com.ph/",
+    "hosts": [
+      "www.sunstar.com.ph",
+      "sunstar.com.ph"
+    ],
+    "mode": "html",
+    "business": false,
+    "verified_on": "2026-12-13",
+    "provenance": "https://www.sunstar.com.ph/",
+    "source_type": "publisher",
+    "coverage": "regional",
+    "alternates": [
+      {
+        "url": "https://www.sunstar.com.ph/business",
+        "mode": "html",
+        "business": true
+      }
+    ]
+  },
+  {
+    "name": "Cebu Daily News",
+    "url": "https://cebudailynews.inquirer.net/feed",
+    "home": "https://cebudailynews.inquirer.net/",
+    "hosts": [
+      "cebudailynews.inquirer.net"
+    ],
+    "mode": "feed",
+    "business": false,
+    "verified_on": "2026-12-13",
+    "provenance": "https://cebudailynews.inquirer.net/",
+    "source_type": "publisher",
+    "coverage": "regional",
+    "alternates": [
+      {
+        "url": "https://cebudailynews.inquirer.net/",
+        "mode": "html",
+        "business": false
+      }
+    ]
+  },
+  {
+    "name": "MindaNews",
+    "url": "https://mindanews.com/feed/",
+    "home": "https://mindanews.com/",
+    "hosts": [
+      "mindanews.com",
+      "www.mindanews.com"
+    ],
+    "mode": "feed",
+    "business": false,
+    "verified_on": "2026-12-13",
+    "provenance": "https://mindanews.com/",
+    "source_type": "publisher",
+    "coverage": "regional",
+    "alternates": [
+      {
+        "url": "https://mindanews.com/",
+        "mode": "html",
+        "business": false
+      }
+    ]
+  },
+  {
+    "name": "Davao Today",
+    "url": "https://davaotoday.com/feed/",
+    "home": "https://davaotoday.com/",
+    "hosts": [
+      "davaotoday.com",
+      "www.davaotoday.com"
+    ],
+    "mode": "feed",
+    "business": false,
+    "verified_on": "2026-12-13",
+    "provenance": "https://davaotoday.com/",
+    "source_type": "publisher",
+    "coverage": "regional",
+    "alternates": [
+      {
+        "url": "https://davaotoday.com/",
+        "mode": "html",
+        "business": false
+      }
+    ]
+  },
+  {
+    "name": "Bicol Standard",
+    "url": "https://www.bicolstandard.com/feeds/posts/default?alt=rss",
+    "home": "https://www.bicolstandard.com/",
+    "hosts": [
+      "www.bicolstandard.com",
+      "bicolstandard.com"
+    ],
+    "mode": "feed",
+    "business": false,
+    "verified_on": "2026-12-13",
+    "provenance": "https://www.bicolstandard.com/",
+    "source_type": "publisher",
+    "coverage": "regional",
+    "alternates": [
+      {
+        "url": "https://www.bicolstandard.com/",
+        "mode": "html",
+        "business": false
+      }
+    ]
+  },
+  {
+    "name": "Daily Tribune",
+    "url": "https://tribune.net.ph/feed/",
+    "home": "https://tribune.net.ph/",
+    "hosts": [
+      "tribune.net.ph",
+      "www.tribune.net.ph"
+    ],
+    "mode": "feed",
+    "business": false,
+    "verified_on": "2026-12-13",
+    "provenance": "https://tribune.net.ph/",
+    "source_type": "publisher",
+    "coverage": "national",
+    "alternates": [
+      {
+        "url": "https://tribune.net.ph/",
+        "mode": "html",
+        "business": false
+      }
+    ]
+  },
+  {
+    "name": "Manila Standard",
+    "url": "https://manilastandard.net/feed",
+    "home": "https://manilastandard.net/",
+    "hosts": [
+      "manilastandard.net",
+      "www.manilastandard.net"
+    ],
+    "mode": "feed",
+    "business": false,
+    "verified_on": "2026-12-13",
+    "provenance": "https://manilastandard.net/",
+    "source_type": "publisher",
+    "coverage": "national",
+    "alternates": [
+      {
+        "url": "https://manilastandard.net/",
+        "mode": "html",
+        "business": false
+      }
+    ]
+  },
+  {
+    "name": "Philippine Information Agency",
+    "url": "https://pia.gov.ph/feed/",
+    "home": "https://pia.gov.ph/",
+    "hosts": [
+      "pia.gov.ph",
+      "www.pia.gov.ph"
+    ],
+    "mode": "feed",
+    "business": false,
+    "verified_on": "2026-12-13",
+    "provenance": "https://pia.gov.ph/",
+    "source_type": "government",
+    "coverage": "national",
+    "alternates": [
+      {
+        "url": "https://pia.gov.ph/",
+        "mode": "html",
+        "business": false
+      }
+    ]
+  },
+  {
+    "name": "Department of Trade and Industry",
+    "url": "https://www.dti.gov.ph/feed/",
+    "home": "https://www.dti.gov.ph/",
+    "hosts": [
+      "www.dti.gov.ph",
+      "dti.gov.ph"
+    ],
+    "mode": "feed",
+    "business": false,
+    "verified_on": "2026-12-13",
+    "provenance": "https://www.dti.gov.ph/",
+    "source_type": "government",
+    "coverage": "national",
+    "alternates": [
+      {
+        "url": "https://www.dti.gov.ph/",
+        "mode": "html",
+        "business": false
+      }
+    ]
+  },
+  {
+    "name": "Department of Budget and Management",
+    "url": "https://www.dbm.gov.ph/index.php/management-2/press-releases",
+    "home": "https://www.dbm.gov.ph/",
+    "hosts": [
+      "www.dbm.gov.ph",
+      "dbm.gov.ph"
+    ],
+    "mode": "html",
+    "business": false,
+    "verified_on": "2026-12-13",
+    "provenance": "https://www.dbm.gov.ph/",
+    "source_type": "government",
+    "coverage": "national"
+  },
+  {
+    "name": "Department of Labor and Employment",
+    "url": "https://www.dole.gov.ph/feed/",
+    "home": "https://www.dole.gov.ph/",
+    "hosts": [
+      "www.dole.gov.ph",
+      "dole.gov.ph"
+    ],
+    "mode": "feed",
+    "business": false,
+    "verified_on": "2026-12-13",
+    "provenance": "https://www.dole.gov.ph/",
+    "source_type": "government",
+    "coverage": "national",
+    "alternates": [
+      {
+        "url": "https://www.dole.gov.ph/",
+        "mode": "html",
+        "business": false
+      }
+    ]
+  },
+  {
+    "name": "BitPinas",
+    "url": "https://bitpinas.com/feed/",
+    "home": "https://bitpinas.com/",
+    "hosts": [
+      "bitpinas.com",
+      "www.bitpinas.com"
+    ],
+    "mode": "feed",
+    "business": false,
+    "verified_on": "2026-12-13",
+    "provenance": "https://bitpinas.com/",
+    "source_type": "publisher",
+    "coverage": "national"
+  },
+  {
+    "name": "Bilyonaryo",
+    "url": "https://bilyonaryo.com/feed/",
+    "home": "https://bilyonaryo.com/",
+    "hosts": [
+      "bilyonaryo.com",
+      "www.bilyonaryo.com"
+    ],
+    "mode": "feed",
+    "business": true,
+    "verified_on": "2026-12-13",
+    "provenance": "https://bilyonaryo.com/",
+    "source_type": "publisher",
+    "coverage": "national"
+  },
+  {
+    "name": "Baguio Herald Express",
+    "url": "https://baguioheraldexpressonline.com/feed/",
+    "home": "https://baguioheraldexpressonline.com/",
+    "hosts": [
+      "baguioheraldexpressonline.com",
+      "www.baguioheraldexpressonline.com"
+    ],
+    "mode": "feed",
+    "business": false,
+    "verified_on": "2026-12-13",
+    "provenance": "https://baguioheraldexpressonline.com/",
+    "source_type": "publisher",
+    "coverage": "regional"
+  },
+  {
+    "name": "Department of Energy",
+    "url": "https://doe.gov.ph/press-releases",
+    "home": "https://doe.gov.ph/press-releases",
+    "hosts": [
+      "doe.gov.ph",
+      "www.doe.gov.ph"
+    ],
+    "mode": "html",
+    "business": false,
+    "verified_on": "2026-12-13",
+    "provenance": "https://doe.gov.ph/press-releases",
+    "source_type": "government",
+    "coverage": "national"
+  }
+]

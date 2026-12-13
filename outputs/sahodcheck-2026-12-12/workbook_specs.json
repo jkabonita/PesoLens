@@ -1,0 +1,81 @@
+[
+  {
+    "name": "Summary",
+    "titleRange": "B2:E2",
+    "end": "E",
+    "last": 24,
+    "sourceCols": []
+  },
+  {
+    "name": "Rates",
+    "titleRange": "B2:K2",
+    "end": "K",
+    "last": 55,
+    "sourceCols": [
+      10
+    ]
+  },
+  {
+    "name": "History",
+    "titleRange": "B2:O2",
+    "end": "O",
+    "last": 572,
+    "sourceCols": [
+      13
+    ]
+  },
+  {
+    "name": "CPI",
+    "titleRange": "B2:J2",
+    "end": "J",
+    "last": 4286,
+    "sourceCols": [
+      9
+    ]
+  },
+  {
+    "name": "Thresholds",
+    "titleRange": "B2:K2",
+    "end": "K",
+    "last": 330,
+    "sourceCols": [
+      9,
+      10
+    ]
+  },
+  {
+    "name": "Rice",
+    "titleRange": "B2:I2",
+    "end": "I",
+    "last": 4072,
+    "sourceCols": [
+      8
+    ]
+  },
+  {
+    "name": "Orders",
+    "titleRange": "B2:G2",
+    "end": "G",
+    "last": 625,
+    "sourceCols": [
+      5,
+      6
+    ]
+  },
+  {
+    "name": "Coverage",
+    "titleRange": "B2:H2",
+    "end": "H",
+    "last": 24,
+    "sourceCols": [
+      7
+    ]
+  },
+  {
+    "name": "Notes",
+    "titleRange": "B2:C2",
+    "end": "C",
+    "last": 32,
+    "sourceCols": []
+  }
+]

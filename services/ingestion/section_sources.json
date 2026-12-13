@@ -1,0 +1,17 @@
+[
+  {"name":"NWPC wage orders","url":"https://nwpc.dole.gov.ph/","sections":["wages","location"],"topics":"wage|region|order|board"},
+  {"name":"PSA statistics","url":"https://psa.gov.ph/","sections":["wages","economy","location"],"topics":"inflation|employment|poverty|GDP|region|CPI"},
+  {"name":"BSP statistics","url":"https://www.bsp.gov.ph/SitePages/Statistics/Statistics.aspx","sections":["economy","exchange","banks"],"topics":"exchange|inflation|rate|payment|bank|reserve"},
+  {"name":"DBM budget documents","url":"https://www.dbm.gov.ph/index.php/budget","sections":["budgets"],"topics":"budget|appropriation|expenditure|202[6-9]"},
+  {"name":"Senate budget transparency","url":"https://budget-transparency-portal.senate.gov.ph/","sections":["budgets"],"topics":"budget|appropriation|finance|202[6-9]"},
+  {"name":"BSP financial inclusion","url":"https://www.bsp.gov.ph/SitePages/InclusiveFinance/InclusiveFinance.aspx","sections":["banks","location"],"topics":"bank|financial|payment|inclusion|consumer"},
+  {"name":"GoTyme product information","url":"https://www.gotyme.com.ph/","sections":["banks"],"topics":"save|interest|transfer|fee|account"},
+  {"name":"MariBank product information","url":"https://www.maribank.ph/product/savings","sections":["banks"],"topics":"sav|interest|transfer|fee|account"},
+  {"name":"DOE energy releases","url":"https://doe.gov.ph/news-and-events/press-releases","sections":["fuel","economy"],"topics":"fuel|oil|energy|diesel|gasoline|LPG"},
+  {"name":"BIR tax information","url":"https://www.bir.gov.ph/","sections":["taxes"],"topics":"tax|withholding|revenue|regulation|circular"},
+  {"name":"SSS contributions","url":"https://www.sss.gov.ph/","sections":["taxes","wages"],"topics":"contribution|circular|salary|employee|employer"},
+  {"name":"PhilHealth advisories","url":"https://www.philhealth.gov.ph/","sections":["taxes"],"topics":"premium|contribution|circular|advisory"},
+  {"name":"Pag-IBIG membership","url":"https://www.pagibigfund.gov.ph/","sections":["taxes"],"topics":"contribution|circular|membership|savings"},
+  {"name":"SEC investor information","url":"https://www.sec.gov.ph/","sections":["crypto","banks"],"topics":"crypto|digital|asset|advisory|investor"},
+  {"name":"BitPinas Philippine crypto","url":"https://bitpinas.com/","sections":["crypto","news"],"topics":"bitcoin|crypto|blockchain|BSP|SEC|stablecoin"}
+]

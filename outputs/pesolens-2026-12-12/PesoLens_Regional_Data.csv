@@ -1,0 +1,41 @@
+Region,Category,"Wage order","Effective date","Daily minimum PHP","Daily maximum PHP","As of","Source URL","Coverage note"
+BARMM,"Non-agriculture: Cotabato, Lamitan, Marawi cities",BARMM-05,2026-12-01,461.00,461.00,2026-12-13,https://nwpc.dole.gov.ph/barmm/,"Coverage per original order; do not automatically extend to Sulu."
+BARMM,"Agriculture: Cotabato, Lamitan, Marawi cities",BARMM-05,2026-12-01,436.00,436.00,2026-12-13,https://nwpc.dole.gov.ph/barmm/,"Coverage per original order; do not automatically extend to Sulu."
+BARMM,"Non-agriculture: other covered areas",BARMM-05,2026-12-01,436.00,436.00,2026-12-13,https://nwpc.dole.gov.ph/barmm/,"Coverage per original order; do not automatically extend to Sulu."
+BARMM,"Agriculture: other covered areas",BARMM-05,2026-12-01,426.00,426.00,2026-12-13,https://nwpc.dole.gov.ph/barmm/,"Coverage per original order; do not automatically extend to Sulu."
+CAR,"All sectors",CAR-24,2025-12-30,505.00,505.00,2026-12-13,https://nwpc.dole.gov.ph/car/,
+CARAGA,"All sectors",RXIII-20,2026-05-01,475.00,475.00,2026-12-13,https://nwpc.dole.gov.ph/region-xiii/,
+I,"Non-agriculture >=10 employees",RB1-24,2025-11-19,505.00,505.00,2026-12-13,https://nwpc.dole.gov.ph/region-i/,
+I,"Non-agriculture <10 employees; agriculture",RB1-24,2025-11-19,480.00,480.00,2026-12-13,https://nwpc.dole.gov.ph/region-i/,
+II,"All sectors","RTWPB 2-24",2025-11-05,500.00,500.00,2026-12-13,https://nwpc.dole.gov.ph/region-ii/,
+III,"Agriculture: Aurora",RBIII-26,2026-04-16,545.00,545.00,2026-12-13,https://nwpc.dole.gov.ph/region-iii/,
+III,"Non-agriculture: six provinces excluding Aurora",RBIII-26,2026-04-16,600.00,600.00,2026-12-13,https://nwpc.dole.gov.ph/region-iii/,
+III,"Agriculture: six provinces excluding Aurora",RBIII-26,2026-04-16,570.00,570.00,2026-12-13,https://nwpc.dole.gov.ph/region-iii/,
+III,"Retail/service: six provinces excluding Aurora",RBIII-26,2026-04-16,590.00,590.00,2026-12-13,https://nwpc.dole.gov.ph/region-iii/,
+III,"Non-agriculture: Aurora",RBIII-26,2026-04-16,560.00,560.00,2026-12-13,https://nwpc.dole.gov.ph/region-iii/,
+III,"Retail/service: Aurora",RBIII-26,2026-04-16,515.00,515.00,2026-12-13,https://nwpc.dole.gov.ph/region-iii/,
+IV-A,"Agriculture; retail/service <=10 workers",IVA-23,2026-10-26,550.00,550.00,2026-12-13,https://nwpc.dole.gov.ph/region-iva/,
+IV-A,"Non-agriculture; varies by locality/class",IVA-23,2026-10-26,550.00,645.00,2026-12-13,https://nwpc.dole.gov.ph/region-iva/,"Range only: resolve municipality and worker category from original order."
+IV-B,"All sectors",MIMAROPA-13,2026-01-01,455.00,455.00,2026-12-13,https://nwpc.dole.gov.ph/region-ivb/,
+IX,"Agriculture; retail/service 1-9 workers",RIX-24,2026-06-01,451.00,451.00,2026-12-13,https://nwpc.dole.gov.ph/region-ix/,"Do not infer Sulu private-sector coverage solely from regional reassignment; verify applicable issuance."
+IX,"Non-agriculture; retail/service >=10 workers",RIX-24,2026-06-01,464.00,464.00,2026-12-13,https://nwpc.dole.gov.ph/region-ix/,"Do not infer Sulu private-sector coverage solely from regional reassignment; verify applicable issuance."
+NCR,"Non-agriculture general",NCR-28,2026-09-26,755.00,755.00,2026-12-13,https://nwpc.dole.gov.ph/ncr/,"NCR-27 litigation is recorded separately in the source matrix."
+NCR,"Agriculture; retail/service <=15 workers; manufacturing <10 workers",NCR-28,2026-09-26,718.00,718.00,2026-12-13,https://nwpc.dole.gov.ph/ncr/,
+NIR,"Agriculture: Negros Occidental/Bacolod","VI (WESTERN VISAYAS)-30",2026-11-20,565.00,565.00,2026-12-13,https://nwpc.dole.gov.ph/region-vi/,"NIR provincial coverage under Region VI order."
+NIR,"Non-agriculture <=10 workers: Negros Occidental/Bacolod","VI (WESTERN VISAYAS)-30",2026-11-20,565.00,565.00,2026-12-13,https://nwpc.dole.gov.ph/region-vi/,"NIR provincial coverage under Region VI order."
+NIR,"All sectors: Negros Oriental and Siquijor; Class B",ROVII-27,2026-10-14,542.00,542.00,2026-12-13,https://nwpc.dole.gov.ph/region-vii/,"NIR provincial coverage under Region VII order."
+NIR,"Non-agriculture >10 workers: Negros Occidental/Bacolod","VI (WESTERN VISAYAS)-30",2026-11-20,590.00,590.00,2026-12-13,https://nwpc.dole.gov.ph/region-vi/,"NIR provincial coverage under Region VI order."
+V,"All sectors; second tranche",RBV-23,2026-12-01,480.00,480.00,2026-12-13,https://nwpc.dole.gov.ph/region-v/,
+VI,"Non-agriculture <=10 workers","VI (WESTERN VISAYAS)-30",2026-11-20,565.00,565.00,2026-12-13,https://nwpc.dole.gov.ph/region-vi/,
+VI,"Non-agriculture >10 workers","VI (WESTERN VISAYAS)-30",2026-11-20,590.00,590.00,2026-12-13,https://nwpc.dole.gov.ph/region-vi/,
+VI,Agriculture,"VI (WESTERN VISAYAS)-30",2026-11-20,565.00,565.00,2026-12-13,https://nwpc.dole.gov.ph/region-vi/,
+VII,"Class A: Expanded Metro Cebu",ROVII-27,2026-10-14,582.00,582.00,2026-12-13,https://nwpc.dole.gov.ph/region-vii/,
+VII,"Class B: all other covered areas",ROVII-27,2026-10-14,542.00,542.00,2026-12-13,https://nwpc.dole.gov.ph/region-vii/,
+VIII,"Agriculture; retail/service 1-10 workers; cottage/handicraft","RB VIII-25",2026-06-01,440.00,440.00,2026-12-13,https://nwpc.dole.gov.ph/region-viii/,
+VIII,"Non-agriculture; retail/service >10 workers","RB VIII-25",2026-06-01,470.00,470.00,2026-12-13,https://nwpc.dole.gov.ph/region-viii/,
+X,"Wage category II: other areas; retail/service <=10 workers",RX-24,2026-05-01,485.00,485.00,2026-12-13,https://nwpc.dole.gov.ph/region-x/,
+X,"Wage category I: covered named cities/municipalities",RX-24,2026-05-01,500.00,500.00,2026-12-13,https://nwpc.dole.gov.ph/region-x/,
+XI,Agriculture,"RB XI-24",2026-09-01,525.00,525.00,2026-12-13,https://nwpc.dole.gov.ph/region-xi/,
+XI,Non-agriculture,"RB XI-24",2026-09-01,540.00,540.00,2026-12-13,https://nwpc.dole.gov.ph/region-xi/,
+XII,"Non-agriculture; retail/service","XII (SOCCSKSARGEN)-26",2026-11-22,476.00,476.00,2026-12-13,https://nwpc.dole.gov.ph/region-xii/,
+XII,Agriculture,"XII (SOCCSKSARGEN)-26",2026-11-22,459.00,459.00,2026-12-13,https://nwpc.dole.gov.ph/region-xii/,

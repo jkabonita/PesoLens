@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">PesoLens</string>
+    <string name="about_title">About PesoLens</string>
+    <string name="developer">Jancee Kenn Abonita</string>
+    <string name="developer_role">PesoLens Developer</string>
+    <string name="about_description">An independent project for comparing Philippine wages, living costs, and take-home pay. Open Sources and freshness to see where the numbers came from and when they were checked.</string>
+</resources>

@@ -1,0 +1,85 @@
+name: Build Android application
+on:
+  push:
+    branches: [main]
+    paths: ['apps/android/**', '.github/workflows/android.yml']
+  pull_request:
+    paths: ['apps/android/**', '.github/workflows/android.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  apk:
+    outputs:
+      signed: ${{ steps.signing.outputs.signed }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.11.1'
+      - name: Compile installable debug APK and run Android lint
+        working-directory: apps/android
+        run: gradle --no-daemon :app:assembleDebug :app:lintDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PesoLens-Android-debug-${{ github.sha }}
+          path: apps/android/app/build/outputs/apk/debug/app-debug.apk
+          retention-days: 30
+      - name: Restore private release signing identity
+        id: signing
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        env:
+          SIGNING_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          SIGNING_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+        run: |
+          if [[ -n "$SIGNING_B64" && -n "$SIGNING_PASSWORD" ]]; then
+            printf '%s' "$SIGNING_B64" | base64 --decode > "$RUNNER_TEMP/pesolens.jks"
+            echo "PESOLENS_KEYSTORE_PATH=$RUNNER_TEMP/pesolens.jks" >> "$GITHUB_ENV"
+            echo "PESOLENS_KEYSTORE_PASSWORD=$SIGNING_PASSWORD" >> "$GITHUB_ENV"
+            echo "PESOLENS_VERSION_CODE=$((1000 + GITHUB_RUN_NUMBER))" >> "$GITHUB_ENV"
+            echo 'signed=true' >> "$GITHUB_OUTPUT"
+          else
+            echo 'Release signing secrets missing; the debug APK is available as a test artifact.' >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Build signed distribution APK
+        if: env.PESOLENS_KEYSTORE_PATH != ''
+        working-directory: apps/android
+        run: gradle --no-daemon :app:assembleRelease :app:lintRelease
+      - uses: actions/upload-artifact@v4
+        if: env.PESOLENS_KEYSTORE_PATH != ''
+        with:
+          name: PesoLens-Android-release-${{ github.sha }}
+          path: apps/android/app/build/outputs/apk/release/app-release.apk
+          retention-days: 90
+      - name: Remove signing material
+        if: always()
+        run: rm -f -- "$RUNNER_TEMP/pesolens.jks"
+  publish:
+    needs: apk
+    if: github.ref == 'refs/heads/main' && needs.apk.outputs.signed == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: PesoLens-Android-release-${{ github.sha }}
+          path: distribution
+      - name: Publish the signed APK to GitHub Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          tag="android-${GITHUB_RUN_NUMBER}-${GITHUB_RUN_ATTEMPT}"
+          mv distribution/app-release.apk distribution/PesoLens.apk
+          sha256sum distribution/PesoLens.apk > distribution/SHA256SUMS.txt
+          printf 'Signed Kotlin Android client connected to the production PesoLens app. Requires Android 8.0 or newer. Source revision: %s.\n' "$GITHUB_SHA" > distribution/notes.txt
+          gh release create "$tag" distribution/PesoLens.apk distribution/SHA256SUMS.txt \
+            --target "$GITHUB_SHA" --title "PesoLens Android 1.0 (${GITHUB_RUN_NUMBER})" --notes-file distribution/notes.txt --latest

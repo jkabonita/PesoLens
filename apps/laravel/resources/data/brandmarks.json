@@ -1,0 +1,1503 @@
+[
+  {
+    "name": "BSP",
+    "source_url": "https://www.bsp.gov.ph/",
+    "checked_at": "2026-12-11T21:15:10.712610+00:00",
+    "aliases": [
+      "BSP"
+    ],
+    "status": "ok",
+    "asset_type": "site icon",
+    "url": "/assets/institutions/6e285c9d3a9680bef063.png",
+    "remote_url": "https://www.bsp.gov.ph/Siteassets/favicon.ico",
+    "sha256": "5fa21dcadd8aeb0db4f09efb20ba42671a9dab3053e06c85952323b6aa7a60f4",
+    "match": "BSP",
+    "checked_on": "2026-12-11",
+    "dark_background": false
+  },
+  {
+    "name": "DBM",
+    "source_url": "https://www.dbm.gov.ph/",
+    "checked_at": "2026-12-11T21:15:12.597860+00:00",
+    "aliases": [
+      "DBM"
+    ],
+    "status": "ok",
+    "asset_type": "logo",
+    "url": "/assets/institutions/2a2a3143b07d2833b4c8.png",
+    "remote_url": "https://www.dbm.gov.ph/images/icons/blue/dbm-logo-header.png",
+    "sha256": "29686035e475f7ba27c30014687214778a1603a186045747a3b23431efecf6c6",
+    "match": "DBM",
+    "checked_on": "2026-12-11",
+    "dark_background": false
+  },
+  {
+    "name": "DOE",
+    "source_url": "https://doe.gov.ph/",
+    "checked_at": "2026-12-11T21:15:14.210542+00:00",
+    "aliases": [
+      "DOE"
+    ],
+    "status": "ok",
+    "asset_type": "site icon",
+    "url": "/assets/institutions/799ef92a11af918e3fb7.png",
+    "remote_url": "https://doe.gov.ph/favicon.ico?favicon.0n3j8a55g0g70.ico",
+    "sha256": "1504f4de5f401cd2b4cbbf7e7307cb5a1c5117e3d0249b71554f27071a89baf8",
+    "match": "DOE",
+    "checked_on": "2026-12-11",
+    "dark_background": false
+  },
+  {
+    "name": "BIR",
+    "source_url": "https://www.bir.gov.ph/",
+    "checked_at": "2026-12-11T21:15:09.909804+00:00",
+    "aliases": [
+      "BIR"
+    ],
+    "status": "ok",
+    "asset_type": "logo",
+    "url": "/assets/institutions/697fedd529224fd85551.png",
+    "remote_url": "https://bir-cdn.bir.gov.ph/BIR/uploads/bir-2024-logo.png",
+    "sha256": "20d7e16618c27e9466d89a6f6e0c729d75add9ffca9820eecfec8d415c4b0ed9",
+    "match": "BIR",
+    "checked_on": "2026-12-11",
+    "dark_background": false
+  },
+  {
+    "name": "SSS",
+    "source_url": "https://www.sss.gov.ph/",
+    "checked_at": "2026-12-11T21:15:23.796341+00:00",
+    "aliases": [
+      "SSS"
+    ],
+    "status": "ok",
+    "asset_type": "logo",
+    "url": "/assets/institutions/a871c47a7f48a12b38a9.png",
+    "remote_url": "https://www.sss.gov.ph/wp-content/uploads/2024/09/sss-logo-header-2.png",
+    "sha256": "fe20793069cb1bb5d9cc3afd9c8bae14af512242ec79d996dd0629152fd371ed",
+    "match": "SSS",
+    "checked_on": "2026-12-11",
+    "dark_background": false
+  },
+  {
+    "name": "BPI",
+    "source_url": "https://www.bpi.com.ph/",
+    "checked_at": "2026-12-11T21:15:09.910516+00:00",
+    "aliases": [
+      "BPI",
+      "Bank of the Philippine Islands"
+    ],
+    "status": "ok",
+    "asset_type": "logo",
+    "url": "/assets/institutions/2b8ff45b0d6f4741f37b.svg",
+    "remote_url": "https://www.bpi.com.ph/content/dam/bpi/main-navigation/BPI_RT__96x42_header_rev.svg",
+    "sha256": "66b6d96c4d08bbb13192c3f8885cad935b706164bcf15939855cc9802fb70e51",
+    "match": "BPI",
+    "checked_on": "2026-12-11",
+    "dark_background": false
+  },
+  {
+    "name": "Metrobank",
+    "source_url": "https://www.metrobank.com.ph/",
+    "checked_at": "2026-12-11T21:15:17.676671+00:00",
+    "aliases": [
+      "Metrobank",
+      "Metropolitan Bank",
+      "Metropolitan Bank and Trust Company"
+    ],
+    "status": "ok",
+    "asset_type": "logo",
+    "url": "/assets/institutions/e0f401bcb6e813fab3ed.png",
+    "remote_url": "https://web-assets.metrobank.com.ph/1753963478-logo_redesign-2025-2x.png",
+    "sha256": "50ddf3e71a9adfa22d1ae74b83b52d1d607a1339b462dba88a0816c0dd45e834",
+    "match": "Metrobank",
+    "checked_on": "2026-12-11",
+    "dark_background": true
+  },
+  {
+    "name": "RCBC",
+    "source_url": "https://www.rcbc.com/",
+    "checked_at": "2026-12-11T21:15:23.539535+00:00",
+    "aliases": [
+      "RCBC",
+      "Rizal Commercial",
+      "Rizal Commercial Banking Corporation"
+    ],
+    "status": "ok",
+    "asset_type": "logo",
+    "url": "/assets/institutions/89e319765480ffcc791d.png",
+    "remote_url": "https://www.rcbc.com/uploads/media/logo-rcbc.png",
+    "sha256": "1efd1c748e4b2f6793bbd2aa7810dc032ad7f29ddc47cf7a1e4bff2c1984652a",
+    "match": "RCBC",
+    "checked_on": "2026-12-11",
+    "dark_background": true
+  },
+  {
+    "name": "EastWest",
+    "source_url": "https://www.eastwestbanker.com/",
+    "checked_at": "2026-12-11T21:15:14.394390+00:00",
+    "aliases": [
+      "East West",
+      "East West Banking Corporation",
+      "EastWest"
+    ],
+    "status": "ok",
+    "asset_type": "logo",
+    "url": "/assets/institutions/b208b7c61d4d7e19ff03.png",
+    "remote_url": "https://www.eastwestbanker.com/sites/default/files/2025-07/business-logo.png",
+    "sha256": "63c9a30977c67642e594c39a6a691039ea04c3f1b0720d784b0dd335459be2f4",
+    "match": "EastWest",
+    "checked_on": "2026-12-11",
+    "dark_background": true
+  },
+  {
+    "name": "GoTyme",
+    "source_url": "https://www.gotyme.com.ph/",
+    "checked_at": "2026-12-11T21:15:15.615301+00:00",
+    "aliases": [
+      "GoTyme",
+      "GoTyme Bank",
+      "GoTyme Bank Corporation",
+      "GoTyme GoalSave"
+    ],
+    "status": "ok",
+    "asset_type": "logo",
+    "url": "/assets/institutions/fad089d8e92998b78c70.svg",
+    "remote_url": "https://www.gotyme.com.ph/static-assets/images/gotymebank-logo-primary-black.svg",
+    "sha256": "a3ae792c3ebbc41ade07c63f28d2824e25c8c380f449af9f6d173918346833a2",
+    "match": "GoTyme",
+    "checked_on": "2026-12-11",
+    "dark_background": false
+  },
+  {
+    "name": "MariBank",
+    "source_url": "https://www.maribank.ph/",
+    "checked_at": "2026-12-11T21:15:17.007757+00:00",
+    "aliases": [
+      "MariBank",
+      "MariBank Philippines Inc.",
+      "MariBank Savings",
+      "Maribank Philippines, Inc."
+    ],
+    "status": "ok",
+    "asset_type": "logo",
+    "url": "/assets/institutions/3903c2b207a651deef68.png",
+    "remote_url": "https://banking-aka-storage.maribank.ph/seabank/ph/ibank/portal-bff/webp/fac9f7d50dfb78c78ced87a3bd77ef86.png",
+    "sha256": "e96abf1cc3d9ce6fdb52bab33bbd9e3e065dcd7090b81801a45195039ececf2c",
+    "match": "MariBank",
+    "checked_on": "2026-12-11",
+    "dark_background": false
+  },
+  {
+    "name": "Maya",
+    "source_url": "https://www.maya.ph/",
+    "checked_at": "2026-12-11T21:15:17.155792+00:00",
+    "aliases": [
+      "Maya",
+      "Maya Bank, Inc.",
+      "Maya Philippines, Incorporated",
+      "Maya savings"
+    ],
+    "status": "ok",
+    "asset_type": "logo",
+    "url": "/assets/institutions/a95db5b0ac159e4384ff.svg",
+    "remote_url": "https://www.maya.ph/hubfs/Maya/money-green.svg",
+    "sha256": "f606f6cd6df05c593ef9b44eb8710411a5d74c527d5997cdc42b5ec92fb7e330",
+    "match": "Maya",
+    "checked_on": "2026-12-11",
+    "dark_background": false
+  },
+  {
+    "name": "CIMB",
+    "source_url": "https://www.cimbbank.com.ph/",
+    "checked_at": "2026-12-11T21:15:12.044072+00:00",
+    "aliases": [
+      "CIMB",
+      "CIMB Bank Philippines Inc."
+    ],
+    "status": "ok",
+    "asset_type": "logo",
+    "url": "/assets/institutions/fc3fcf326138c3a55691.svg",
+    "remote_url": "https://www.cimbbank.com.ph/content/dam/cimbph/images/global/CIMB-logo-footer-without-background.svg",
+    "sha256": "61e0761a7b445c4a67ad8ceac9ea8e4a5d884a268039c9b1ef71ccaada55d72a",
+    "match": "CIMB",
+    "checked_on": "2026-12-11",
+    "dark_background": true
+  },
+  {
+    "name": "Tonik",
+    "source_url": "https://tonikbank.com/",
+    "checked_at": "2026-12-11T21:15:25.600661+00:00",
+    "aliases": [
+      "Tonik",
+      "Tonik Digital Bank, Inc."
+    ],
+    "status": "ok",
+    "asset_type": "logo",
+    "url": "/assets/institutions/36a72c363c7ad78d293a.svg",
+    "remote_url": "https://tonikbank.com/sites/default/files/2024-02/toniklogo_0.svg",
+    "sha256": "d7cda3454b0f4ca20368180b808fb76c247d892c8eb88d07d4a43b382861a1d1",
+    "match": "Tonik",
+    "checked_on": "2026-12-11",
+    "dark_background": false
+  },
+  {
+    "name": "OwnBank",
+    "source_url": "https://www.ownbank.com/",
+    "checked_at": "2026-12-11T21:15:18.588240+00:00",
+    "aliases": [
+      "Own Bank, The Rural Bank of Cavite City, Inc.",
+      "OwnBank",
+      "OwnBank Savings"
+    ],
+    "status": "ok",
+    "asset_type": "logo",
+    "url": "/assets/institutions/291b9d205bec19c1b5e5.svg",
+    "remote_url": "https://cstatic.ownbank.com.ph/pc-web/_next/static/media/logo.0f42d6ae.svg?w=384&q=80",
+    "sha256": "f3df0e6c1c4dc88e0110616a755c0a6b02a4f5b194c44491dbd99e8c6f41bfd1",
+    "match": "OwnBank",
+    "checked_on": "2026-12-11",
+    "dark_background": true
+  },
+  {
+    "name": "GCash",
+    "source_url": "https://gcash.com/",
+    "checked_at": "2026-12-11T21:15:14.938664+00:00",
+    "aliases": [
+      "G-Xchange",
+      "G-Xchange, Incorporated (GXI)",
+      "GCash"
+    ],
+    "status": "ok",
+    "asset_type": "logo",
+    "url": "/assets/institutions/df4bff336e5da2d34dba.svg",
+    "remote_url": "https://cdn.prod.website-files.com/6385b55675a0bd614777a5c1/6474928322d48888f6c8cfe5_biz-gcash-logo.svg",
+    "sha256": "717cdb8923ff91da34710454d47cfbdfe031e01ba3a361c2cc1c76a61df43aed",
+    "match": "GCash",
+    "checked_on": "2026-12-11",
+    "dark_background": false
+  },
+  {
+    "name": "GMA News",
+    "source_url": "https://www.gmanetwork.com/news/",
+    "checked_at": "2026-12-11T21:15:15.299327+00:00",
+    "aliases": [
+      "GMA",
+      "GMA News",
+      "GMA News feed",
+      "GMA News headlines"
+    ],
+    "status": "ok",
+    "asset_type": "site icon",
+    "url": "/assets/institutions/05d357b4b3f49a635d0b.png",
+    "remote_url": "https://images.gmanetwork.com/res/img/favicon.ico",
+    "sha256": "da406cd67ad8c2bd9498d76542d36c87854915636714890ee600b95a4d2617e3",
+    "match": "GMA News",
+    "checked_on": "2026-12-11",
+    "dark_background": false
+  },
+  {
+    "name": "Philstar",
+    "source_url": "https://www.philstar.com/",
+    "checked_at": "2026-12-11T21:15:23.025308+00:00",
+    "aliases": [
+      "Philstar",
+      "Philstar feed",
+      "Philstar headlines"
+    ],
+    "status": "ok",
+    "asset_type": "logo",
+    "url": "/assets/institutions/3279518e0a33f7cefba8.svg",
+    "remote_url": "https://media.philstar.com/images/logo/philstar-logo-svg.svg",
+    "sha256": "da0d340c9af50db575ba81446a5135d27f5b6be4d9153b4e210768779d8fd0be",
+    "match": "Philstar",
+    "checked_on": "2026-12-11",
+    "dark_background": false
+  },
+  {
+    "name": "BusinessWorld",
+    "source_url": "https://bworldonline.com/",
+    "checked_at": "2026-12-11T21:15:11.560193+00:00",
+    "aliases": [
+      "BusinessWorld",
+      "BusinessWorld feed",
+      "BusinessWorld headlines"
+    ],
+    "status": "ok",
+    "asset_type": "logo",
+    "url": "/assets/institutions/3adbdf9fb69ab3d0bc54.png",
+    "remote_url": "https://bworldonline.com/wp-content/uploads/2024/09/cropped-bworld_icon-1-32x32.png",
+    "sha256": "fb790d390be9a8cfb629b1890c98d4cf8e2ff9f70cc1f08465286a2ad35f4694",
+    "match": "BusinessWorld",
+    "checked_on": "2026-12-11",
+    "dark_background": false
+  },
+  {
+    "name": "PhilHealth",
+    "source_url": "https://www.philhealth.gov.ph/",
+    "checked_at": "2026-12-11T21:15:22.929524+00:00",
+    "aliases": [
+      "PhilHealth"
+    ],
+    "status": "ok",
+    "asset_type": "logo",
+    "url": "/assets/institutions/dbb05b9b60f5302ea1c8.png",
+    "remote_url": "https://www.philhealth.gov.ph/images/ph_logobb.png",
+    "sha256": "ed5bbe13c48660d06dc6b16d605244a40407b43b824df03be3131962c2bcf5d2",
+    "match": "PhilHealth",
+    "checked_on": "2026-12-11",
+    "dark_background": false
+  },
+  {
+    "name": "Bayad",
+    "source_url": "https://www.bayad.com/",
+    "checked_at": "2026-12-11T21:15:10.786292+00:00",
+    "aliases": [
+      "Bayad",
+      "CIS Bayad Center, Incorporated"
+    ],
+    "status": "ok",
+    "asset_type": "logo",
+    "url": "/assets/institutions/bae385732628a7f96d00.svg",
+    "remote_url": "https://www.bayad.com/src/images/bayad-menu-logo.svg",
+    "sha256": "9389615c4ea414ffaa0dfcfbd2de80645fe2e64f65121682f6e87b9b1ba8000d",
+    "match": "Bayad",
+    "checked_on": "2026-12-11",
+    "dark_background": false
+  },
+  {
+    "name": "Coins.ph",
+    "source_url": "https://coins.ph/",
+    "checked_at": "2026-12-11T21:15:12.230312+00:00",
+    "aliases": [
+      "Coins.ph",
+      "DCPAY Philippines, Incorporated"
+    ],
+    "status": "ok",
+    "asset_type": "logo",
+    "url": "/assets/institutions/c1113d86e43c1ebe1fdc.png",
+    "remote_url": "https://static.pro.coins.xyz/resource/static_web/logo/logo-ph-full.png",
+    "sha256": "1567c8bfb5969f680cdb454d3fadc6777b66228b05904f9e6d9f8f9313b968f5",
+    "match": "Coins.ph",
+    "checked_on": "2026-12-11",
+    "dark_background": false
+  },
+  {
+    "name": "PDAX",
+    "source_url": "https://pdax.ph/",
+    "checked_at": "2026-12-11T21:15:19.500213+00:00",
+    "aliases": [
+      "PDAX",
+      "Philippine Digital Asset Exchange (PDAX), Inc."
+    ],
+    "status": "ok",
+    "asset_type": "logo",
+    "url": "/assets/institutions/5447d8c983f96fd3e8aa.png",
+    "remote_url": "https://pdax.ph/wp-content/uploads/2025/06/PDAX-full-logo-full-color-on-dark-transparent-1.png",
+    "sha256": "488dccefa05a7741e84cc02d3de61a4305a625f69f869f34d5f62ccb05df2c0d",
+    "match": "PDAX",
+    "checked_on": "2026-12-11",
+    "dark_background": false
+  },
+  {
+    "name": "PNB",
+    "source_url": "https://www.pnb.com.ph/",
+    "checked_at": "2026-12-11T21:15:20.688752+00:00",
+    "aliases": [
+      "PNB",
+      "Philippine National Bank"
+    ],
+    "status": "ok",
+    "asset_type": "logo",
+    "url": "/assets/institutions/bb8a0842c6d8e1f903cf.png",
+    "remote_url": "https://www.pnb.com.ph/images/logo.png",
+    "sha256": "87ed3880e4895ff47fb8cad610fa7ad8b49d9bd94b0243728ea240a77d7bd78e",
+    "match": "PNB",
+    "checked_on": "2026-12-11",
+    "dark_background": false
+  },
+  {
+    "name": "PalawanPay",
+    "source_url": "https://www.palawanpay.com/",
+    "checked_at": "2026-12-11T21:15:21.611159+00:00",
+    "aliases": [
+      "PPS-PEPP Financial Services Corporation (PalawanPay)",
+      "PalawanPay"
+    ],
+    "status": "ok",
+    "asset_type": "logo",
+    "url": "/assets/institutions/8b6ab676188ed2783d8b.png",
+    "remote_url": "https://www.palawanpay.com/wp-content/uploads/2026/02/PPG-LOGO_Horizontal-with-white-outline-scaled-1-300x40.jpg",
+    "sha256": "a3970c207537fcd04c896cc5a0862f4e2d473c4296dce753ea19771dcd889eb4",
+    "match": "PalawanPay",
+    "checked_on": "2026-12-11",
+    "dark_background": false
+  },
+  {
+    "name": "TraxionPay",
+    "source_url": "https://www.traxionpay.com/",
+    "checked_at": "2026-12-11T21:15:26.550845+00:00",
+    "aliases": [
+      "Traxion Pay Incorporated",
+      "TraxionPay"
+    ],
+    "status": "ok",
+    "asset_type": "logo",
+    "url": "/assets/institutions/0fed73c1c137488bdd69.png",
+    "remote_url": "https://www.traxionpay.com/traxion-pay-logo.png",
+    "sha256": "55402f9952e2bddeaa220ebd319000efd1368e19d994ee56e870445c562b688b",
+    "match": "TraxionPay",
+    "checked_on": "2026-12-11",
+    "dark_background": false
+  },
+  {
+    "name": "USSC",
+    "source_url": "https://www.ussc.com.ph/",
+    "checked_at": "2026-12-11T21:15:27.644395+00:00",
+    "aliases": [
+      "USSC",
+      "USSC Money Services Incorporated"
+    ],
+    "status": "ok",
+    "asset_type": "logo",
+    "url": "/assets/institutions/c1adf904c928fd212627.svg",
+    "remote_url": "https://www.ussc.com.ph/_next/static/media/new_logo.f05259a1.svg",
+    "sha256": "e7bb78c4ae9ae165325cca6436d0a8a89d3f167ebd353a01a7b2bec73d9f24e0",
+    "match": "USSC",
+    "checked_on": "2026-12-11",
+    "dark_background": false
+  },
+  {
+    "name": "Asia United Bank Corporation",
+    "source_url": "https://www.aub.com.ph",
+    "checked_at": "2026-12-11T21:15:30.015785+00:00",
+    "aliases": [
+      "Asia United Bank Corporation"
+    ],
+    "status": "ok",
+    "asset_type": "logo",
+    "url": "/assets/institutions/6a07b1b10d9faa69c32f.png",
+    "remote_url": "https://www.aub.com.ph/resources/images/assets/AUB-Logo.gif",
+    "sha256": "127f079cb62216cda6aace40cd416a5df1bb87897542bcf1b09647e0e2046bc9",
+    "match": "Asia United Bank Corporation",
+    "checked_on": "2026-12-11",
+    "dark_background": false
+  },
+  {
+    "name": "Australia and New Zealand Banking Group Limited",
+    "source_url": "https://www.anz.com",
+    "checked_at": "2026-12-11T21:15:30.742902+00:00",
+    "aliases": [
+      "Australia and New Zealand Banking Group Limited"
+    ],
+    "status": "ok",
+    "asset_type": "logo",
+    "url": "/assets/institutions/c7a31162b87ee485b52c.png",
+    "remote_url": "https://www.anz.com.au/content/dam/anzconz/images/common/promopages/logo-promo-anz-small.png",
+    "sha256": "9bea5977ed8a389e426907394edfecafff173ea8ebee97f931f8638023378044",
+    "match": "Australia and New Zealand Banking Group Limited",
+    "checked_on": "2026-12-11",
+    "dark_background": false
+  },
+  {
+    "name": "Bank of America, N.A.",
+    "source_url": "https://www.bankofamerica.com",
+    "checked_at": "2026-12-11T21:15:31.842388+00:00",
+    "aliases": [
+      "Bank of America, N.A."
+    ],
+    "status": "ok",
+    "asset_type": "site icon",
+    "url": "/assets/institutions/d60dc5cd169d52c37308.png",
+    "remote_url": "https://www.bankofamerica.com/homepage/spa-assets/images/assets-images-global-favicon-apple-touch-icon-CSX889b28c.png",
+    "sha256": "d20c9cf9c6227da5de9e8283670221bf3f50b11209471ae06b7c8db8cdf825d6",
+    "match": "Bank of America, N.A.",
+    "checked_on": "2026-12-11",
+    "dark_background": false
+  },
+  {
+    "name": "Bank of Makati (A Savings Bank), Inc.",
+    "source_url": "https://www.bankofmakati.com.ph",
+    "checked_at": "2026-12-11T21:15:33.303485+00:00",
+    "aliases": [
+      "Bank of Makati (A Savings Bank), Inc."
+    ],
+    "status": "ok",
+    "asset_type": "logo",
+    "url": "/assets/institutions/9acb7e374e2408f9187f.png",
+    "remote_url": "https://bankofmakati.com.ph/wp-content/themes/bank-of-makati/assets/images/global/logo.png",
+    "sha256": "261f700016974d85432250103b596f9f6ad492f054e91ec553ad9c5c7a488855",
+    "match": "Bank of Makati (A Savings Bank), Inc.",
+    "checked_on": "2026-12-11",
+    "dark_background": false
+  },
+  {
+    "name": "Equicom Savings Bank, Inc.",
+    "source_url": "https://www.equicomsavings.com",
+    "checked_at": "2026-12-11T21:15:43.017367+00:00",
+    "aliases": [
+      "Equicom Savings Bank, Inc."
+    ],
+    "status": "ok",
+    "asset_type": "logo",
+    "url": "/assets/institutions/2cd051b68df177efcb5a.png",
+    "remote_url": "https://www.equicomsavings.com/wp-content/uploads/2018/09/logo.png",
+    "sha256": "f31b59cb589fb83787be10742e937ed92f942c6d7a9d782a3852f1f40b128b6d",
+    "match": "Equicom Savings Bank, Inc.",
+    "checked_on": "2026-12-11",
+    "dark_background": false
+  },
+  {
+    "name": "Industrial Bank of Korea Manila Branch",
+    "source_url": "https://www.ibk.co.kr",
+    "checked_at": "2026-12-11T21:15:43.226861+00:00",
+    "aliases": [
+      "Industrial Bank of Korea Manila Branch"
+    ],
+    "status": "ok",
+    "asset_type": "logo",
+    "url": "/assets/institutions/be7858ca8a95517c9e0e.png",
+    "remote_url": "https://www.ibk.co.kr/img/navigation/h1_logo_sub.gif",
+    "sha256": "3f60fdf9e57971f38b9c0efd7e25803e45912b9c2064e290c5b7e079a14b7a94",
+    "match": "Industrial Bank of Korea Manila Branch",
+    "checked_on": "2026-12-11",
+    "dark_background": false
+  },
+  {
+    "name": "Manila Bulletin",
+    "source_url": "https://mb.com.ph/",
+    "checked_at": "2026-12-11T21:15:47.790386+00:00",
+    "aliases": [
+      "Manila Bulletin",
+      "Manila Bulletin feed",
+      "Manila Bulletin headlines"
+    ],
+    "status": "ok",
+    "asset_type": "logo",
+    "url": "/assets/institutions/1ee95b86c7d9805b0740.png",
+    "remote_url": "https://mb.com.ph/manilabulletin/uploads/global_files/logo-manila-b.png?v=1",
+    "sha256": "417fb136b67ce6e1e5819cd1bdf4851a5756c2abf3960b99692bb85a6b2aaa0a",
+    "match": "Manila Bulletin",
+    "checked_on": "2026-12-11",
+    "dark_background": false
+  },
+  {
+    "name": "Mindanao Daily News",
+    "source_url": "https://mindanaodailynews.com/",
+    "checked_at": "2026-12-11T21:15:48.921978+00:00",
+    "aliases": [
+      "Mindanao Daily News",
+      "Mindanao Daily News feed",
+      "Mindanao Daily News headlines"
+    ],
+    "status": "ok",
+    "asset_type": "logo",
+    "url": "/assets/institutions/dd5a21778356622dc0b2.png",
+    "remote_url": "https://mindanaodailynews.com/wp-content/uploads/2023/08/MDN-FB-Cover-Page-Aug-2021-300x132.jpg",
+    "sha256": "5c41b3808666126688f771f3593274458a2bda19c2f9750f5988ea4fbea72533",
+    "match": "Mindanao Daily News",
+    "checked_on": "2026-12-11",
+    "dark_background": false
+  },
+  {
+    "name": "New Rural Bank of San Leonardo (Nueva Ecija), Inc.",
+    "source_url": "https://www.nrbsl.com/",
+    "checked_at": "2026-12-11T21:15:51.675742+00:00",
+    "aliases": [
+      "New Rural Bank of San Leonardo (Nueva Ecija), Inc."
+    ],
+    "status": "ok",
+    "asset_type": "logo",
+    "url": "/assets/institutions/2c93b0e010ebdb4efdf1.png",
+    "remote_url": "https://nrbsl.com/images/nrbsl.png",
+    "sha256": "1821cbc7a93ee9ea4289245d19221cba28108688dee48ffe312c3154c233eb11",
+    "match": "New Rural Bank of San Leonardo (Nueva Ecija), Inc.",
+    "checked_on": "2026-12-11",
+    "dark_background": false
+  },
+  {
+    "name": "One News",
+    "source_url": "https://www.onenews.ph/",
+    "checked_at": "2026-12-11T21:15:51.787997+00:00",
+    "aliases": [
+      "One News",
+      "One News feed",
+      "One News headlines"
+    ],
+    "status": "ok",
+    "asset_type": "site icon",
+    "url": "/assets/institutions/6daaa3edcfbe5af1abc9.png",
+    "remote_url": "https://www.onenews.ph/favicon.ico",
+    "sha256": "d0be6b75403b4afb3876725fa98ae94eb11850f94c2af375531eecb3082dfdda",
+    "match": "One News",
+    "checked_on": "2026-12-11",
+    "dark_background": false
+  },
+  {
+    "name": "Philippine Bank of Communications",
+    "source_url": "https://www.pbcom.com.ph",
+    "checked_at": "2026-12-11T21:15:54.191114+00:00",
+    "aliases": [
+      "Philippine Bank of Communications"
+    ],
+    "status": "ok",
+    "asset_type": "logo",
+    "url": "/assets/institutions/a2aead7688531e9cc0de.png",
+    "remote_url": "https://www.pbcom.com.ph/sites/default/files/PBcom-logo_0.png",
+    "sha256": "8e3e54061936f543b176261566e67d35b77b641ce1075b916eed874961015bf4",
+    "match": "Philippine Bank of Communications",
+    "checked_on": "2026-12-11",
+    "dark_background": true
+  },
+  {
+    "name": "Rang-Ay Bank, Inc. (A Rural Bank)",
+    "source_url": "https://www.rangaybank.com",
+    "checked_at": "2026-12-11T21:15:59.390869+00:00",
+    "aliases": [
+      "Rang-Ay Bank (A Rural Bank), Inc.",
+      "Rang-Ay Bank, Inc. (A Rural Bank)"
+    ],
+    "status": "ok",
+    "asset_type": "site icon",
+    "url": "/assets/institutions/7175ae6c8c08d215d28a.png",
+    "remote_url": "https://rangaybank.com/wp-content/uploads/2022/04/cropped-favicon-180x180.png",
+    "sha256": "e10a6b8e67496bdf7686ee0adf18a995c110b22c80bccc9223f3b54a894c1dc0",
+    "match": "Rang-Ay Bank, Inc. (A Rural Bank)",
+    "checked_on": "2026-12-11",
+    "dark_background": false
+  },
+  {
+    "name": "Rappler",
+    "source_url": "https://www.rappler.com/",
+    "checked_at": "2026-12-11T21:15:59.414355+00:00",
+    "aliases": [
+      "Rappler",
+      "Rappler feed",
+      "Rappler headlines"
+    ],
+    "status": "ok",
+    "asset_type": "site icon",
+    "url": "/assets/institutions/86ab973adb65a55cd0c9.png",
+    "remote_url": "https://www.rappler.com/tachyon/2022/11/cropped-Piano-Small.png",
+    "sha256": "9065b00fc3175a1d4072007f428b9da908e02c3f61ca9ae6c612222934a63d24",
+    "match": "Rappler",
+    "checked_on": "2026-12-11",
+    "dark_background": false
+  },
+  {
+    "name": "Rural Bank of Porac (Pampanga), Inc.",
+    "source_url": "https://www.poracbank.com",
+    "checked_at": "2026-12-11T21:16:01.018912+00:00",
+    "aliases": [
+      "Rural Bank of Porac (Pampanga), Inc."
+    ],
+    "status": "ok",
+    "asset_type": "logo",
+    "url": "/assets/institutions/f6c7927b1f5fd81996ac.png",
+    "remote_url": "https://www.poracbank.com/assets/img/brands/logo-horizontal-gradient.png",
+    "sha256": "303322ab791a2122a3deb6b54688b2fd58813b2a31d5f05aed6ff14de92aeaaa",
+    "match": "Rural Bank of Porac (Pampanga), Inc.",
+    "checked_on": "2026-12-11",
+    "dark_background": false
+  },
+  {
+    "name": "Sumitomo Mitsui Banking Corporation-Manila Branch",
+    "source_url": "https://www.smbc.co.jp",
+    "checked_at": "2026-12-11T21:16:02.494678+00:00",
+    "aliases": [
+      "Sumitomo Mitsui Banking Corporation-Manila Branch"
+    ],
+    "status": "ok",
+    "asset_type": "site icon",
+    "url": "/assets/institutions/5fbafb775dd56ed2b67a.png",
+    "remote_url": "https://www.smbc.co.jp/apple-touch-icon.png",
+    "sha256": "0ca219df488b154d85a94863d58b3dc2e0b4b3635e92cbbfcffc9c4836623184",
+    "match": "Sumitomo Mitsui Banking Corporation-Manila Branch",
+    "checked_on": "2026-12-11",
+    "dark_background": false
+  },
+  {
+    "name": "Sun Savings Bank, Inc.",
+    "source_url": "https://www.sunsavings.ph",
+    "checked_at": "2026-12-11T21:16:02.781476+00:00",
+    "aliases": [
+      "Sun Savings Bank, Inc."
+    ],
+    "status": "ok",
+    "asset_type": "site icon",
+    "url": "/assets/institutions/b8ccbe3fc8728cdff701.png",
+    "remote_url": "https://p1media.prosperna.ph/media/68d0ec7c7130882ae6a78b72/1783991164498-images%20(1).webp",
+    "sha256": "ce1a4e797ed6c75502b453da5f5657def044366d1b4cc783d0979c389b4ea59d",
+    "match": "Sun Savings Bank, Inc.",
+    "checked_on": "2026-12-11",
+    "dark_background": false
+  },
+  {
+    "name": "The Manila Times",
+    "source_url": "https://www.manilatimes.net/",
+    "checked_at": "2026-12-11T21:16:04.164711+00:00",
+    "aliases": [
+      "The Manila Times",
+      "The Manila Times feed",
+      "The Manila Times headlines"
+    ],
+    "status": "ok",
+    "asset_type": "logo",
+    "url": "/assets/institutions/547e8dc981dad761baae.png",
+    "remote_url": "https://www.manilatimes.net/theme_manilatimes/images/manila-logo-main.png",
+    "sha256": "0c7c60504dcfd4e8a371c850c325e003ff6d50b75736cb732fc324653d159236",
+    "match": "The Manila Times",
+    "checked_on": "2026-12-11",
+    "dark_background": false
+  },
+  {
+    "name": "VERA Files",
+    "source_url": "https://verafiles.org/",
+    "checked_at": "2026-12-11T21:16:05.045180+00:00",
+    "aliases": [
+      "VERA Files",
+      "VERA Files feed",
+      "VERA Files headlines"
+    ],
+    "status": "ok",
+    "asset_type": "logo",
+    "url": "/assets/institutions/0287033a25759773ac4d.svg",
+    "remote_url": "https://verafiles.org/wp-content/themes/vera3_tw/theme/images/logo1.svg",
+    "sha256": "76b2268c77f1ab66834e69d8234807d4a088497ea6988fbbd6127977d1e1a663",
+    "match": "VERA Files",
+    "checked_on": "2026-12-11",
+    "dark_background": false
+  },
+  {
+    "name": "1st Valley Bank, Inc. A Development Bank",
+    "source_url": "https://www.1stvalleybank.com",
+    "checked_at": "2026-12-11T21:16:05.935031+00:00",
+    "aliases": [
+      "1st Valley Bank, Inc. A Development Bank"
+    ],
+    "status": "ok",
+    "asset_type": "site icon",
+    "url": "/assets/institutions/2489b8f8cf7032198495.png",
+    "remote_url": "https://1stvalleybank.com.ph/assets/logo-DEvcYHNt.png",
+    "sha256": "486ed128d97debf79a6b1b4f83bfec90090df26b37c6e2608d64a4a8b0396d50",
+    "match": "1st Valley Bank, Inc. A Development Bank",
+    "checked_on": "2026-12-11",
+    "dark_background": false
+  },
+  {
+    "name": "Enterprise Bank, Inc. (A Rural Bank)",
+    "source_url": "https://www.enterprisebank.ph",
+    "checked_at": "2026-12-11T21:16:12.033225+00:00",
+    "aliases": [
+      "Enterprise Bank, Inc. (A Rural Bank)"
+    ],
+    "status": "ok",
+    "asset_type": "logo",
+    "url": "/assets/institutions/6a25d9f3d1bba590befe.png",
+    "remote_url": "https://www.enterprisebank.ph/wp-content/uploads/2025/02/logo-light-1024x203.png",
+    "sha256": "a7a993d0dc890997a4b5395f8de1719a6e2c7a1da44bd4fcb185de65b43b20b7",
+    "match": "Enterprise Bank, Inc. (A Rural Bank)",
+    "checked_on": "2026-12-11",
+    "dark_background": false
+  },
+  {
+    "name": "First Consolidated Bank, Inc. (A Private Development Bank)",
+    "source_url": "https://www.fcb.com.ph",
+    "checked_at": "2026-12-11T21:16:16.483093+00:00",
+    "aliases": [
+      "First Consolidated Bank, Inc. (A Private Development Bank)"
+    ],
+    "status": "ok",
+    "asset_type": "logo",
+    "url": "/assets/institutions/4138e88112aebe131547.png",
+    "remote_url": "https://www.fcb.com.ph/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Ffcblogo.0kjjomx32lljt.webp&w=3840&q=75&dpl=0364048c-d7a0-40e6-b88e-143c3e398b81",
+    "sha256": "82b8cb10160a206b65c8be8ccbf4759e2645e0be5f0681d0fdba211534f1b99c",
+    "match": "First Consolidated Bank, Inc. (A Private Development Bank)",
+    "checked_on": "2026-12-11",
+    "dark_background": false
+  },
+  {
+    "name": "First TruBank (A Rural Bank), Inc.",
+    "source_url": "https://www.trubank.com",
+    "checked_at": "2026-12-11T21:16:17.464171+00:00",
+    "aliases": [
+      "First TruBank (A Rural Bank), Inc."
+    ],
+    "status": "ok",
+    "asset_type": "logo",
+    "url": "/assets/institutions/8624b6f8762b007c1624.png",
+    "remote_url": "https://static.wixstatic.com/media/17a8f9_0efce771403d424b83e2c5f5e753938a~mv2.png/v1/fill/w_246,h_58,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/First%20TRuBank%20Logo%20Modern.png",
+    "sha256": "bcf8cd97dc9854bbd4e682fccd6c0fd3120de209264ab6ad76508b1f07f61f0e",
+    "match": "First TruBank (A Rural Bank), Inc.",
+    "checked_on": "2026-12-11",
+    "dark_background": false
+  },
+  {
+    "name": "GM Bank of Luzon, Inc. (A Rural Bank)",
+    "source_url": "https://www.gmbank.com.ph",
+    "checked_at": "2026-12-11T21:16:18.620158+00:00",
+    "aliases": [
+      "GM Bank of Luzon, Inc. (A Rural Bank)"
+    ],
+    "status": "ok",
+    "asset_type": "logo",
+    "url": "/assets/institutions/c7966e132d1df292b0ee.png",
+    "remote_url": "https://www.gmbank.com.ph/site_content/uploads/2023/07/GMB-Logo.png",
+    "sha256": "28a5ada385b48b123acb05a1e77239209c98eddc37aebec3a5b349062d6f136f",
+    "match": "GM Bank of Luzon, Inc. (A Rural Bank)",
+    "checked_on": "2026-12-11",
+    "dark_background": false
+  },
+  {
+    "name": "ING Bank N.V.",
+    "source_url": "https://www.ing.com",
+    "checked_at": "2026-12-11T21:16:19.001631+00:00",
+    "aliases": [
+      "ING Bank N.V."
+    ],
+    "status": "ok",
+    "asset_type": "logo",
+    "url": "/assets/institutions/dd4219b8d966add935c0.svg",
+    "remote_url": "https://ing.com/webfiles/1796242409331/images/ing-logo.svg",
+    "sha256": "6e2a19f26018c591803ef5cc16de3790285a2ced061f62b054508cf394ff20be",
+    "match": "ING Bank N.V.",
+    "checked_on": "2026-12-11",
+    "dark_background": false
+  },
+  {
+    "name": "Katipunan Banking Corporation (A Rural Bank)",
+    "source_url": "https://www.katipunanbank.com",
+    "checked_at": "2026-12-11T21:16:19.131738+00:00",
+    "aliases": [
+      "Katipunan Banking Corporation (A Rural Bank)"
+    ],
+    "status": "ok",
+    "asset_type": "logo",
+    "url": "/assets/institutions/ff56d7bd4521c7a24506.png",
+    "remote_url": "https://katipunanbank.com/wp-content/uploads/2022/05/logo.png",
+    "sha256": "64f170da83abad0311df1988c276851f2eb4532e8f249bf6b5659df6855ff2c7",
+    "match": "Katipunan Banking Corporation (A Rural Bank)",
+    "checked_on": "2026-12-11",
+    "dark_background": false
+  },
+  {
+    "name": "Luzon Development Bank",
+    "source_url": "https://www.ldb.ph",
+    "checked_at": "2026-12-11T21:16:21.994721+00:00",
+    "aliases": [
+      "Luzon Development Bank"
+    ],
+    "status": "ok",
+    "asset_type": "logo",
+    "url": "/assets/institutions/6e61e2d9423a6a81894d.svg",
+    "remote_url": "https://assets.zyrosite.com/A0xWgbX7oxtJNavE/ldb-flat-logo-vector-AQExL5z505h1EGqK.svg",
+    "sha256": "ccfe1fb2629e3431d899cd45b7375df0d2485328f5b403a7ca516579b8a3af02",
+    "match": "Luzon Development Bank",
+    "checked_on": "2026-12-11",
+    "dark_background": true
+  },
+  {
+    "name": "Rural Bank of Solano (Nueva Vizcaya), Inc.",
+    "source_url": "https://www.rbsolano.com",
+    "checked_at": "2026-12-11T21:16:25.722403+00:00",
+    "aliases": [
+      "Rural Bank of Solano (Nueva Vizcaya), Inc."
+    ],
+    "status": "ok",
+    "asset_type": "site icon",
+    "url": "/assets/institutions/f55d8182e279f95a6fef.png",
+    "remote_url": "https://www.rbsolano.com/assets/images/logo/rbs_logo.ico",
+    "sha256": "30e1db1050f0dab70ab1299aa44566f3b2987911358b48235bcb752e0d8f6424",
+    "match": "Rural Bank of Solano (Nueva Vizcaya), Inc.",
+    "checked_on": "2026-12-11",
+    "dark_background": false
+  },
+  {
+    "name": "Shinhan Bank - Manila Branch",
+    "source_url": "https://www.shinhan.com",
+    "checked_at": "2026-12-11T21:16:25.903657+00:00",
+    "aliases": [
+      "Shinhan Bank - Manila Branch"
+    ],
+    "status": "ok",
+    "asset_type": "site icon",
+    "url": "/assets/institutions/5f70d7e322c04c848a7f.png",
+    "remote_url": "https://image.shinhan.com/favicon.ico",
+    "sha256": "a9159b57223e419f3f75e2e5470bea96575afbf65e8ebc70293128d66a822744",
+    "match": "Shinhan Bank - Manila Branch",
+    "checked_on": "2026-12-11",
+    "dark_background": false
+  },
+  {
+    "name": "TRBank Inc. (A Rural Bank)",
+    "source_url": "https://www.trb.com.ph",
+    "checked_at": "2026-12-11T21:16:26.622071+00:00",
+    "aliases": [
+      "TRBank Inc. (A Rural Bank)"
+    ],
+    "status": "ok",
+    "asset_type": "site icon",
+    "url": "/assets/institutions/0acdd2e678f5481e2728.png",
+    "remote_url": "https://lh7-us.googleusercontent.com/sitesv-images-rt/APXyLQf80Trpn8WW273Y2MFCufCdU6h1iF6hd7nkZNIJVHJ-PyzF8_6oArbyX63iFKrDkVi9Za_SZM4EN6zhkPxOHk3J_rNEDxBMB50klV4RS8pYRfLeBDfkBh5PZnpukpi02ddEV0nQn-cVPnTAqhoXQ2_YIuHYzA8aQNLEyMK-wZ2qFdkIxc6A-uXOunqx-z1NeA",
+    "sha256": "c61fe2bdbad3b04fbe51f1ed70fbe3a8729814e60525b0310d200b9a884a2865",
+    "match": "TRBank Inc. (A Rural Bank)",
+    "checked_on": "2026-12-11",
+    "dark_background": false
+  },
+  {
+    "name": "Chinabank",
+    "source_url": "https://www.chinabank.ph/",
+    "checked_at": "2026-12-11T21:23:41.634213+00:00",
+    "aliases": [
+      "China Banking Corporation",
+      "Chinabank"
+    ],
+    "status": "ok",
+    "asset_type": "logo",
+    "url": "/assets/institutions/686458ed77dba02640a1.png",
+    "remote_url": "https://www.chinabank.ph/view-file/header/ATqwC37k19R1hWZ6Ch4cCH618sQEox-metaQ0JDX05FV19MT0dPX1dISVRFX2Nyb3BwZWQucG5n-.png",
+    "sha256": "17fc3f20b704f322e9b3f32e8020c9e7c5f69b30cf68ac3752c5fbe85c9bf102",
+    "match": "Chinabank",
+    "checked_on": "2026-12-11",
+    "dark_background": true
+  },
+  {
+    "name": "Cooperative Bank of Quezon Province",
+    "source_url": "https://www.cbqp.com.ph",
+    "checked_at": "2026-12-11T21:23:42.716647+00:00",
+    "aliases": [
+      "Cooperative Bank of Quezon Province"
+    ],
+    "status": "ok",
+    "asset_type": "logo",
+    "url": "/assets/institutions/212d6e4c2eb569227d4a.png",
+    "remote_url": "https://www.cbqp.com.ph/assets/images/xheader-180x72.png",
+    "sha256": "a8524105c73ccdb67fa5551f1e34a760dcc4eeb01dfabde5428f739b89becbe9",
+    "match": "Cooperative Bank of Quezon Province",
+    "checked_on": "2026-12-11",
+    "dark_background": false
+  },
+  {
+    "name": "DBP",
+    "source_url": "https://www.dbp.ph/",
+    "checked_at": "2026-12-11T21:23:42.820059+00:00",
+    "aliases": [
+      "DBP",
+      "Development Bank of the Philippines"
+    ],
+    "status": "ok",
+    "asset_type": "logo",
+    "url": "/assets/institutions/348ae324b0cf2b5bd14c.png",
+    "remote_url": "https://www.dbp.ph/wp-content/themes/dbptwentythree/img/dbp.logo.tagline.png",
+    "sha256": "33becf84ee96913e0b1a798c406f4fe4677d4952c78306af8f0bc795b6f333c1",
+    "match": "DBP",
+    "checked_on": "2026-12-11",
+    "dark_background": false
+  },
+  {
+    "name": "DZRH",
+    "source_url": "https://www.dzrh.com.ph/",
+    "checked_at": "2026-12-11T21:23:42.825064+00:00",
+    "aliases": [
+      "DZRH",
+      "DZRH feed",
+      "DZRH headlines"
+    ],
+    "status": "ok",
+    "asset_type": "logo",
+    "url": "/assets/institutions/d0271fb844bc5fcce63d.svg",
+    "remote_url": "https://www.dzrh.com.ph/dzrh-logo.svg",
+    "sha256": "397557bb23b6dcebde9b413a1bb972a0e2910f5c4849db40df3b3c810dfbafa6",
+    "match": "DZRH",
+    "checked_on": "2026-12-11",
+    "dark_background": false
+  },
+  {
+    "name": "LANDBANK",
+    "source_url": "https://www.landbank.com/",
+    "checked_at": "2026-12-11T21:23:43.613326+00:00",
+    "aliases": [
+      "LANDBANK",
+      "Land Bank of the Philippines"
+    ],
+    "status": "ok",
+    "asset_type": "logo",
+    "url": "/assets/institutions/38e4ca918c2feb9e7e0b.png",
+    "remote_url": "https://www.landbank.com/assets/landbank-logo.png",
+    "sha256": "ceea7038bbd556571c537955111f95bbee5633a604951d48871ee08841062675",
+    "match": "LANDBANK",
+    "checked_on": "2026-12-11",
+    "dark_background": false
+  },
+  {
+    "name": "PayMongo",
+    "source_url": "https://www.paymongo.com/",
+    "checked_at": "2026-12-11T21:23:44.462263+00:00",
+    "aliases": [
+      "PayMongo",
+      "PayMongo Payments Inc"
+    ],
+    "status": "ok",
+    "asset_type": "site icon",
+    "url": "/assets/institutions/404d6152337e2bd2ba4f.png",
+    "remote_url": "https://www.paymongo.com/apple-icon.png?62bb1b201cd0ad5f",
+    "sha256": "c40181e903f55184a7df5355dfc1a0f9ee5c07b93345fc6323482675121aad59",
+    "match": "PayMongo",
+    "checked_on": "2026-12-11",
+    "dark_background": false
+  },
+  {
+    "name": "Philippine Veterans Bank",
+    "source_url": "https://www.veteransbank.com.ph",
+    "checked_at": "2026-12-11T21:23:44.492254+00:00",
+    "aliases": [
+      "Philippine Veterans Bank"
+    ],
+    "status": "ok",
+    "asset_type": "logo",
+    "url": "/assets/institutions/85258e43da5cc3c18cc2.png",
+    "remote_url": "https://betaadmin.veteransbank.com.ph/storage/asset-libraries/8207cd5d5d4c615dc81a69953b23b4eeb216266b.webp",
+    "sha256": "6a82c0ae26657f1ed421dca9e9e392a2b5a3bbfd7acf03e9ab3ff5c88293c723",
+    "match": "Philippine Veterans Bank",
+    "checked_on": "2026-12-11",
+    "dark_background": false
+  },
+  {
+    "name": "Producers Savings Bank Corporation",
+    "source_url": "https://www.producersbank.com.ph",
+    "checked_at": "2026-12-11T21:23:45.651708+00:00",
+    "aliases": [
+      "Producers Savings Bank Corporation"
+    ],
+    "status": "ok",
+    "asset_type": "logo",
+    "url": "/assets/institutions/b049a33380057eaa2a2e.png",
+    "remote_url": "https://www.producersbank.com.ph/wp-content/themes/producers-bank-theme2/assets/logo.png",
+    "sha256": "8712c57f38186862f297d15f009cfbadb8bb899e0d7ca6e7dcf474bb02ed0c39",
+    "match": "Producers Savings Bank Corporation",
+    "checked_on": "2026-12-11",
+    "dark_background": false
+  },
+  {
+    "name": "Wise",
+    "source_url": "https://wise.com/",
+    "checked_at": "2026-12-11T21:23:46.090296+00:00",
+    "aliases": [
+      "Wise",
+      "Wise Pilipinas Incorporated"
+    ],
+    "status": "ok",
+    "asset_type": "logo",
+    "url": "/assets/institutions/c88af1b79306369631c6.png",
+    "remote_url": "https://wise.com/public-resources/assets/logos/wise-personal/logo.png",
+    "sha256": "e3724cdac03bd391d662298ee0a4ca3805e60e0757aba78f257e394d92a4b7de",
+    "match": "Wise",
+    "checked_on": "2026-12-11",
+    "dark_background": false
+  },
+  {
+    "name": "Bank of Commerce",
+    "source_url": "https://www.bankcom.com.ph",
+    "checked_at": "2026-12-12T14:36:24.792800+00:00",
+    "aliases": [
+      "Bank of Commerce"
+    ],
+    "status": "ok",
+    "asset_type": "logo",
+    "url": "/assets/institutions/80f8cf0cbaa8460c7c09.png",
+    "remote_url": "https://seal.globalsign.com/SiteSeal/images/gs_noscript_125-50_en.gif",
+    "sha256": "f588a267082591c41ed6ad98f90e0620e0a10f0f9e7578760145a985c96c2671",
+    "match": "Bank of Commerce",
+    "checked_on": "2026-12-12",
+    "dark_background": false,
+    "review_method": "Official rendered page asset; validated and cached locally"
+  },
+  {
+    "name": "BanKo",
+    "source_url": "https://www.banko.com.ph/",
+    "checked_at": "2026-12-11T21:25:36.324337+00:00",
+    "aliases": [
+      "BPI Direct BanKO, Inc., A Savings Bank",
+      "BanKo"
+    ],
+    "status": "ok",
+    "asset_type": "site icon",
+    "url": "/assets/institutions/4e44600cf049aa402d8c.png",
+    "remote_url": "https://www.banko.com.ph/etc.clientlibs/banko/clientlibs/clientlib-banko/resources/AppleTouch-Icon.png",
+    "sha256": "8ee1913bcb145376661a49c4ef1eaced1e12fbeeab4c22ef7f9cef9d5ec251a4",
+    "match": "BanKo",
+    "checked_on": "2026-12-11",
+    "dark_background": false
+  },
+  {
+    "name": "Citystate Savings Bank, Inc.",
+    "source_url": "https://www.citystatesavings.com/",
+    "checked_at": "2026-12-11T21:25:36.325242+00:00",
+    "aliases": [
+      "Citystate Savings Bank, Inc."
+    ],
+    "status": "ok",
+    "asset_type": "logo",
+    "url": "/assets/institutions/82d0317fe9711c484bba.png",
+    "remote_url": "https://www.citystatesavings.com/images/logo/CSBank-1000_trim.png",
+    "sha256": "cbbd78288957c54cbb26db854495699f7237af10cc8a4d56d38807730b860ef7",
+    "match": "Citystate Savings Bank, Inc.",
+    "checked_on": "2026-12-11",
+    "dark_background": false
+  },
+  {
+    "name": "J.P. Morgan",
+    "source_url": "https://www.jpmorgan.com/",
+    "checked_at": "2026-12-11T21:27:33.159030+00:00",
+    "aliases": [
+      "J.P. Morgan",
+      "JP Morgan Chase Bank, N.A."
+    ],
+    "status": "ok",
+    "asset_type": "site icon",
+    "url": "/assets/institutions/4ef9bfe6a5402861fd19.png",
+    "remote_url": "https://www.jpmorgan.com/etc.clientlibs/cws/clientlibs/clientlib-base/resources/jpm/images/jpm-favicon-120.png",
+    "sha256": "bd3da7d9fd42e9eec0773f0e308772be9ae9869673a92319c75919fdd66c7081",
+    "match": "J.P. Morgan",
+    "checked_on": "2026-12-11",
+    "dark_background": false
+  },
+  {
+    "name": "Mindanao Times",
+    "source_url": "https://www.mindanaotimes.com.ph/",
+    "checked_at": "2026-12-11T21:27:33.159852+00:00",
+    "aliases": [
+      "Mindanao Times",
+      "Mindanao Times feed",
+      "Mindanao Times headlines"
+    ],
+    "status": "ok",
+    "asset_type": "logo",
+    "url": "/assets/institutions/672672766f83aa380979.png",
+    "remote_url": "https://www.mindanaotimes.com.ph/wp-content/uploads/2025/07/mintimes-site.png",
+    "sha256": "f7f34b04b1e0b07e89b7bb3327d88eb0316094627bf8b4c60bc6524518bdad01",
+    "match": "Mindanao Times",
+    "checked_on": "2026-12-11",
+    "dark_background": false
+  },
+  {
+    "name": "City Savings Bank",
+    "source_url": "https://www.citysavings.com.ph/",
+    "checked_at": "2026-12-12T14:19:03.163747+00:00",
+    "aliases": [
+      "City Savings Bank",
+      "City Savings Bank, Inc."
+    ],
+    "status": "ok",
+    "asset_type": "logo",
+    "url": "/assets/institutions/27b31b86df9426549049.png",
+    "remote_url": "https://www.citysavings.com.ph/assets/img/csb_logo.png",
+    "sha256": "aa3e323fdc350c7820039d2e12d861ec336926be138e8ecc2e3ab66992bb8a8f",
+    "match": "City Savings Bank",
+    "checked_on": "2026-12-12",
+    "dark_background": false
+  },
+  {
+    "name": "HSBC",
+    "source_url": "https://www.hsbc.com.ph/",
+    "checked_at": "2026-12-12T14:19:04.117263+00:00",
+    "aliases": [
+      "HSBC",
+      "The Hongkong & Shanghai Banking Corporation",
+      "The Hongkong and Shanghai Banking Corporation Limited"
+    ],
+    "status": "ok",
+    "asset_type": "logo",
+    "url": "/assets/institutions/ce749e840dcada0f9196.svg",
+    "remote_url": "https://www.hsbc.com.ph/content/dam/hsbc/ph/images/logos/hsbc-logo.svg",
+    "sha256": "1918e935fe56c32b212b669b628f12674d5d70cc27a8ccdc35a53f33b97fbf9f",
+    "match": "HSBC",
+    "checked_on": "2026-12-12",
+    "dark_background": false
+  },
+  {
+    "name": "MUFG Bank",
+    "source_url": "https://www.bk.mufg.jp/global/",
+    "checked_at": "2026-12-12T14:19:04.215045+00:00",
+    "aliases": [
+      "MUFG Bank",
+      "MUFG Bank, Ltd.",
+      "MUFG Bank, Ltd. - Manila Branch"
+    ],
+    "status": "ok",
+    "asset_type": "logo",
+    "url": "/assets/institutions/a3ffe727c20e635adbc9.png",
+    "remote_url": "https://www.mufg.jp/dam/cmn/cmn_logo_mufg_001.png",
+    "sha256": "61264870b411f05415b968eca7a3db780c7c2de633e6b590cb9b271f1ff53904",
+    "match": "MUFG Bank",
+    "checked_on": "2026-12-12",
+    "dark_background": false
+  },
+  {
+    "name": "Philippine Business Bank",
+    "source_url": "https://www.pbb.com.ph/",
+    "checked_at": "2026-12-12T14:19:05.405979+00:00",
+    "aliases": [
+      "Philippine Business Bank",
+      "Philippine Business Bank, Inc., A Savings Bank"
+    ],
+    "status": "ok",
+    "asset_type": "logo",
+    "url": "/assets/institutions/16935a828dfb52bf857a.png",
+    "remote_url": "https://d2757667e6zxmo.cloudfront.net/strapi-prod-assets/PBB_new_logo_png%201.png",
+    "sha256": "50230d38ea7e6d981ecedc2a23e37e48df3cf7e6cd1449df62004b817212d13d",
+    "match": "Philippine Business Bank",
+    "checked_on": "2026-12-12",
+    "dark_background": false
+  },
+  {
+    "name": "Department of Finance",
+    "source_url": "https://www.dof.gov.ph/",
+    "checked_at": "2026-12-12T14:19:06.814744+00:00",
+    "aliases": [
+      "Department of Finance",
+      "Department of Finance feed",
+      "Department of Finance headlines"
+    ],
+    "status": "ok",
+    "asset_type": "logo",
+    "url": "/assets/institutions/16e828fbea287f89d10e.png",
+    "remote_url": "https://www.dof.gov.ph/wp-content/uploads/2024/04/DOF.png",
+    "sha256": "fbddfff1e7606b022a0f4bceeb94b76bf2ca1efaa79837b5d87c9b32ac73f004",
+    "match": "Department of Finance",
+    "checked_on": "2026-12-12",
+    "dark_background": false
+  },
+  {
+    "name": "Philippine News Agency",
+    "source_url": "https://www.pna.gov.ph/",
+    "checked_at": "2026-12-12T14:19:06.879249+00:00",
+    "aliases": [
+      "Philippine News Agency",
+      "Philippine News Agency feed",
+      "Philippine News Agency headlines"
+    ],
+    "status": "ok",
+    "asset_type": "logo",
+    "url": "/assets/institutions/d72d804d51e216d06425.png",
+    "remote_url": "https://www.pna.gov.ph/_ipx/f_webp&q_75&s_80x80/images/logo.webp",
+    "sha256": "b204bd5eb2868b1f2a99bbfe3342e34a2c3096d02ba98e971de35ffa9417ba32",
+    "match": "Philippine News Agency",
+    "checked_on": "2026-12-12",
+    "dark_background": false
+  },
+  {
+    "name": "Cebuana Lhuillier Bank",
+    "source_url": "https://www.cebuanalhuillierbank.com/",
+    "checked_at": "2026-12-12T14:24:30.957637+00:00",
+    "aliases": [
+      "Cebuana Lhuillier Bank",
+      "Cebuana Lhuillier Rural Bank, Inc."
+    ],
+    "status": "ok",
+    "asset_type": "logo",
+    "url": "/assets/institutions/05bce644aa46be4870ab.png",
+    "remote_url": "https://www.cebuanalhuillierbank.com/wp-content/themes/clrb/images/clrb-logo.png",
+    "sha256": "928e7e188ba17a04fdd8e929f731b5d88ee35cf8cf08e59ce5f0bbd7343596f8",
+    "match": "Cebuana Lhuillier Bank",
+    "checked_on": "2026-12-12",
+    "dark_background": true
+  },
+  {
+    "name": "China Bank Savings",
+    "source_url": "https://www.cbs.com.ph/",
+    "checked_at": "2026-12-12T14:30:17.794219+00:00",
+    "aliases": [
+      "China Bank Savings",
+      "China Bank Savings, Inc."
+    ],
+    "status": "ok",
+    "asset_type": "logo",
+    "url": "/assets/institutions/eeb8ed7c8e09f99a2612.png",
+    "remote_url": "https://www.cbs.com.ph/assets/images/cbs_logo.png",
+    "sha256": "034c921752eb78315cafbec44458b589d43ed2502f0d8b98575d688fe39867ca",
+    "match": "China Bank Savings",
+    "checked_on": "2026-12-12",
+    "dark_background": true
+  },
+  {
+    "name": "OFBank",
+    "source_url": "https://www.ofbank.com.ph/",
+    "checked_at": "2026-12-12T14:27:54.848659+00:00",
+    "aliases": [
+      "OFBank",
+      "Overseas Filipino Bank, Inc.",
+      "Overseas Filipino Bank, Inc., A Digital Bank of LANDBANK"
+    ],
+    "status": "ok",
+    "asset_type": "logo",
+    "url": "/assets/institutions/e5632355a1cc66c53020.png",
+    "remote_url": "https://www.ofbank.com.ph/images/OFBank_newLogo_09012025.png",
+    "sha256": "f7d39cc67f3fb81d6a96a45ccd1ddd01fb672ac3462cc211ab559d207762fc8a",
+    "match": "OFBank",
+    "checked_on": "2026-12-12",
+    "dark_background": true
+  },
+  {
+    "name": "Standard Chartered Bank",
+    "source_url": "https://www.sc.com/ph/",
+    "checked_at": "2026-12-12T14:24:34.677455+00:00",
+    "aliases": [
+      "Standard Chartered Bank"
+    ],
+    "status": "ok",
+    "asset_type": "logo",
+    "url": "/assets/institutions/f93a56ddb3426595ab0b.png",
+    "remote_url": "https://www.sc.com/ph/tachyon/sites/34/content/images/standardchartered.png?v=1593164658",
+    "sha256": "bc2de4893eb207d2256763cbbf7610986ea1d59fadc1b8f1a209afca7c7784bb",
+    "match": "Standard Chartered Bank",
+    "checked_on": "2026-12-12",
+    "dark_background": false
+  },
+  {
+    "name": "CTBC Bank",
+    "source_url": "https://www.ctbcbank.com.ph/",
+    "checked_at": "2026-12-12T14:30:17.795064+00:00",
+    "aliases": [
+      "CTBC Bank",
+      "CTBC Bank (Philippines) Corp.",
+      "CTBC Bank (Philippines) Corporation"
+    ],
+    "status": "ok",
+    "asset_type": "logo",
+    "url": "/assets/institutions/b4c8c501c38026f62eca.png",
+    "remote_url": "https://www.ctbcbank.com.ph/images/logo.jpg",
+    "sha256": "ba8182feea2d3add4bc0cd1488cdf2bc21875301efb76cadb1bba61fc4395d0a",
+    "match": "CTBC Bank",
+    "checked_on": "2026-12-12",
+    "dark_background": false
+  },
+  {
+    "name": "Security Bank",
+    "match": "Security Bank",
+    "source_url": "https://www.securitybank.com/",
+    "remote_url": "https://www.securitybank.com/wp-content/themes/sb/img/sbc-logo-new.svg",
+    "url": "/assets/institutions/a425ce2163455434a360.svg",
+    "aliases": [
+      "Security Bank",
+      "Security Bank Corporation"
+    ],
+    "checked_at": "2026-12-12T14:29:02.742923+00:00",
+    "checked_on": "2026-12-12",
+    "status": "ok",
+    "asset_type": "logo",
+    "sha256": "bdfc3e7721e1c50ff7bba2cedc18b07a616986b62ea60feb5c6f087b3e90bdd3",
+    "dark_background": true,
+    "review_method": "Official rendered page asset; validated and cached locally"
+  },
+  {
+    "name": "PSBank",
+    "match": "PSBank",
+    "source_url": "https://www.psbank.com.ph/",
+    "remote_url": "https://www.psbank.com.ph/media/1065/psbank-logo.png",
+    "url": "/assets/institutions/7192d9e01ae01684e4b1.png",
+    "aliases": [
+      "PSBank",
+      "Philippine Savings Bank"
+    ],
+    "checked_at": "2026-12-12T14:29:02.742923+00:00",
+    "checked_on": "2026-12-12",
+    "status": "ok",
+    "asset_type": "logo",
+    "sha256": "a47c144108fdd4480a5ce6cfe4a628799f4922e0e2e9dde2c3fd2e7cf9c8da2d",
+    "dark_background": false,
+    "review_method": "Official rendered page asset; validated and cached locally"
+  },
+  {
+    "name": "Netbank",
+    "match": "Netbank",
+    "source_url": "https://www.netbank.ph/",
+    "remote_url": "https://netbank.ph/wp-content/uploads/2024/08/Netbank-logo-1.svg",
+    "url": "/assets/institutions/e3bdb0aecb302fe664fe.svg",
+    "aliases": [
+      "Netbank",
+      "Netbank (A Rural Bank), Inc."
+    ],
+    "checked_at": "2026-12-12T14:29:02.742923+00:00",
+    "checked_on": "2026-12-12",
+    "status": "ok",
+    "asset_type": "logo",
+    "sha256": "6c2ead790b7c65dda9a2f6e0204df4c7b67250f6f4d6016f1fdcd6c518bebe45",
+    "dark_background": false,
+    "review_method": "Official rendered page asset; validated and cached locally"
+  },
+  {
+    "name": "Inquirer Business",
+    "match": "Inquirer Business",
+    "source_url": "https://business.inquirer.net/",
+    "remote_url": "https://business.inquirer.net/inq2016/nav2022/images/inq2016.svg",
+    "url": "/assets/institutions/f01a968944369c170fdc.svg",
+    "aliases": [
+      "Inquirer Business",
+      "Inquirer Business feed",
+      "Inquirer Business headlines"
+    ],
+    "checked_at": "2026-12-12T14:29:02.742923+00:00",
+    "checked_on": "2026-12-12",
+    "status": "ok",
+    "asset_type": "logo",
+    "sha256": "4bb4b018d6a80a69c1ced6ab24f8cdf318e63a24d65016348cfcd659f209b4ca",
+    "dark_background": true,
+    "review_method": "Official rendered page asset; validated and cached locally"
+  },
+  {
+    "name": "BDO",
+    "match": "BDO",
+    "source_url": "https://www.bdo.com.ph/",
+    "remote_url": "https://www.bdo.com.ph/content/dam/bdounibank/en-ph/global/logos/logo-BDO-transparent.svg",
+    "url": "/assets/institutions/8e44fbc7102d7a64152f.svg",
+    "aliases": [
+      "BDO",
+      "BDO Unibank, Inc."
+    ],
+    "checked_at": "2026-12-12T14:30:14.996240+00:00",
+    "checked_on": "2026-12-12",
+    "status": "ok",
+    "asset_type": "logo",
+    "sha256": "257dd5248d3f5665e2a59e390b34dbb252a3d5bd901c027cafa56a1c7796eb63",
+    "dark_background": true,
+    "review_method": "Official rendered page asset; validated and cached locally"
+  },
+  {
+    "name": "UnionBank",
+    "match": "UnionBank",
+    "source_url": "https://www.unionbankph.com/",
+    "remote_url": "https://www.unionbankph.com/modules/unionbank/js/build/static/media/ubLogo.d104ba37.svg",
+    "url": "/assets/institutions/72b7568d87e4eb106cc3.svg",
+    "aliases": [
+      "Union Bank of the Philippines",
+      "UnionBank"
+    ],
+    "checked_at": "2026-12-12T14:30:14.996240+00:00",
+    "checked_on": "2026-12-12",
+    "status": "ok",
+    "asset_type": "logo",
+    "sha256": "dc0130ced33f5e762bf9573bea76567e947c8cdb6679fbc173ace62e14b70249",
+    "dark_background": false,
+    "review_method": "Official rendered page asset; validated and cached locally"
+  },
+  {
+    "name": "UNO Digital Bank",
+    "match": "UNO Digital Bank",
+    "source_url": "https://www.uno.bank/",
+    "remote_url": "https://www.uno.bank/wp-content/uploads/2022/05/unobankweb2-01.png",
+    "url": "/assets/institutions/73a4a81b2c6f9cb96e25.png",
+    "aliases": [
+      "UNO Digital Bank",
+      "UNO Digital Bank, Inc.",
+      "UNObank, Inc."
+    ],
+    "checked_at": "2026-12-12T14:30:14.996240+00:00",
+    "checked_on": "2026-12-12",
+    "status": "ok",
+    "asset_type": "logo",
+    "sha256": "16ca10f56a702072dc4627071b877a3e2bcfb111731c70aa7b96b6ee11f814f6",
+    "dark_background": false,
+    "review_method": "Official rendered page asset; validated and cached locally"
+  }
+]
