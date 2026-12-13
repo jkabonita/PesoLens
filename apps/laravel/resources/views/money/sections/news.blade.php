@@ -4,7 +4,7 @@
     <p class="page-lead">Economy, energy, banking and public money from Philippine publishers. Checked daily at 8:15 AM Philippine time. Choose a headline to read the story on its original site.</p>
     <div class="filter-bar">
         <label>Search headlines<input type="search" data-news-search placeholder="Try inflation, fuel, bank…"></label>
-        <label>Topic<select data-news-topic><option value="">All topics</option><option value="economy">Economy & money</option><option value="energy">Energy</option><option value="banking">Banking & savings</option><option value="taxes">Taxes</option><option value="budget">Public budgets</option></select></label>
+        <label>Topic<select data-news-topic><option value="">All topics</option><option value="economy">Economy & money</option><option value="energy">Energy</option><option value="banking">Banking & savings</option><option value="taxes">Taxes</option><option value="budget">Public budgets</option><option value="crypto">Crypto & digital assets</option></select></label>
         <label>Publisher<select data-news-publisher><option value="">All publishers</option>@foreach($publishers as $publisher)<option>{{ $publisher['name'] }}</option>@endforeach</select></label>
         <span data-news-count class="count-chip" role="status">{{ $news->count() }} headlines</span>
     </div>
@@ -35,5 +35,5 @@
     </div>
     <p data-news-empty hidden>No headlines match these filters. Try another topic or publisher.</p>
     <div class="pagination" data-pagination="news" hidden><button type="button" data-page-prev aria-label="Previous headline page">← Previous</button><span data-page-status role="status"></span><button type="button" data-page-next aria-label="Next headline page">Next →</button></div>
-    <p class="small-print">Only headlines, publisher names, publication dates and original links are displayed. Opinion, fact-checks and forecasts retain the publisher's wording. Fuel forecasts never become confirmed price adjustments. Publication dates are marked unavailable when not supplied by the publisher.</p>
+    <p class="small-print">Headlines, short publisher-provided feed descriptions, bylines, publication dates and original links are displayed. Opinion, fact-checks and forecasts retain the publisher's wording. Fuel forecasts never become confirmed price adjustments. Publication dates are marked unavailable when not supplied by the publisher.</p>
 </section>

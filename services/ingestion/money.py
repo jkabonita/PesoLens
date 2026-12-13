@@ -10,11 +10,13 @@ from xml.etree import ElementTree as ET
 import httpx
 from bs4 import BeautifulSoup
 from pypdf import PdfReader
+from crawl4ai_client import CloudCrawler, html_source, needs_rendering
 
 NOW=lambda:datetime.now(timezone.utc)
 HOSTS={'www.bsp.gov.ph','www.dbm.gov.ph','doe.gov.ph','d24qbtp4vooyzi.cloudfront.net','www.gotyme.com.ph','www.maribank.ph','www.ownbank.com','www.mayabank.ph','www.senate.gov.ph','www.pna.gov.ph','budget-transparency-portal.senate.gov.ph','data.gmanetwork.com','www.gmanetwork.com','www.philstar.com','bworldonline.com','www.bworldonline.com','www.abs-cbn.com','business.inquirer.net','bir-cms-ws.bir.gov.ph','www.bir.gov.ph','www.sss.gov.ph','www.philhealth.gov.ph','www.pagibigfund.gov.ph','www.treasury.gov.ph'}
 for source in json.loads(Path(__file__).with_name('news_sources.json').read_text(encoding='utf-8')):
  HOSTS.update(source['hosts']);HOSTS.add(urlparse(source['url']).hostname)
+HOSTS.update({'crypto-data-aggregator.modelcontextprotocol.name','api.coingecko.com'})
 BSP='https://www.bsp.gov.ph'
 FX=BSP+'/Statistics/RERB/RERB.xlsx'
 NS={'s':'http://schemas.openxmlformats.org/spreadsheetml/2006/main'}
@@ -67,52 +69,76 @@ def parse_fx(content):
 class Fetcher:
  def __init__(self,directory):
   self.directory=directory;directory.mkdir(parents=True,exist_ok=True);self.checks=[]
+  self.crawler=CloudCrawler()
+  from llamaparse_client import LlamaParser
+  self.fallback=LlamaParser(directory)
   self.client=httpx.Client(timeout=15,follow_redirects=False,transport=httpx.HTTPTransport(retries=2),headers={'User-Agent':'PesoLensBot/1.0 (+public-civic-tracker; bounded cached requests)'})
- def get(self,name,url,daily=False):
+ def render(self,name,url,daily=False):
+  return self.get(name,url,daily,render=True)
+ def get(self,name,url,daily=False,render=False,ttl_seconds=None):
   if urlparse(url).scheme!='https' or urlparse(url).hostname not in HOSTS:raise ValueError('Source is not allowlisted')
   key=hashlib.sha256(url.encode()).hexdigest();meta=self.directory/(key+'.json');body=self.directory/(key+'.bin')
   current=next((row for row in self.checks if row['url']==url),None)
   if current:
-   if current['status']=='failed':raise ValueError('Source already failed in this run')
-   return body.read_bytes()
-  old=json.loads(meta.read_text()) if meta.exists() else {};ttl=86400 if daily else 604800
-  if old and (NOW()-datetime.fromisoformat(old['checked_at'])).total_seconds()<ttl:
-   self.checks.append({**old,'name':name,'url':url,'cached':True,'cadence':'daily' if daily else 'weekly','next_check_at':(datetime.fromisoformat(old['checked_at'])+timedelta(seconds=ttl)).isoformat()})
+   if render and self.crawler.enabled and html_source(url) and not current.get('crawl4ai_attempted'):
+    self.checks.remove(current)
+   else:
+    if current['status']=='failed':raise ValueError('Source already failed in this run')
+    return body.read_bytes()
+  old=json.loads(meta.read_text()) if meta.exists() else {};ttl=ttl_seconds or (86400 if daily else 604800)
+  retry_with_crawler=self.crawler.enabled and html_source(url) and (render or old.get('status') in {'failed','review'}) and not old.get('crawl4ai_attempted')
+  if old and not retry_with_crawler and (NOW()-datetime.fromisoformat(old['checked_at'])).total_seconds()<ttl:
+   self.checks.append({**old,'name':name,'url':url,'cached':True,'cadence':'hourly' if ttl<86400 else ('daily' if daily else 'weekly'),'next_check_at':(datetime.fromisoformat(old['checked_at'])+timedelta(seconds=ttl)).isoformat()})
    if old['status']=='failed':raise ValueError('Previous check failed; next scheduled retry pending')
    return body.read_bytes()
   headers={}
-  if old.get('etag'):headers['If-None-Match']=old['etag']
-  if old.get('last_modified'):headers['If-Modified-Since']=old['last_modified']
+  if old.get('etag') and old.get('transport')!='crawl4ai':headers['If-None-Match']=old['etag']
+  if old.get('last_modified') and old.get('transport')!='crawl4ai':headers['If-Modified-Since']=old['last_modified']
   if urlparse(url).hostname=='bir-cms-ws.bir.gov.ph':headers.update({'client-website-id':'2','Origin':'https://www.bir.gov.ph'})
   if '/_api/' in url:headers['Accept']='application/json;odata=nometadata'
   checked=NOW()
-  row={'name':name,'url':url,'checked_at':checked.isoformat(),'next_check_at':(checked+timedelta(seconds=ttl)).isoformat(),'cadence':'daily' if daily else 'weekly','cached':False}
+  row={'name':name,'url':url,'checked_at':checked.isoformat(),'next_check_at':(checked+timedelta(seconds=ttl)).isoformat(),'cadence':'hourly' if ttl<86400 else ('daily' if daily else 'weekly'),'cached':False}
+  def cloud_page():
+   row['crawl4ai_attempted']=True
+   page=self.crawler.get(url,HOSTS)
+   row.update(status='ok',transport='crawl4ai',final_url=page.final_url,crawl4ai_engine=page.engine,crawl4ai_credits=page.credits)
+   return page.content
   try:
-   destination=url
-   for _ in range(4):
-    response=self.client.send(self.client.build_request('GET',destination,headers=headers),stream=True)
-    if response.status_code not in {301,302,303,307,308}:break
-    target=urljoin(destination,response.headers.get('location',''));response.close()
-    if target==destination or urlparse(target).scheme!='https' or urlparse(target).hostname not in HOSTS:raise ValueError('Publisher redirect outside approved HTTPS sources')
-    destination=target
-   else:raise ValueError('Too many publisher redirects')
-   with closing(response) as r:
-    if r.status_code==304 and body.exists():content=body.read_bytes()
-    else:
-     r.raise_for_status();chunks=[];size=0
-     for chunk in r.iter_bytes():
-      size+=len(chunk)
-      if size>12_000_000:raise ValueError('Source response size exceeded')
-      chunks.append(chunk)
-     content=b''.join(chunks)
-    row.update(status='ok',final_url=destination,sha256=hashlib.sha256(content).hexdigest(),etag=r.headers.get('etag') or old.get('etag'),last_modified=r.headers.get('last-modified') or old.get('last_modified'))
-    row['changed']=old.get('sha256')!=row['sha256'];body.write_bytes(content)
+   if self.crawler.enabled and html_source(url) and (render or retry_with_crawler):content=cloud_page()
+   else:
+    try:
+     destination=url
+     for _ in range(4):
+      response=self.client.send(self.client.build_request('GET',destination,headers=headers),stream=True)
+      if response.status_code not in {301,302,303,307,308}:break
+      target=urljoin(destination,response.headers.get('location',''));response.close()
+      if target==destination or urlparse(target).scheme!='https' or urlparse(target).hostname not in HOSTS:raise ValueError('Publisher redirect outside approved HTTPS sources')
+      destination=target
+     else:raise ValueError('Too many publisher redirects')
+     with closing(response) as r:
+      if r.status_code==304 and body.exists():content=body.read_bytes()
+      else:
+       r.raise_for_status();chunks=[];size=0
+       for chunk in r.iter_bytes():
+        size+=len(chunk)
+        if size>12_000_000:raise ValueError('Source response size exceeded')
+        chunks.append(chunk)
+       content=b''.join(chunks)
+      row.update(status='ok',transport='http',final_url=destination,etag=r.headers.get('etag') or old.get('etag'),last_modified=r.headers.get('last-modified') or old.get('last_modified'))
+     if self.crawler.enabled and html_source(url) and needs_rendering(content):content=cloud_page()
+    except (httpx.HTTPStatusError,httpx.TransportError) as error:
+     if not self.crawler.enabled or not html_source(url) or (isinstance(error,httpx.HTTPStatusError) and error.response.status_code not in {403,408,429,500,502,503,504}):raise
+     content=cloud_page()
+   row.update(sha256=hashlib.sha256(content).hexdigest())
+   row['changed']=old.get('sha256')!=row['sha256'];body.write_bytes(content)
   except Exception as e:
    row.update(status='failed',message=type(e).__name__+': '+str(e).split('\n')[0][:170]);meta.write_text(json.dumps(row),encoding='utf-8');self.checks.append(row);raise
   meta.write_text(json.dumps(row),encoding='utf-8');self.checks.append(row);return content
  def invalid(self,name,error):
   for row in reversed(self.checks):
-   if row['name']==name and row['status']=='ok':row.update(status='review',message='Parser needs review: '+str(error)[:180]);break
+   if row['name']==name and row['status']=='ok':
+    row.update(status='review',message='Parser needs review: '+str(error)[:180])
+    (self.directory/(hashlib.sha256(row['url'].encode()).hexdigest()+'.json')).write_text(json.dumps(row),encoding='utf-8');break
 
 def parse_gotyme_transfer(content):
  t=text(content);m=re.search(r'(\d+) FREE InstaPay transfers.*?monthly.*?(?:₱|PHP|P)\s*(\d+(?:\.\d+)?) per transfer',t,re.I)
@@ -210,13 +236,20 @@ def run(output,cache,mode):
  def ingest(name,url,kind,parser,daily=False):
   try:
    content=f.get(name,url,daily)
-   for row in parser(content):records.append({'kind':kind,'source_name':name,'source_url':url,**row})
+   try:rows=parser(content)
+   except (ValueError,StopIteration):
+    if not f.crawler.enabled or not html_source(url):raise
+    rows=parser(f.render(name,url,daily))
+   for row in rows:records.append({'kind':kind,'source_name':name,'source_url':url,**row})
   except Exception as e:f.invalid(name,e)
  if mode=='fx':ingest('BSP reference exchange rates',FX,'fx',parse_fx,True)
  elif mode=='news':
   from expansion import collect_news
   collect_news(f,records)
   ingest('BSP inflation',BSP+'/Statistics/Prices/tab34_inf_2018.aspx','economy',parse_inflation,True)
+ elif mode=='crypto':
+  from crypto import collect_crypto
+  collect_crypto(f,records)
  else:
   for args in [
    ('GoTyme transfers','https://www.gotyme.com.ph/move-money','bank_transfer',parse_gotyme_transfer),
@@ -292,8 +325,10 @@ def run(output,cache,mode):
    except Exception:pass
   from expansion import collect_weekly
   collect_weekly(f,records)
- report={'mode':mode,'checked_at':NOW().isoformat(),'records':records,'checks':f.checks,'llm_calls':0,'llm_policy':'Deterministic parsers publish verified values. LLM wage proposals use a separate changed-document review queue.'}
+ report={'mode':mode,'checked_at':NOW().isoformat(),'records':records,'checks':f.checks,'crawl4ai':{'requests':f.crawler.requests,'credits':f.crawler.credits},'llm_calls':0,'llm_policy':'Deterministic parsers publish verified values. LLM wage proposals use a separate changed-document review queue.'}
+ report['llamaparse']={'requests':f.fallback.requests,'tier':'fast','purpose':'source-linked publisher headlines only'}
+ f.client.close();f.crawler.close();f.fallback.close()
  output.write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf-8');print(json.dumps({'records':len(records),'checks':len(f.checks),'issues':sum(r['status']!='ok' for r in f.checks),'output':str(output)}));return report
 
 if __name__=='__main__':
- p=argparse.ArgumentParser();p.add_argument('--mode',choices=['weekly','fx','news'],required=True);p.add_argument('--output',type=Path,required=True);p.add_argument('--cache',type=Path,required=True);a=p.parse_args();run(a.output,a.cache,a.mode)
+ p=argparse.ArgumentParser();p.add_argument('--mode',choices=['weekly','fx','news','crypto'],required=True);p.add_argument('--output',type=Path,required=True);p.add_argument('--cache',type=Path,required=True);a=p.parse_args();run(a.output,a.cache,a.mode)

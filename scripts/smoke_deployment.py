@@ -10,7 +10,7 @@ import httpx
 from bs4 import BeautifulSoup
 
 ROOT = Path(__file__).resolve().parents[1]
-PAGES = ['/', '/wages', '/economy', '/exchange', '/budgets', '/banks', '/fuel', '/news', '/taxes', '/location', '/sources']
+PAGES = ['/', '/wages', '/economy', '/exchange', '/budgets', '/banks', '/fuel', '/news', '/crypto', '/taxes', '/location', '/sources']
 
 
 def smoke(url, wait, revision=None):
@@ -33,7 +33,7 @@ def smoke(url, wait, revision=None):
             assert response.status_code == 200, (path, response.status_code)
             page = BeautifulSoup(response.content, 'lxml')
             assert page.find('h1') and len(page.select('main')) == 1, path
-            assert len(page.select('nav[aria-label="Main navigation"] a')) == 8, path
+            assert len(page.select('nav[aria-label="Main navigation"] a')) == 9, path
             for node in page.select('img[src], link[rel="stylesheet"][href], script[src]'):
                 asset = urljoin(url, node.get('src') or node['href'])
                 if urlparse(asset).netloc == urlparse(url).netloc:
@@ -41,6 +41,7 @@ def smoke(url, wait, revision=None):
         money = client.get('/api/v1/money')
         assert money.status_code == 200
         data = money.json()
+        assert 'crypto' in data and 'crypto_news' in data
         assert data['institutions'] and data['sources'] and data['economy'] and data['fx']
         dashboard = client.get('/api/v1/dashboard?region=I')
         assert dashboard.status_code == 200 and dashboard.json()

@@ -39,14 +39,14 @@ class RefreshSources extends Command
             if ($this->option('fixtures')) {
                 array_push($command, '--fixtures', $this->option('fixtures'));
             }
-            $result = Process::timeout(900)->env([
+            $result = Process::timeout(900)->env(array_merge(config('sahodcheck.crawl4ai'), [
                 'GROK_ENABLED' => config('sahodcheck.grok_enabled') ? 'true' : 'false',
                 'LLM_PROVIDER' => config('sahodcheck.llm_provider'),
                 'GROQ_API_KEY' => config('sahodcheck.groq_key'), 'GROQ_MODEL' => config('sahodcheck.groq_model'),
                 'GROK_API_KEY' => config('sahodcheck.grok_key'), 'GROK_MODEL' => config('sahodcheck.grok_model'),
                 'GROK_MAX_CALLS_PER_RUN' => (string) config('sahodcheck.grok_max_calls'),
                 'PYTHONUTF8' => '1',
-            ])->run($command);
+            ]))->run($command);
             if (! $result->successful()) {
                 throw new \RuntimeException('Python update failed. Check Python installation and requirements; source data retained.');
             }

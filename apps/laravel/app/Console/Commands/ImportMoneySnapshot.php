@@ -22,7 +22,7 @@ class ImportMoneySnapshot extends Command
             return self::SUCCESS;
         }
         $data = json_decode(file_get_contents($path), true, 512, JSON_THROW_ON_ERROR);
-        Validator::make($data, ['records' => 'required|array', 'records.*.kind' => 'required|in:fx,economy,budget,bank_transfer,bank_savings,bank_fee,institution,fuel,fuel_news,news,document,tax_rule',
+        Validator::make($data, ['records' => 'required|array', 'records.*.kind' => 'required|in:fx,economy,budget,bank_transfer,bank_savings,bank_fee,institution,fuel,fuel_news,news,document,tax_rule,crypto',
             'records.*.key' => 'required|string', 'records.*.title' => 'required|string', 'records.*.source_url' => 'required|url:https',
             'records.*.source_name' => 'required|string', 'records.*.checked_at' => 'required|date', 'sources' => 'required|array'])->validate();
         DB::transaction(function () use ($data) {

@@ -77,4 +77,39 @@ class MoneyRefreshTest extends TestCase
         $this->artisan('pesolens:refresh', ['--fx' => true, '--news' => true])->assertFailed();
         Process::assertNothingRan();
     }
+
+    public function test_cloud_settings_reach_python_through_cached_application_config(): void
+    {
+        config(['sahodcheck.crawl4ai' => [
+            'CRAWL4AI_ENABLED' => 'true', 'CRAWL4AI_API_KEY' => 'test-only-key',
+            'CRAWL4AI_MAX_REQUESTS' => '2', 'CRAWL4AI_TIMEOUT' => '30',
+        ]]);
+        config(['sahodcheck.llamaparse' => ['LLAMAPARSE_ENABLED' => 'true', 'LLAMA_CLOUD_API_KEY' => 'test-parse-key', 'LLAMAPARSE_MAX_REQUESTS' => '2']]);
+        $this->prepareResult('ok', '2026-12-12T10:30:00+08:00');
+        $this->artisan('pesolens:refresh', ['--fx' => true])->assertSuccessful();
+        Process::assertRan(fn ($process) => $process->environment['CRAWL4AI_API_KEY'] === 'test-only-key'
+            && $process->environment['CRAWL4AI_ENABLED'] === 'true'
+            && $process->environment['CRAWL4AI_MAX_REQUESTS'] === '2'
+            && $process->environment['LLAMA_CLOUD_API_KEY'] === 'test-parse-key'
+            && ! str_contains(implode(' ', $process->command), 'test-parse-key')
+            && ! str_contains(implode(' ', $process->command), 'test-only-key'));
+    }
+
+    public function test_crypto_mode_imports_quotes_and_retains_them_on_provider_failure(): void
+    {
+        $checked = now()->toIso8601String();
+        $row = ['kind' => 'crypto', 'key' => 'bitcoin', 'title' => 'Bitcoin', 'period' => $checked, 'value' => 50000,
+            'provider_updated_at' => now()->subHours(3)->toIso8601String(), 'symbol' => 'BTC', 'rank' => 1,
+            'source_name' => 'Crypto Data Aggregator', 'source_url' => 'https://crypto-data-aggregator.modelcontextprotocol.name/api/market/coins'];
+        $check = ['name' => $row['source_name'], 'url' => $row['source_url'], 'status' => 'ok', 'cadence' => 'hourly',
+            'checked_at' => $checked, 'next_check_at' => now()->addHour()->toIso8601String(), 'cached' => false];
+        $path = $this->temporaryStorage.'/app/private/money-crypto.json';
+        file_put_contents($path, json_encode(['records' => [$row], 'checks' => [$check]]));
+        $this->artisan('pesolens:refresh', ['--crypto' => true])->assertSuccessful();
+        $this->getJson('/api/v1/money')->assertOk()->assertJsonPath('crypto.0.value', 50000)->assertJsonPath('crypto.0.stale', true);
+        $check['status'] = 'failed';
+        file_put_contents($path, json_encode(['records' => [], 'checks' => [$check]]));
+        $this->artisan('pesolens:refresh', ['--crypto' => true])->assertFailed();
+        $this->getJson('/api/v1/money')->assertOk()->assertJsonPath('crypto.0.value', 50000)->assertJsonPath('crypto.0.source_status', 'failed');
+    }
 }

@@ -5,6 +5,7 @@ on:
     - cron: '15 0 * * *'
     - cron: '30 2 * * 1-5'
     - cron: '20 0 * * 2'
+    - cron: '45 * * * *'
   workflow_dispatch:
     inputs:
       mode:
@@ -12,7 +13,7 @@ on:
         required: true
         default: all
         type: choice
-        options: [all, weekly, fx, news, brandmarks]
+        options: [all, weekly, fx, news, crypto, brandmarks]
 permissions:
   contents: write
 concurrency:
@@ -74,7 +75,17 @@ jobs:
           LOG_CHANNEL: stderr
           SAHOD_PYTHON: python
           GROK_ENABLED: 'false'
+          CRAWL4AI_ENABLED: 'true'
+          CRAWL4AI_API_KEY: ${{ secrets.CRAWL4AI_API_KEY }}
+          CRAWL4AI_MAX_REQUESTS: '12'
+          CRAWL4AI_TIMEOUT: '45'
+          LLAMAPARSE_ENABLED: 'true'
+          LLAMA_CLOUD_API_KEY: ${{ secrets.LLAMA_CLOUD_API_KEY }}
+          LLAMAPARSE_MAX_REQUESTS: '4'
         run: |
+          if [[ -z "$CRAWL4AI_API_KEY" ]]; then
+            echo 'Missing CRAWL4AI_API_KEY repository secret'; exit 1
+          fi
           mode="$INPUT_MODE"
           if [[ -z "$mode" ]]; then
             case "$EVENT_SCHEDULE" in
@@ -82,10 +93,26 @@ jobs:
               '15 0 * * *') mode=news ;;
               '30 2 * * 1-5') mode=fx ;;
               '20 0 * * 2') mode=brandmarks ;;
+              '45 * * * *') mode=crypto ;;
               *) echo 'Unknown schedule'; exit 1 ;;
             esac
           fi
           bash scripts/refresh_hosted.sh "$mode"
+          echo "mode=$mode" >> "$GITHUB_OUTPUT"
+      - name: Audit every registered Philippine publisher
+        if: steps.crawl.outputs.mode == 'news' || steps.crawl.outputs.mode == 'all'
+        env:
+          CRAWL4AI_ENABLED: 'true'
+          CRAWL4AI_API_KEY: ${{ secrets.CRAWL4AI_API_KEY }}
+          LLAMAPARSE_ENABLED: 'true'
+          LLAMA_CLOUD_API_KEY: ${{ secrets.LLAMA_CLOUD_API_KEY }}
+        run: python scripts/audit_news_sources.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: source-audit-${{ github.run_id }}
+          path: docs/source-audit.json
+          retention-days: 14
       - name: Persist source request limits even if later publication fails
         if: always() && (steps.crawl.outcome == 'success' || steps.crawl.outcome == 'failure')
         uses: actions/cache/save@v4
@@ -97,6 +124,7 @@ jobs:
           key: source-cache-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Validate public changes and merge successful update into main
         id: publish
+        if: steps.crawl.outputs.mode != 'crypto'
         env:
           RUN_ID: ${{ github.run_id }}
           RUN_ATTEMPT: ${{ github.run_attempt }}
@@ -127,11 +155,6 @@ jobs:
           git push origin main
           echo "revision=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
           echo "Validated $branch and merged it into main." >> "$GITHUB_STEP_SUMMARY"
-      - name: Deploy the merged public snapshot to Render
-        if: steps.publish.outputs.revision != ''
-        env:
-          RENDER_DEPLOY_HOOK_URL: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
-        run: python scripts/deploy_render.py
       - name: Verify the public deployment after the update
         env:
           DEPLOYMENT_URL: ${{ vars.DEPLOYMENT_URL }}

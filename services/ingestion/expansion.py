@@ -83,6 +83,7 @@ def canonical_link(link):
     return urlunsplit((p.scheme,p.netloc,p.path,query,''))
 
 def news_topic(title):
+    if re.search(r'crypto|bitcoin|ethereum|blockchain|stablecoin|digital asset',title,re.I):return 'crypto'
     if re.search(r'fuel|gasoline|diesel|kerosene|\boil\b|LPG|energy|power|electric|kuryente|langis',title,re.I):return 'energy'
     if re.search(r'budget|appropriat|bicam|public spending',title,re.I):return 'budget'
     if re.search(r'\btax|\bBIR\b',title,re.I):return 'taxes'
@@ -93,7 +94,7 @@ def headline(title,link,hosts,published=None,business=False):
     title=clean(BeautifulSoup(title,'lxml').get_text(' ',strip=True))
     link=canonical_link(link)
     if urlparse(link).scheme!='https' or urlparse(link).hostname not in hosts or not 10<=len(title)<=400:return None
-    if not business and not MONEY_TOPICS.search(title):return None
+    if not business and not MONEY_TOPICS.search(title) and news_topic(title)!='crypto':return None
     if re.search(r'rice terraces.*cultural|cultural.*rice terraces',title,re.I):return None
     day=None
     if published:
@@ -117,7 +118,11 @@ def parse_feed(content,hosts,business=True):
         stamp=item.get('published_parsed') or item.get('updated_parsed');day=None
         if stamp:day=datetime(*stamp[:6],tzinfo=timezone.utc).isoformat()
         row=headline(title,link,hosts,day,business)
-        if row and not any(r['key']==row['key'] for r in result):result.append(row)
+        if row and not any(r['key']==row['key'] for r in result):
+            summary=clean(BeautifulSoup(item.get('summary',''),'lxml').get_text(' ',strip=True))
+            if summary and summary!=title:row['description']=summary[:240]
+            if item.get('author'):row['author']=clean(item['author'])[:100]
+            result.append(row)
     return result
 
 def parse_listing(content,url,hosts):
@@ -142,7 +147,7 @@ def parse_listing(content,url,hosts):
         title_node=a.select_one('h1,h2,h3,h4,[class*="title"]')
         title=clean((title_node or a).get_text(' ',strip=True))
         if len(title)<18 or len(path.strip('/'))<12 or re.search(r'/(?:tag|category|author|page|search|topics?|section)/',path):continue
-        if not (a.find(['h2','h3','h4']) or a.find_parent(['h2','h3','h4','article']) or re.search(r'title|headline',str(a.get('class',[])),re.I) or re.search(r'/articles?/|/posts?/|/20\d{2}/',path)):continue
+        if not (a.find(['h2','h3','h4']) or a.find_parent(['h2','h3','h4','article']) or re.search(r'title|headline',str(a.get('class',[])),re.I) or re.search(r'/articles?/|/posts?/|/20\d{2}/',path) or (len(path)>35 and path.count('-')>=3)):continue
         container=a.find_parent('article') or a.parent
         date=container.select_one('time[datetime]')
         stamp=date.get('datetime') if date else None
@@ -191,28 +196,78 @@ def parse_fuel_news(content,published):
             'evidence':context,'published_at':published,'reporting':'News report; not a DOE bulletin'})
     return result
 
+def parse_markdown_links(markdown,hosts):
+    """Read only explicit links; OCR dates and body text never become financial values."""
+    rows={}
+    for title,link in re.findall(r'(?<!!)\[([^\]\n]{10,400})\]\((https://[^\s)]+)\)',markdown):
+        if re.search(r'/(?:tag|category|author|page|search|news/(?:business|national))/?$',urlparse(link).path):continue
+        row=headline(title,link,hosts)
+        if row:rows[row['key']]={**row,'retrieval_method':'llamaparse-fast','basis':'Publisher link recovered by rule-based LlamaParse. Publication time unavailable; read the original reporting.'}
+    if not rows:raise ValueError('No relevant source-linked headlines in fallback output')
+    return list(rows.values())[:35]
+
+
+def retrieve_news(fetcher,name,url,hosts,config):
+    endpoints=[{'url':url,'mode':config.get('mode','feed'),'business':config.get('business',True)},*config.get('alternates',[])]
+    errors=[]
+    for index,endpoint in enumerate(endpoints[:3]):
+        source=name+' headlines' if index==0 else name+' alternate '+str(index)
+        target=endpoint['url'];mode=endpoint['mode']
+        try:
+            content=fetcher.get(source,target,True)
+            if mode=='discovery':
+                links=[]
+                for node in BeautifulSoup(content,'lxml').select('a[href],link[href]'):
+                    candidate=urljoin(target,node['href'])
+                    if urlparse(candidate).hostname in hosts and candidate!=target and re.search(r'feed|rss|\.xml',candidate,re.I):links.append(candidate)
+                links=sorted(set(links),key=lambda v:('business' not in v.lower(),len(v)))
+                if not links:raise ValueError('Publisher RSS directory exposes no retrievable feed')
+                target=links[0];source=name+' feed';content=fetcher.get(source,target,True);mode='feed'
+            if mode=='html':
+                try:rows=parse_listing(content,target,hosts)
+                except ValueError:
+                    if not hasattr(fetcher,'render'):raise
+                    rows=parse_listing(fetcher.render(source,target,True),target,hosts)
+            else:rows=parse_feed(content,hosts,endpoint.get('business',config.get('business',False)))
+            # Successful alternate gets the stable publisher health name. Failed endpoints remain visible.
+            if hasattr(fetcher,'checks'):
+                for check in fetcher.checks:
+                    if check['name']==name+' headlines' and check['name']!=source:check['name']=name+' primary endpoint'
+                for check in fetcher.checks:
+                    if check['name']==source:check['name']=name+' headlines'
+                source=name+' headlines'
+            return rows,source
+        except Exception as error:
+            fetcher.invalid(source,error);errors.append(error)
+    parser=getattr(fetcher,'fallback',None)
+    if parser and parser.enabled:
+        target=config.get('home',url)
+        try:
+            markdown,checked,cached=parser.get(target,hosts)
+            rows=parse_markdown_links(markdown,hosts)
+            check={'name':name+' headlines','url':target,'status':'ok','cadence':'daily','checked_at':checked,
+                'next_check_at':(datetime.fromisoformat(checked)+timedelta(days=1)).isoformat(),'cached':cached,
+                'transport':'llamaparse-fast','sha256':hashlib.sha256(markdown.encode()).hexdigest()}
+            for old in fetcher.checks:
+                if old['name']==name+' headlines':old['name']=name+' primary endpoint'
+            fetcher.checks[:]=[c for c in fetcher.checks if c['url']!=target]
+            fetcher.checks.append(check)
+            return rows,check['name']
+        except Exception as error:
+            errors.append(error)
+            for check in reversed(fetcher.checks):
+                if check['name'].startswith(name+' '):
+                    check['message']=(check.get('message','Publisher endpoint unavailable')+'; '+str(error))[:300]
+                    break
+    raise ValueError('Publisher endpoints unavailable or parser needs review') from errors[-1]
+
+
 def collect_news(fetcher,records):
     fuel_count=0
     for name,url,hosts in FEEDS:
         try:
             config=next((s for s in NEWS_SOURCES if s['name']==name),{'mode':'feed','business':True})
-            content=fetcher.get(name+' headlines',url,True)
-            if config['mode']=='discovery':
-                listing=BeautifulSoup(content,'lxml');links=[]
-                for node in listing.select('a[href],link[href]'):
-                    candidate=urljoin(url,node['href'])
-                    if urlparse(candidate).hostname in hosts and candidate!=url and re.search(r'feed|rss|\.xml',candidate,re.I):links.append(candidate)
-                links=sorted(set(links),key=lambda v:('business' not in v.lower(),len(v)))
-                if not links:raise ValueError('Publisher RSS directory exposes no retrievable feed')
-                feed_url=links[0];feed_name=name+' feed'
-                content=fetcher.get(feed_name,feed_url,True)
-                try:rows=parse_feed(content,hosts,'business' in feed_url.lower())
-                except Exception as error:fetcher.invalid(feed_name,error);raise
-                # Records must retain the health of the actual feed, not just its directory.
-                record_source=feed_name
-            else:
-                rows=parse_listing(content,url,hosts) if config['mode']=='html' else parse_feed(content,hosts,config['business'])
-                record_source=name+' headlines'
+            rows,record_source=retrieve_news(fetcher,name,url,hosts,config)
             for row in rows:
                 records.append({**row,'source_name':record_source,'publisher':name})
                 if row['category']!='energy' or fuel_count>=4 or not row['published_at']:continue
