@@ -91,3 +91,37 @@ def test_gdp_distinguishes_annual_and_cumulative_periods():
     html='<p>Constant 2018 prices; Q1-Q3</p><table><tr><td>Item</td><td></td><td></td><td>2023</td><td>2024</td><td>2025</td><td>2025</td><td>2026</td></tr><tr><td>Growth Rate (in percent)</td></tr><tr><td></td><td>Gross Domestic Product</td><td></td><td>5.5</td><td>5.7</td><td>4.4</td><td>4.9</td><td>2.5</td></tr></table>'
     rows=money.parse_gdp(html)
     assert rows[-1]['period']=='2026-Q1-Q3' and rows[2]['period']=='2025'
+
+
+def test_market_api_spaces_live_requests_without_delaying_cache_hits(monkeypatch,tmp_path):
+    clock=[0.0];sleeps=[];calls=[]
+    monkeypatch.setattr(money.time,'monotonic',lambda:clock[0])
+    def sleep(seconds):sleeps.append(seconds);clock[0]+=seconds
+    monkeypatch.setattr(money.time,'sleep',sleep)
+    def handler(request):calls.append(clock[0]);return httpx.Response(200,content=b'{}')
+    f=money.Fetcher(tmp_path);f.client=httpx.Client(transport=httpx.MockTransport(handler))
+    url='https://api.coingecko.com/api/v3/coins/bitcoin/market_chart?vs_currency=usd&days=7'
+    f.get('bitcoin',url,True,ttl_seconds=3000)
+    f.get('bitcoin',url,True,ttl_seconds=3000)
+    f.get('ethereum',url.replace('bitcoin','ethereum'),True,ttl_seconds=3000)
+    assert calls==[0,15] and sleeps==[15]
+
+
+def test_market_rate_limit_defers_remaining_calls_and_recovers_next_run(monkeypatch,tmp_path):
+    monkeypatch.setattr(money.time,'sleep',lambda _:pytest.fail('A rate limit must not retry in this run'))
+    calls=[];url='https://api.coingecko.com/api/v3/coins/usd-coin/market_chart?vs_currency=usd&days=7'
+    def limited(request):calls.append(request);return httpx.Response(429)
+    f=money.Fetcher(tmp_path);f.client=httpx.Client(transport=httpx.MockTransport(limited))
+    with pytest.raises(httpx.HTTPStatusError):f.get('usdc',url,True,ttl_seconds=3000)
+    with pytest.raises(ValueError,match='remaining live requests deferred'):
+        f.get('tether',url.replace('usd-coin','tether'),True,ttl_seconds=3000)
+    assert len(calls)==1
+    import hashlib
+    meta=tmp_path/(hashlib.sha256(url.encode()).hexdigest()+'.json')
+    old=json.loads(meta.read_text())
+    assert (money.datetime.fromisoformat(old['next_check_at'])-money.datetime.fromisoformat(old['checked_at'])).total_seconds()==120
+    later=money.Fetcher(tmp_path);later.client=httpx.Client(transport=httpx.MockTransport(lambda _:pytest.fail('Cooldown remains active')))
+    with pytest.raises(ValueError,match='Previous check failed'):later.get('usdc',url,True,ttl_seconds=3000)
+    old['checked_at']=(money.NOW()-timedelta(minutes=3)).isoformat();meta.write_text(json.dumps(old))
+    recovered=money.Fetcher(tmp_path);recovered.client=httpx.Client(transport=httpx.MockTransport(lambda _:httpx.Response(200,content=b'fresh series')))
+    assert recovered.get('usdc',url,True,ttl_seconds=3000)==b'fresh series'
