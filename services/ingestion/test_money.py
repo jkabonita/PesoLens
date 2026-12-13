@@ -125,3 +125,5 @@ def test_market_rate_limit_defers_remaining_calls_and_recovers_next_run(monkeypa
     old['checked_at']=(money.NOW()-timedelta(minutes=3)).isoformat();meta.write_text(json.dumps(old))
     recovered=money.Fetcher(tmp_path);recovered.client=httpx.Client(transport=httpx.MockTransport(lambda _:httpx.Response(200,content=b'fresh series')))
     assert recovered.get('usdc',url,True,ttl_seconds=3000)==b'fresh series'
+    recovered_check=recovered.checks[-1]
+    assert (money.datetime.fromisoformat(recovered_check['next_check_at'])-money.datetime.fromisoformat(recovered_check['checked_at'])).total_seconds()==3000

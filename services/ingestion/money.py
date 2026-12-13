@@ -93,13 +93,14 @@ class Fetcher:
     if current['status']=='failed':raise ValueError('Source already failed in this run')
     return body.read_bytes()
   old=json.loads(meta.read_text()) if meta.exists() else {};ttl=ttl_seconds or (86400 if daily else 604800)
+  cache_ttl=ttl
   # A transient public-API rate limit must not suppress recovery for the full data cache interval.
   if urlparse(url).hostname=='api.coingecko.com' and old.get('status')=='failed' and (old.get('status_code')==429 or '429 Too Many Requests' in old.get('message','')):
-   ttl=min(ttl,120)
+   cache_ttl=min(ttl,120)
   cooldown=old.get('crawl4ai_retry_at') and NOW()<datetime.fromisoformat(old['crawl4ai_retry_at'])
   retry_with_crawler=self.crawler.enabled and html_source(url) and (render or old.get('status') in {'failed','review'}) and not old.get('crawl4ai_attempted') and not cooldown
-  if old and not retry_with_crawler and (NOW()-datetime.fromisoformat(old['checked_at'])).total_seconds()<ttl:
-   self.checks.append({**old,'name':name,'url':url,'cached':True,'cadence':'hourly' if ttl<86400 else ('daily' if daily else 'weekly'),'next_check_at':(datetime.fromisoformat(old['checked_at'])+timedelta(seconds=ttl)).isoformat()})
+  if old and not retry_with_crawler and (NOW()-datetime.fromisoformat(old['checked_at'])).total_seconds()<cache_ttl:
+   self.checks.append({**old,'name':name,'url':url,'cached':True,'cadence':'hourly' if ttl<86400 else ('daily' if daily else 'weekly'),'next_check_at':(datetime.fromisoformat(old['checked_at'])+timedelta(seconds=cache_ttl)).isoformat()})
    if old['status']=='failed':raise ValueError('Previous check failed; next scheduled retry pending')
    return body.read_bytes()
   headers={}
