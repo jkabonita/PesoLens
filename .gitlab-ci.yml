@@ -20,17 +20,18 @@ python_tests:
   image: php:8.4-cli-bookworm
   before_script:
     - apt-get update -qq
-    - apt-get install -y --no-install-recommends curl git unzip libpq-dev libsqlite3-dev libonig-dev libicu-dev libzip-dev python3 python3-venv
+    - apt-get install -y --no-install-recommends curl git unzip openssl libpq-dev libsqlite3-dev libonig-dev libicu-dev libzip-dev
     - docker-php-ext-install -j2 pdo_pgsql pdo_sqlite mbstring intl zip bcmath
     - curl --fail --silent --show-error https://getcomposer.org/download/latest-2.x/composer.phar --output /usr/local/bin/composer
-    - php /usr/local/bin/composer install --working-dir=apps/laravel --no-interaction --prefer-dist
+    - php /usr/local/bin/composer install --working-dir=apps/laravel --no-interaction --prefer-dist --no-progress
 
 laravel_tests:
   extends: [.verify_rules, .laravel_runtime]
   stage: test
   script:
     - export APP_KEY="base64:$(openssl rand -base64 32)"
-    - php apps/laravel/artisan test
+    - cd apps/laravel
+    - php artisan test
 
 container_smoke:
   extends: .verify_rules
@@ -103,7 +104,12 @@ refresh_public_data:
     when: always
   script:
     - test -n "${APP_KEY:-}" && test -n "${DATABASE_URL:-}" && test -n "${DATABASE_URL_UNPOOLED:-}"
-    - python3 -m venv /tmp/pesolens-venv
+    - >-
+      curl --fail --silent --show-error --location
+      https://github.com/astral-sh/uv/releases/download/0.10.0/uv-x86_64-unknown-linux-gnu.tar.gz
+      --output /tmp/pesolens-uv.tar.gz
+    - tar -xzf /tmp/pesolens-uv.tar.gz -C /tmp
+    - /tmp/uv-x86_64-unknown-linux-gnu/uv venv --python 3.13 --seed /tmp/pesolens-venv
     - export PATH="/tmp/pesolens-venv/bin:$PATH"
     - pip install -r services/ingestion/requirements.lock
     - bash scripts/refresh_hosted.sh "${REFRESH_MODE:-daily}"
