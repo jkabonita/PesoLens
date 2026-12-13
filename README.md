@@ -1,6 +1,8 @@
 # PesoLens
 
-**Your sahod. A clearer picture.** A runnable Laravel + Python + SQLite app for Philippine wages, inflation, budgets, official FX, bank/e-wallet fees, fuel, daily news and take-home pay.
+**Your sahod. A clearer picture.** A Laravel + Python app for Philippine wages, inflation, budgets, official FX, bank/e-wallet fees, fuel, daily news and take-home pay. Local development uses SQLite; the live Render application uses persistent Neon PostgreSQL.
+
+Live app: https://pesolens-neon-render.onrender.com. See [DEPLOYMENT.md](DEPLOYMENT.md) for hosted setup and verification.
 
 ## Run locally
 
@@ -29,7 +31,7 @@ All pages share the same desktop/mobile navigation and footer, including /wages.
 
 ## Automatic updates
 
-Philippine time: weekly bulk sources Tuesday 08:00, daily news/inflation 08:15, official FX weekdays 10:30, and institution images Tuesday 08:20 (up to 40 due sites, oldest checks first). Three local Codex automations are configured on the development device. They require the device and Codex to be available. On a persistent server supervise Laravel schedule:work or invoke schedule:run every minute and disable duplicate local jobs.
+GitHub Actions refreshes the hosted Neon database and deploys validated public snapshots to Render. Philippine time: weekly bulk sources Tuesday 08:00, daily news/inflation 08:15, official FX weekdays 10:30, and institution images Tuesday 08:20 (up to 40 due sites, oldest checks first). This runs independently of the development device. Duplicate local Codex jobs are paused. No paid Render cron or worker is used. GitHub can delay scheduled starts; daily checks can reuse responses younger than 24 hours.
 
 ~~~powershell
 php apps/laravel/artisan sahod:refresh
@@ -41,13 +43,13 @@ php apps/laravel/artisan pesolens:refresh-brandmarks
 
 Persistent seven-day/24-hour caches also limit manual reruns and failed-source retries. Pages never trigger financial scraping or LLM calls. Optional Groq extraction is hash-deduplicated and capped; legal wage changes remain pending review. Keep keys only in apps/laravel/.env.
 
-The daily news registry in services/ingestion/news_sources.json covers 15 publishers: GMA, Philstar, BusinessWorld, Inquirer Business, ABS-CBN, Rappler, VERA Files, Manila Bulletin, The Manila Times, One News, DZRH, BusinessMirror, Panay News, Mindanao Times and Mindanao Daily News. Python reads publisher-owned feeds/listings and filters general/regional coverage for money topics. Headlines link directly to original reporting. Publisher health is visible; a successful connection can legitimately yield no matching stories.
+The daily news registry in services/ingestion/news_sources.json covers 17 publishers and institutions: GMA, Philstar, BusinessWorld, Inquirer Business, ABS-CBN, Rappler, VERA Files, Manila Bulletin, The Manila Times, One News, DZRH, BusinessMirror, Panay News, Mindanao Times, Mindanao Daily News, Department of Finance and Philippine News Agency. Python reads publisher-owned feeds/listings and filters general/regional coverage for money topics. Headlines link directly to original reporting. Publisher health is visible; a successful connection can legitimately yield no matching stories.
 
 ## Accuracy and limits
 
 Coverage is broad, not every public record, bank product, fee channel or perk. Senate/ABS-CBN/BusinessMirror/Panay News/Maya restrictions and the Pag-IBIG circular challenge are visible; missing rates are not guessed. The calculator labels its Pag-IBIG assumption and changed legal sources require review. Treasury yields/native mobile are not implemented. Some official sites restrict image retrieval; unavailable logos keep labelled initials. Browser permission decisions cannot be forced to re-prompt. Reference FX excludes retail spreads; older DOE reports are dated; forecasts are not implemented price changes.
 
-[ARCHITECTURE.md](ARCHITECTURE.md) provides exact CLI/database/source contracts, privacy, schedules and the native mobile prompt. Public JSON/CSV exports and the original all-region XLSX are under outputs. A GitHub push does not deploy an always-on server.
+[ARCHITECTURE.md](ARCHITECTURE.md) provides CLI/database/source contracts, privacy, schedules and the native mobile prompt. Public JSON/CSV exports and the original all-region XLSX are under outputs. Main pushes and successful refresh exports use the deployment workflow; Render serves the validated application and Neon retains its data across restarts.
 
 ## Verify
 
