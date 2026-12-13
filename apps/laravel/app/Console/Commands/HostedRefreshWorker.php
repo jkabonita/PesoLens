@@ -4,16 +4,28 @@ namespace App\Console\Commands;
 
 use App\Services\HostedRefresh;
 use Illuminate\Console\Command;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Process;
 
 class HostedRefreshWorker extends Command
 {
-    protected $signature = 'pesolens:hosted-refresh';
+    protected $signature = 'pesolens:hosted-refresh {--check : Check worker dependencies without requesting source data}';
 
     protected $description = 'Catch up on scheduled source checks in the GitLab-backed Render service';
 
     public function handle(HostedRefresh $refresh): int
     {
+        if ($this->option('check')) {
+            $python = Process::run([config('sahodcheck.python'), '-c', 'import httpx, bs4, lxml, pdfplumber, feedparser']);
+            $lock = Cache::lock('hosted-refresh-check', 30);
+            if (! $python->successful() || ! is_writable(storage_path('app/private')) || ! $lock->get()) {
+                return self::FAILURE;
+            }
+            $lock->release();
+            $this->info('Refresh worker ready');
+
+            return self::SUCCESS;
+        }
         if (! config('sahodcheck.hosted_refresh')) {
             return self::SUCCESS;
         }

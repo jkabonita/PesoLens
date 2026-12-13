@@ -38,7 +38,11 @@ class HostedRefresh
 
     public function runDue(callable $run): void
     {
-        foreach (self::JOBS as $mode => [, $command]) {
+        foreach ($this->status() as $mode => $candidate) {
+            if (in_array($candidate['state'], ['ok', 'failed'], true)) {
+                continue;
+            }
+            $command = self::JOBS[$mode][1];
             // Serialize memory-intensive Python tasks across overlapping Render instances.
             $lock = Cache::lock('hosted-refresh', 2100);
             if (! $lock->get()) {

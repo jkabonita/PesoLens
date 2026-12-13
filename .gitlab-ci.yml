@@ -31,6 +31,7 @@ laravel_tests:
   script:
     - export APP_KEY="base64:$(openssl rand -base64 32)"
     - cd apps/laravel
+    - touch .env
     - php artisan test
 
 container_smoke:
@@ -56,8 +57,10 @@ container_smoke:
       -e DATABASE_URL=postgresql://pesolens_ci:ci-only-password@db:5432/pesolens_ci
       -e DATABASE_URL_UNPOOLED=postgresql://pesolens_ci:ci-only-password@db:5432/pesolens_ci
       -e DB_SSLMODE=disable -e APP_URL=http://127.0.0.1:10000
+      -e PESOLENS_REFRESH_CHECK_ONLY=true
       -e CACHE_STORE=database -e SESSION_DRIVER=database -e QUEUE_CONNECTION=sync pesolens:ci
     - docker exec pesolens /opt/venv/bin/python /app/scripts/smoke_deployment.py http://127.0.0.1:10000 --wait 180
+    - docker logs pesolens 2>&1 | grep -F 'Refresh worker ready'
   after_script:
     - docker logs --tail 100 pesolens || true
 
