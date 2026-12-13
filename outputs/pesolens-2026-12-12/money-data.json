@@ -14123,11 +14123,10 @@
             "source_url": "https://www.gmanetwork.com/news/money/companies/1012280/bsp-coordinating-with-bpi-banko-to-address-customer-concerns/story/",
             "period": "2026-12-10T16:06:43+00:00",
             "published_at": "2026-12-10T16:06:43+00:00",
-            "category": "banking",
-            "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
-            "source_name": "GMA News headlines",
-            "publisher": "GMA News",
-            "checked_at": "2026-12-11T20:25:31+00:00"
+            "category": "economy",
+            "basis": "Publisher headline only. Open the original article for reporting and context.",
+            "source_name": "GMA Companies headlines",
+            "checked_at": "2026-12-11T20:48:01+00:00"
         },
         {
             "kind": "news",
@@ -14136,10 +14135,11 @@
             "source_url": "https://www.gmanetwork.com/news/money/companies/1012280/bsp-coordinating-with-bpi-banko-to-address-customer-concerns/story/",
             "period": "2026-12-10T16:06:43+00:00",
             "published_at": "2026-12-10T16:06:43+00:00",
-            "category": "economy",
-            "basis": "Publisher headline only. Open the original article for reporting and context.",
-            "source_name": "GMA Companies headlines",
-            "checked_at": "2026-12-11T20:48:01+00:00"
+            "category": "banking",
+            "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
+            "source_name": "GMA News headlines",
+            "publisher": "GMA News",
+            "checked_at": "2026-12-11T20:25:31+00:00"
         },
         {
             "kind": "news",
@@ -14188,9 +14188,10 @@
             "period": "2026-12-11T05:40:57+00:00",
             "published_at": "2026-12-11T05:40:57+00:00",
             "category": "energy",
-            "basis": "Publisher headline only. Open the original article for reporting and context.",
-            "source_name": "GMA Companies headlines",
-            "checked_at": "2026-12-11T20:48:01+00:00"
+            "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
+            "source_name": "GMA News headlines",
+            "publisher": "GMA News",
+            "checked_at": "2026-12-12T13:43:24+00:00"
         },
         {
             "kind": "news",
@@ -14200,10 +14201,9 @@
             "period": "2026-12-11T05:40:57+00:00",
             "published_at": "2026-12-11T05:40:57+00:00",
             "category": "energy",
-            "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
-            "source_name": "GMA News headlines",
-            "publisher": "GMA News",
-            "checked_at": "2026-12-12T13:43:24+00:00"
+            "basis": "Publisher headline only. Open the original article for reporting and context.",
+            "source_name": "GMA Companies headlines",
+            "checked_at": "2026-12-11T20:48:01+00:00"
         },
         {
             "kind": "news",
@@ -14454,6 +14454,18 @@
             "key": "5f050a0cfe7cd65e8cddd87233c9adf8ed1aacb57567c8bc49e357ae2f9f1146",
             "title": "Profit-taking, US Fed rate hike pull PSEi down; peso strengthens",
             "source_url": "https://www.pna.gov.ph/article/profit-taking-us-fed-rate-hike-pull-psei-down-peso-strengthens",
+            "source_name": "PNA business",
+            "period": null,
+            "published_at": null,
+            "category": "economy",
+            "basis": "Source headline; follow original for full context. Forecasts are not implemented price changes.",
+            "checked_at": "2026-12-11T19:34:31+00:00"
+        },
+        {
+            "kind": "news",
+            "key": "5f050a0cfe7cd65e8cddd87233c9adf8ed1aacb57567c8bc49e357ae2f9f1146",
+            "title": "Profit-taking, US Fed rate hike pull PSEi down; peso strengthens",
+            "source_url": "https://www.pna.gov.ph/article/profit-taking-us-fed-rate-hike-pull-psei-down-peso-strengthens",
             "period": null,
             "published_at": null,
             "category": "economy",
@@ -14461,18 +14473,6 @@
             "source_name": "Philippine News Agency headlines",
             "publisher": "Philippine News Agency",
             "checked_at": "2026-12-12T13:41:44+00:00"
-        },
-        {
-            "kind": "news",
-            "key": "5f050a0cfe7cd65e8cddd87233c9adf8ed1aacb57567c8bc49e357ae2f9f1146",
-            "title": "Profit-taking, US Fed rate hike pull PSEi down; peso strengthens",
-            "source_url": "https://www.pna.gov.ph/article/profit-taking-us-fed-rate-hike-pull-psei-down-peso-strengthens",
-            "source_name": "PNA business",
-            "period": null,
-            "published_at": null,
-            "category": "economy",
-            "basis": "Source headline; follow original for full context. Forecasts are not implemented price changes.",
-            "checked_at": "2026-12-11T19:34:31+00:00"
         },
         {
             "kind": "news",
@@ -14792,9 +14792,10 @@
             "period": "2026-12-10T13:54:55+00:00",
             "published_at": "2026-12-10T13:54:55+00:00",
             "category": "economy",
-            "basis": "Publisher headline only. Open the original article for reporting and context.",
-            "source_name": "GMA Companies headlines",
-            "checked_at": "2026-12-11T20:48:01+00:00"
+            "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
+            "source_name": "GMA News headlines",
+            "publisher": "GMA News",
+            "checked_at": "2026-12-11T20:25:31+00:00"
         },
         {
             "kind": "news",
@@ -14804,10 +14805,9 @@
             "period": "2026-12-10T13:54:55+00:00",
             "published_at": "2026-12-10T13:54:55+00:00",
             "category": "economy",
-            "basis": "Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.",
-            "source_name": "GMA News headlines",
-            "publisher": "GMA News",
-            "checked_at": "2026-12-11T20:25:31+00:00"
+            "basis": "Publisher headline only. Open the original article for reporting and context.",
+            "source_name": "GMA Companies headlines",
+            "checked_at": "2026-12-11T20:48:01+00:00"
         },
         {
             "kind": "news",
@@ -15547,18 +15547,6 @@
             "key": "aae26568999c373fdd3927a77fd7da32925b30b85ec11d6958aec7dfa33a2573",
             "title": "DOF, JICA ink 100-B yen financing deals to improve PH healthcare, economic resilience",
             "source_url": "https://www.pna.gov.ph/article/dof-jica-ink-100-b-yen-financing-deals-to-improve-ph-healthcare-economic-resilience",
-            "source_name": "PNA business",
-            "period": null,
-            "published_at": null,
-            "category": "economy",
-            "basis": "Source headline; follow original for full context. Forecasts are not implemented price changes.",
-            "checked_at": "2026-12-11T19:34:31+00:00"
-        },
-        {
-            "kind": "news",
-            "key": "aae26568999c373fdd3927a77fd7da32925b30b85ec11d6958aec7dfa33a2573",
-            "title": "DOF, JICA ink 100-B yen financing deals to improve PH healthcare, economic resilience",
-            "source_url": "https://www.pna.gov.ph/article/dof-jica-ink-100-b-yen-financing-deals-to-improve-ph-healthcare-economic-resilience",
             "period": null,
             "published_at": null,
             "category": "economy",
@@ -15566,6 +15554,18 @@
             "source_name": "Philippine News Agency headlines",
             "publisher": "Philippine News Agency",
             "checked_at": "2026-12-12T13:41:44+00:00"
+        },
+        {
+            "kind": "news",
+            "key": "aae26568999c373fdd3927a77fd7da32925b30b85ec11d6958aec7dfa33a2573",
+            "title": "DOF, JICA ink 100-B yen financing deals to improve PH healthcare, economic resilience",
+            "source_url": "https://www.pna.gov.ph/article/dof-jica-ink-100-b-yen-financing-deals-to-improve-ph-healthcare-economic-resilience",
+            "source_name": "PNA business",
+            "period": null,
+            "published_at": null,
+            "category": "economy",
+            "basis": "Source headline; follow original for full context. Forecasts are not implemented price changes.",
+            "checked_at": "2026-12-11T19:34:31+00:00"
         },
         {
             "kind": "news",
@@ -15840,6 +15840,18 @@
             "key": "c1fef9afaa85a7bed6afc51147c415da158509b0f8b8a83e15d91680673b0dc9",
             "title": "Mixed movement for oil prices next week",
             "source_url": "https://www.pna.gov.ph/article/mixed-movement-for-oil-prices-next-week",
+            "source_name": "PNA business",
+            "period": null,
+            "published_at": null,
+            "category": "economy",
+            "basis": "Source headline; follow original for full context. Forecasts are not implemented price changes.",
+            "checked_at": "2026-12-11T19:34:31+00:00"
+        },
+        {
+            "kind": "news",
+            "key": "c1fef9afaa85a7bed6afc51147c415da158509b0f8b8a83e15d91680673b0dc9",
+            "title": "Mixed movement for oil prices next week",
+            "source_url": "https://www.pna.gov.ph/article/mixed-movement-for-oil-prices-next-week",
             "period": null,
             "published_at": null,
             "category": "energy",
@@ -15847,18 +15859,6 @@
             "source_name": "Philippine News Agency headlines",
             "publisher": "Philippine News Agency",
             "checked_at": "2026-12-12T13:41:44+00:00"
-        },
-        {
-            "kind": "news",
-            "key": "c1fef9afaa85a7bed6afc51147c415da158509b0f8b8a83e15d91680673b0dc9",
-            "title": "Mixed movement for oil prices next week",
-            "source_url": "https://www.pna.gov.ph/article/mixed-movement-for-oil-prices-next-week",
-            "source_name": "PNA business",
-            "period": null,
-            "published_at": null,
-            "category": "economy",
-            "basis": "Source headline; follow original for full context. Forecasts are not implemented price changes.",
-            "checked_at": "2026-12-11T19:34:31+00:00"
         },
         {
             "kind": "news",
