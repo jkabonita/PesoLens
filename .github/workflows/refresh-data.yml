@@ -2,7 +2,7 @@ name: Refresh public data and merge to main
 on:
   schedule:
     - cron: '0 0 * * 2'
-    - cron: '15 0 * * *'
+    - cron: '15 */3 * * *'
     - cron: '30 2 * * 1-5'
     - cron: '20 0 * * 2'
     - cron: '45 * * * *'
@@ -90,7 +90,7 @@ jobs:
           if [[ -z "$mode" ]]; then
             case "$EVENT_SCHEDULE" in
               '0 0 * * 2') mode=weekly ;;
-              '15 0 * * *') mode=news ;;
+              '15 */3 * * *') mode=news ;;
               '30 2 * * 1-5') mode=fx ;;
               '20 0 * * 2') mode=brandmarks ;;
               '45 * * * *') mode=crypto ;;
@@ -124,7 +124,7 @@ jobs:
           key: source-cache-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Validate public changes and merge successful update into main
         id: publish
-        if: steps.crawl.outputs.mode != 'crypto'
+        if: steps.crawl.outputs.mode != 'crypto' && steps.crawl.outputs.mode != 'news'
         env:
           RUN_ID: ${{ github.run_id }}
           RUN_ATTEMPT: ${{ github.run_attempt }}

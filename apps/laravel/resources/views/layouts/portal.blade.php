@@ -6,7 +6,7 @@
 <link rel="icon" type="image/svg+xml" href="{{ asset('assets/sahodcheck-mark.svg') }}">
 <link rel="preload" href="{{ asset('assets/manrope-latin.woff2') }}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{{ asset('assets/dashboard.css') }}?v=4"><link rel="stylesheet" href="{{ asset('assets/money.css') }}?v=1">
-<link rel="stylesheet" href="{{ asset('assets/portal.css') }}?v=3"><link rel="stylesheet" href="{{ asset('assets/experience.css') }}?v=1">
+<link rel="stylesheet" href="{{ asset('assets/portal.css') }}?v=4"><link rel="stylesheet" href="{{ asset('assets/experience.css') }}?v=1">
 <script src="{{ asset('assets/dashboard.js') }}?v=4" defer></script><script src="{{ asset('assets/money.js') }}?v=1" defer></script>
 </head><body class="money-page experience {{ $bodyClass ?? '' }}">
 @php $navigation=['wages'=>['Wages & living','wallet'],'economy'=>['Economy','chart'],'exchange'=>['Exchange rates','exchange'],'budgets'=>['Public budgets','layers'],'banks'=>['Banks & wallets','bank'],'fuel'=>['Fuel watch','fuel'],'news'=>['Money headlines','news'],'crypto'=>['Crypto','chart'],'taxes'=>['Take-home pay','calculator']]; @endphp

@@ -12,5 +12,7 @@
     @else
         <small>Publication date unavailable</small>
     @endif
+    @if(($story['retrieval_method']??null)==='crawl4ai-google-news')<small>Discovered via Google News · index publication time</small>@endif
+    @if($story['stale']??false)<small>Last retained headline · publisher check overdue</small>@endif
     <small>Read at source ↗</small>
 </a>

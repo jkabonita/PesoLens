@@ -27,11 +27,12 @@ def smoke(url, wait, revision=None):
                 if time.monotonic() >= deadline:
                     raise RuntimeError('Deployment did not become healthy within the requested wait') from None
                 time.sleep(10)
-        assets = set()
+        assets = set(); crypto_page = None
         for path in PAGES:
             response = client.get(path)
             assert response.status_code == 200, (path, response.status_code)
             page = BeautifulSoup(response.content, 'lxml')
+            if path == '/crypto':crypto_page = page
             assert page.find('h1') and len(page.select('main')) == 1, path
             assert len(page.select('nav[aria-label="Main navigation"] a')) == 9, path
             for node in page.select('img[src], link[rel="stylesheet"][href], script[src]'):
@@ -41,7 +42,11 @@ def smoke(url, wait, revision=None):
         money = client.get('/api/v1/money')
         assert money.status_code == 200
         data = money.json()
-        assert 'crypto' in data and 'crypto_news' in data
+        assert 'crypto' in data and 'crypto_news' in data and 'crypto_history' in data
+        if data['crypto_history']:
+            assert len(crypto_page.select('[data-crypto-asset]')) == len(data['crypto'])
+            assert len(crypto_page.select('[data-chart-range]')) == 2 * len(data['crypto_history'])
+            assert all(len(h['prices']) >= 48 and h['currency'] == 'USD' for h in data['crypto_history'].values())
         assert data['institutions'] and data['sources'] and data['economy'] and data['fx']
         dashboard = client.get('/api/v1/dashboard?region=I')
         assert dashboard.status_code == 200 and dashboard.json()

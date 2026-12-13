@@ -172,3 +172,18 @@ def test_wage_transport_errors_use_cloud_once(monkeypatch, tmp_path):
     client = httpx.Client(transport=httpx.MockTransport(timeout))
     assert fetch(client, 'https://nwpc.dole.gov.ph/ncr/', tmp_path, 'ncr.html', crawler=c) == HTML.encode()
     assert c.requests == 1
+
+
+def test_failed_paid_source_waits_twelve_hours_while_direct_checks_resume(monkeypatch, tmp_path):
+    f = money.Fetcher(tmp_path); f.crawler = crawler(monkeypatch, lambda _: httpx.Response(503))
+    f.client = httpx.Client(transport=httpx.MockTransport(lambda _: httpx.Response(403)))
+    with pytest.raises(cloud.CrawlError):f.get('DZRH', URL, True, ttl_seconds=9000)
+    meta = tmp_path / (hashlib.sha256(URL.encode()).hexdigest() + '.json')
+    old = json.loads(meta.read_text()); old['checked_at'] = (money.NOW() - timedelta(hours=3)).isoformat(); meta.write_text(json.dumps(old))
+    later = money.Fetcher(tmp_path); later.crawler = crawler(monkeypatch, lambda _: pytest.fail('Paid source cooldown must hold'))
+    direct = []
+    def handler(request):
+        direct.append(request); return httpx.Response(403)
+    later.client = httpx.Client(transport=httpx.MockTransport(handler))
+    with pytest.raises(ValueError, match='cooldown'):later.get('DZRH', URL, True, ttl_seconds=9000)
+    assert len(direct) == 1 and later.crawler.requests == 0

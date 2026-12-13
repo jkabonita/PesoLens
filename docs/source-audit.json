@@ -1,9 +1,9 @@
 {
-  "audited_at": "2026-12-13T01:33:53.608098+00:00",
-  "registered": 28,
-  "responding": 22,
-  "headlines": 218,
-  "crawl4ai_requests": 8,
+  "audited_at": "2026-12-13T02:38:44.803250+00:00",
+  "registered": 32,
+  "responding": 25,
+  "headlines": 243,
+  "crawl4ai_requests": 0,
   "llamaparse_requests": 0,
   "publishers": [
     {
@@ -18,7 +18,7 @@
           "url": "https://data.gmanetwork.com/gno/rss/money/feed.xml",
           "status": "ok",
           "checked_at": "2026-12-13T01:25:17.103696+00:00",
-          "next_check_at": "2026-12-14T01:25:17.103696+00:00",
+          "next_check_at": "2026-12-13T03:55:17.103696+00:00",
           "cached": true,
           "transport": "http"
         }
@@ -36,7 +36,7 @@
           "url": "https://www.philstar.com/rss/business",
           "status": "ok",
           "checked_at": "2026-12-13T01:25:17.268045+00:00",
-          "next_check_at": "2026-12-14T01:25:17.268045+00:00",
+          "next_check_at": "2026-12-13T03:55:17.268045+00:00",
           "cached": true,
           "transport": "http"
         }
@@ -54,7 +54,7 @@
           "url": "https://bworldonline.com/category/economy/feed/",
           "status": "ok",
           "checked_at": "2026-12-13T01:25:19.171169+00:00",
-          "next_check_at": "2026-12-14T01:25:19.171169+00:00",
+          "next_check_at": "2026-12-13T03:55:19.171169+00:00",
           "cached": true,
           "transport": "http"
         }
@@ -65,14 +65,14 @@
       "home": "https://business.inquirer.net/",
       "coverage": "national",
       "status": "ok",
-      "headlines": 37,
+      "headlines": 42,
       "transport": "http",
       "checks": [
         {
           "url": "https://business.inquirer.net/feed",
           "status": "ok",
           "checked_at": "2026-12-13T01:25:20.784320+00:00",
-          "next_check_at": "2026-12-14T01:25:20.784320+00:00",
+          "next_check_at": "2026-12-13T03:55:20.784320+00:00",
           "cached": true,
           "transport": "http"
         },
@@ -99,7 +99,7 @@
           "url": "https://www.abs-cbn.com/rss/business",
           "status": "failed",
           "checked_at": "2026-12-13T01:25:22.888583+00:00",
-          "next_check_at": "2026-12-14T01:25:22.888583+00:00",
+          "next_check_at": "2026-12-13T03:55:22.888583+00:00",
           "cached": true,
           "message": "HTTPStatusError: Client error '403 Forbidden' for url 'https://www.abs-cbn.com/rss/business'"
         },
@@ -107,7 +107,7 @@
           "url": "https://www.abs-cbn.com/news/business",
           "status": "review",
           "checked_at": "2026-12-13T01:25:23.002902+00:00",
-          "next_check_at": "2026-12-14T01:25:23.002902+00:00",
+          "next_check_at": "2026-12-13T03:55:23.002902+00:00",
           "cached": true,
           "transport": "crawl4ai",
           "message": "Parser needs review: No server-rendered headlines; publisher may require JavaScript; LlamaParse previous attempt cached until next daily check"
@@ -126,7 +126,7 @@
           "url": "https://www.rappler.com/feed/",
           "status": "ok",
           "checked_at": "2026-12-13T01:25:36.078859+00:00",
-          "next_check_at": "2026-12-14T01:25:36.078859+00:00",
+          "next_check_at": "2026-12-13T03:55:36.078859+00:00",
           "cached": true,
           "transport": "http"
         }
@@ -144,7 +144,7 @@
           "url": "https://verafiles.org/",
           "status": "ok",
           "checked_at": "2026-12-13T01:25:36.363385+00:00",
-          "next_check_at": "2026-12-14T01:25:36.363385+00:00",
+          "next_check_at": "2026-12-13T03:55:36.363385+00:00",
           "cached": true,
           "transport": "http"
         }
@@ -162,7 +162,7 @@
           "url": "https://mb.com.ph/rss",
           "status": "ok",
           "checked_at": "2026-12-13T01:25:37.705909+00:00",
-          "next_check_at": "2026-12-14T01:25:37.705909+00:00",
+          "next_check_at": "2026-12-13T03:55:37.705909+00:00",
           "cached": true,
           "transport": "http"
         },
@@ -170,7 +170,7 @@
           "url": "https://mb.com.ph/rss/articles",
           "status": "ok",
           "checked_at": "2026-12-13T01:25:38.316698+00:00",
-          "next_check_at": "2026-12-14T01:25:38.316698+00:00",
+          "next_check_at": "2026-12-13T03:55:38.316698+00:00",
           "cached": true,
           "transport": "http"
         }
@@ -188,7 +188,7 @@
           "url": "https://www.manilatimes.net/",
           "status": "ok",
           "checked_at": "2026-12-13T01:25:38.651237+00:00",
-          "next_check_at": "2026-12-14T01:25:38.651237+00:00",
+          "next_check_at": "2026-12-13T03:55:38.651237+00:00",
           "cached": true,
           "transport": "http"
         }
@@ -206,7 +206,7 @@
           "url": "https://www.onenews.ph/",
           "status": "ok",
           "checked_at": "2026-12-13T01:25:39.201346+00:00",
-          "next_check_at": "2026-12-14T01:25:39.201346+00:00",
+          "next_check_at": "2026-12-13T03:55:39.201346+00:00",
           "cached": true,
           "transport": "http"
         }
@@ -224,7 +224,7 @@
           "url": "https://www.dzrh.com.ph/",
           "status": "ok",
           "checked_at": "2026-12-13T01:25:39.739852+00:00",
-          "next_check_at": "2026-12-14T01:25:39.739852+00:00",
+          "next_check_at": "2026-12-13T03:55:39.739852+00:00",
           "cached": true,
           "transport": "http"
         }
@@ -242,7 +242,7 @@
           "url": "https://businessmirror.com.ph/feed/",
           "status": "failed",
           "checked_at": "2026-12-13T01:25:40.342986+00:00",
-          "next_check_at": "2026-12-14T01:25:40.342986+00:00",
+          "next_check_at": "2026-12-13T03:55:40.342986+00:00",
           "cached": true,
           "message": "HTTPStatusError: Client error '403 Forbidden' for url 'https://businessmirror.com.ph/feed/'"
         },
@@ -250,8 +250,8 @@
           "url": "https://businessmirror.com.ph/",
           "status": "ok",
           "checked_at": "2026-12-13T01:30:25.321344+00:00",
-          "next_check_at": "2026-12-14T01:30:25.321344+00:00",
-          "cached": false,
+          "next_check_at": "2026-12-13T04:00:25.321344+00:00",
+          "cached": true,
           "transport": "crawl4ai"
         }
       ]
@@ -268,8 +268,8 @@
           "url": "https://www.panaynews.net/",
           "status": "ok",
           "checked_at": "2026-12-13T01:30:40.060065+00:00",
-          "next_check_at": "2026-12-14T01:30:40.060065+00:00",
-          "cached": false,
+          "next_check_at": "2026-12-13T04:00:40.060065+00:00",
+          "cached": true,
           "transport": "crawl4ai"
         }
       ]
@@ -286,7 +286,7 @@
           "url": "https://www.mindanaotimes.com.ph/feed/",
           "status": "ok",
           "checked_at": "2026-12-13T01:25:44.725560+00:00",
-          "next_check_at": "2026-12-14T01:25:44.725560+00:00",
+          "next_check_at": "2026-12-13T03:55:44.725560+00:00",
           "cached": true,
           "transport": "http"
         }
@@ -304,7 +304,7 @@
           "url": "https://mindanaodailynews.com/feed/",
           "status": "ok",
           "checked_at": "2026-12-13T01:25:45.944554+00:00",
-          "next_check_at": "2026-12-14T01:25:45.944554+00:00",
+          "next_check_at": "2026-12-13T03:55:45.944554+00:00",
           "cached": true,
           "transport": "http"
         }
@@ -322,7 +322,7 @@
           "url": "https://www.dof.gov.ph/feed/",
           "status": "failed",
           "checked_at": "2026-12-13T01:25:48.237794+00:00",
-          "next_check_at": "2026-12-14T01:25:48.237794+00:00",
+          "next_check_at": "2026-12-13T03:55:48.237794+00:00",
           "cached": true,
           "message": "HTTPStatusError: Server error '504 Gateway Timeout' for url 'https://www.dof.gov.ph/feed/'"
         },
@@ -330,8 +330,8 @@
           "url": "https://www.dof.gov.ph/",
           "status": "failed",
           "checked_at": "2026-12-13T01:30:49.370891+00:00",
-          "next_check_at": "2026-12-14T01:30:49.370891+00:00",
-          "cached": false,
+          "next_check_at": "2026-12-13T04:00:49.370891+00:00",
+          "cached": true,
           "message": "CrawlError: Crawl4AI HTTP 424; source unavailable; LlamaParse previous attempt cached until next daily check"
         }
       ]
@@ -348,7 +348,7 @@
           "url": "https://www.pna.gov.ph/news/business",
           "status": "ok",
           "checked_at": "2026-12-13T01:26:44.422660+00:00",
-          "next_check_at": "2026-12-14T01:26:44.422660+00:00",
+          "next_check_at": "2026-12-13T03:56:44.422660+00:00",
           "cached": true,
           "transport": "http"
         }
@@ -366,7 +366,7 @@
           "url": "https://www.sunstar.com.ph/",
           "status": "ok",
           "checked_at": "2026-12-13T01:26:44.835725+00:00",
-          "next_check_at": "2026-12-14T01:26:44.835725+00:00",
+          "next_check_at": "2026-12-13T03:56:44.835725+00:00",
           "cached": true,
           "transport": "http"
         }
@@ -384,7 +384,7 @@
           "url": "https://cebudailynews.inquirer.net/feed",
           "status": "ok",
           "checked_at": "2026-12-13T01:26:45.298207+00:00",
-          "next_check_at": "2026-12-14T01:26:45.298207+00:00",
+          "next_check_at": "2026-12-13T03:56:45.298207+00:00",
           "cached": true,
           "transport": "http"
         }
@@ -402,7 +402,7 @@
           "url": "https://mindanews.com/feed/",
           "status": "ok",
           "checked_at": "2026-12-13T01:26:45.596857+00:00",
-          "next_check_at": "2026-12-14T01:26:45.596857+00:00",
+          "next_check_at": "2026-12-13T03:56:45.596857+00:00",
           "cached": true,
           "transport": "http"
         }
@@ -420,7 +420,7 @@
           "url": "https://davaotoday.com/feed/",
           "status": "review",
           "checked_at": "2026-12-13T01:26:47.937676+00:00",
-          "next_check_at": "2026-12-14T01:26:47.937676+00:00",
+          "next_check_at": "2026-12-13T03:56:47.937676+00:00",
           "cached": true,
           "transport": "http",
           "message": "Parser needs review: No RSS/Atom headlines; possible access block"
@@ -429,8 +429,8 @@
           "url": "https://davaotoday.com/",
           "status": "ok",
           "checked_at": "2026-12-13T01:31:25.304614+00:00",
-          "next_check_at": "2026-12-14T01:31:25.304614+00:00",
-          "cached": false,
+          "next_check_at": "2026-12-13T04:01:25.304614+00:00",
+          "cached": true,
           "transport": "crawl4ai"
         }
       ]
@@ -447,17 +447,17 @@
           "url": "https://www.bicolstandard.com/feeds/posts/default?alt=rss",
           "status": "failed",
           "checked_at": "2026-12-13T01:31:28.764352+00:00",
-          "next_check_at": "2026-12-14T01:31:28.764352+00:00",
-          "cached": false,
+          "next_check_at": "2026-12-13T04:01:28.764352+00:00",
+          "cached": true,
           "message": "CrawlError: Crawl4AI HTTP 504; source unavailable"
         },
         {
           "url": "https://www.bicolstandard.com/",
           "status": "failed",
-          "checked_at": "2026-12-13T01:32:18.846867+00:00",
-          "next_check_at": "2026-12-14T01:32:18.846867+00:00",
-          "cached": false,
-          "message": "ValueError: Publisher redirect outside approved HTTPS sources; LlamaParse previous attempt cached until next daily check"
+          "checked_at": "2026-12-13T01:35:53.575088+00:00",
+          "next_check_at": "2026-12-13T04:05:53.575088+00:00",
+          "cached": true,
+          "message": "CrawlError: Crawl4AI source is outside approved HTTPS sources; LlamaParse previous attempt cached until next daily check"
         }
       ]
     },
@@ -473,7 +473,7 @@
           "url": "https://tribune.net.ph/feed/",
           "status": "review",
           "checked_at": "2026-12-13T01:26:55.943749+00:00",
-          "next_check_at": "2026-12-14T01:26:55.943749+00:00",
+          "next_check_at": "2026-12-13T03:56:55.943749+00:00",
           "cached": true,
           "transport": "http",
           "message": "Parser needs review: No RSS/Atom headlines; possible access block"
@@ -482,17 +482,17 @@
           "url": "https://tribune.net.ph/",
           "status": "ok",
           "checked_at": "2026-12-13T01:32:21.453875+00:00",
-          "next_check_at": "2026-12-14T01:32:21.453875+00:00",
-          "cached": false,
+          "next_check_at": "2026-12-13T04:02:21.453875+00:00",
+          "cached": true,
           "transport": "http"
         },
         {
           "url": "https://tribune.net.ph/2026/12/11/weak-peso-adds-to-gasoline-hike-trims-diesel-rollback",
           "status": "review",
-          "checked_at": "2026-12-13T01:32:21.811811+00:00",
-          "next_check_at": "2026-12-14T01:32:21.811811+00:00",
-          "cached": false,
-          "transport": "http",
+          "checked_at": "2026-12-13T01:36:21.144284+00:00",
+          "next_check_at": "2026-12-14T01:36:21.144284+00:00",
+          "cached": true,
+          "transport": "crawl4ai",
           "message": "Parser needs review: Ambiguous direction"
         }
       ]
@@ -509,7 +509,7 @@
           "url": "https://manilastandard.net/feed",
           "status": "failed",
           "checked_at": "2026-12-13T01:26:56.544510+00:00",
-          "next_check_at": "2026-12-14T01:26:56.544510+00:00",
+          "next_check_at": "2026-12-13T03:56:56.544510+00:00",
           "cached": true,
           "message": "HTTPStatusError: Client error '403 Forbidden' for url 'https://manilastandard.net/feed'"
         },
@@ -517,8 +517,8 @@
           "url": "https://manilastandard.net/",
           "status": "ok",
           "checked_at": "2026-12-13T01:32:22.209163+00:00",
-          "next_check_at": "2026-12-14T01:32:22.209163+00:00",
-          "cached": false,
+          "next_check_at": "2026-12-13T04:02:22.209163+00:00",
+          "cached": true,
           "transport": "crawl4ai"
         }
       ]
@@ -535,7 +535,7 @@
           "url": "https://pia.gov.ph/feed/",
           "status": "failed",
           "checked_at": "2026-12-13T01:26:56.692509+00:00",
-          "next_check_at": "2026-12-14T01:26:56.692509+00:00",
+          "next_check_at": "2026-12-13T03:56:56.692509+00:00",
           "cached": true,
           "message": "HTTPStatusError: Client error '403 Forbidden' for url 'https://pia.gov.ph/feed/'"
         },
@@ -543,8 +543,8 @@
           "url": "https://pia.gov.ph/",
           "status": "failed",
           "checked_at": "2026-12-13T01:32:31.435500+00:00",
-          "next_check_at": "2026-12-14T01:32:31.435500+00:00",
-          "cached": false,
+          "next_check_at": "2026-12-13T04:02:31.435500+00:00",
+          "cached": true,
           "message": "CrawlError: Crawl4AI HTTP 424; source unavailable; LlamaParse previous attempt cached until next daily check"
         }
       ]
@@ -561,7 +561,7 @@
           "url": "https://www.dti.gov.ph/feed/",
           "status": "review",
           "checked_at": "2026-12-13T01:26:57.019699+00:00",
-          "next_check_at": "2026-12-14T01:26:57.019699+00:00",
+          "next_check_at": "2026-12-13T03:56:57.019699+00:00",
           "cached": true,
           "transport": "http",
           "message": "Parser needs review: No RSS/Atom headlines; possible access block"
@@ -570,8 +570,8 @@
           "url": "https://www.dti.gov.ph/",
           "status": "ok",
           "checked_at": "2026-12-13T01:33:16.016273+00:00",
-          "next_check_at": "2026-12-14T01:33:16.016273+00:00",
-          "cached": false,
+          "next_check_at": "2026-12-13T04:03:16.016273+00:00",
+          "cached": true,
           "transport": "http"
         }
       ]
@@ -588,7 +588,7 @@
           "url": "https://www.dbm.gov.ph/index.php/management-2/press-releases",
           "status": "review",
           "checked_at": "2026-12-13T01:27:01.625068+00:00",
-          "next_check_at": "2026-12-14T01:27:01.625068+00:00",
+          "next_check_at": "2026-12-13T03:57:01.625068+00:00",
           "cached": true,
           "transport": "crawl4ai",
           "message": "Parser needs review: No server-rendered headlines; publisher may require JavaScript; LlamaParse previous attempt cached until next daily check"
@@ -607,7 +607,7 @@
           "url": "https://www.dole.gov.ph/feed/",
           "status": "failed",
           "checked_at": "2026-12-13T01:27:09.186506+00:00",
-          "next_check_at": "2026-12-14T01:27:09.186506+00:00",
+          "next_check_at": "2026-12-13T03:57:09.186506+00:00",
           "cached": true,
           "message": "HTTPStatusError: Client error '403 Forbidden' for url 'https://www.dole.gov.ph/feed/'"
         },
@@ -615,9 +615,81 @@
           "url": "https://www.dole.gov.ph/",
           "status": "failed",
           "checked_at": "2026-12-13T01:33:16.800598+00:00",
-          "next_check_at": "2026-12-14T01:33:16.800598+00:00",
-          "cached": false,
+          "next_check_at": "2026-12-13T04:03:16.800598+00:00",
+          "cached": true,
           "message": "CrawlError: Crawl4AI HTTP 403; source unavailable; LlamaParse previous attempt cached until next daily check"
+        }
+      ]
+    },
+    {
+      "name": "BitPinas",
+      "home": "https://bitpinas.com/",
+      "coverage": "national",
+      "status": "ok",
+      "headlines": 7,
+      "transport": "http",
+      "checks": [
+        {
+          "url": "https://bitpinas.com/feed/",
+          "status": "ok",
+          "checked_at": "2026-12-13T02:36:53.736405+00:00",
+          "next_check_at": "2026-12-13T05:06:53.736405+00:00",
+          "cached": true,
+          "transport": "http"
+        }
+      ]
+    },
+    {
+      "name": "Bilyonaryo",
+      "home": "https://bilyonaryo.com/",
+      "coverage": "national",
+      "status": "ok",
+      "headlines": 10,
+      "transport": "http",
+      "checks": [
+        {
+          "url": "https://bilyonaryo.com/feed/",
+          "status": "ok",
+          "checked_at": "2026-12-13T02:36:54.488982+00:00",
+          "next_check_at": "2026-12-13T05:06:54.488982+00:00",
+          "cached": true,
+          "transport": "http"
+        }
+      ]
+    },
+    {
+      "name": "Baguio Herald Express",
+      "home": "https://baguioheraldexpressonline.com/",
+      "coverage": "regional",
+      "status": "failed",
+      "headlines": 0,
+      "transport": null,
+      "checks": [
+        {
+          "url": "https://baguioheraldexpressonline.com/feed/",
+          "status": "failed",
+          "checked_at": "2026-12-13T02:36:55.859484+00:00",
+          "next_check_at": "2026-12-13T05:06:55.859484+00:00",
+          "cached": true,
+          "message": "HTTPStatusError: Client error '403 Forbidden' for url 'https://baguioheraldexpressonline.com/feed/'; LlamaParse previous attempt cached until next daily check"
+        }
+      ]
+    },
+    {
+      "name": "Department of Energy",
+      "home": "https://doe.gov.ph/press-releases",
+      "coverage": "national",
+      "status": "ok",
+      "headlines": 3,
+      "transport": "http",
+      "checks": [
+        {
+          "url": "https://doe.gov.ph/press-releases",
+          "status": "ok",
+          "checked_at": "2026-12-13T02:37:00.446581+00:00",
+          "next_check_at": "2026-12-13T05:07:00.446581+00:00",
+          "cached": true,
+          "transport": "http"
         }
       ]
     }

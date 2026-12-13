@@ -13,6 +13,7 @@ import httpx
 from bs4 import BeautifulSoup
 
 ENDPOINT = 'https://api.crawl4ai.com/tools/scrape'
+GOOGLE_NEWS_ENDPOINT = 'https://api.crawl4ai.com/tools/google-news'
 MAX_BYTES = 12_000_000
 
 
@@ -77,6 +78,44 @@ class CloudCrawler:
             raise CrawlError('Crawl4AI only retrieves HTML sources')
         if not self.enabled or not self.key:
             raise CrawlError('Crawl4AI is disabled or its API key is missing')
+        payload = self.request(ENDPOINT, {'url': url, 'format': 'html', 'engine': 'auto',
+            'proxy': 'standard', 'timeout': self.timeout, 'max_chars': MAX_BYTES})
+        try:
+            data = payload.get('data', {})
+            credits = float(payload.get('usage', {}).get('credits', 0))
+            if data.get('ok') is not True or data.get('truncated'):
+                raise CrawlError('Crawl4AI returned an unsuccessful or truncated page')
+            final_url = data.get('final_url')
+            if not isinstance(final_url, str):
+                raise CrawlError('Crawl4AI final source URL missing')
+            validate_source(final_url, hosts)
+            html = data.get('html')
+            if not isinstance(html, str) or not html.strip():
+                raise CrawlError('Crawl4AI returned no HTML')
+            content = html.encode('utf-8')
+            if len(content) > MAX_BYTES:
+                raise CrawlError('Crawl4AI HTML size exceeded')
+            if needs_rendering(content):
+                raise CrawlError('Crawl4AI returned a challenge or empty JavaScript shell')
+            engine = data.get('engine')
+            if engine not in {'auto', 'http', 'fetch', 'archive', 'browser', 'browser-light', 'browser-heavy', 'playwright'}:
+                engine = 'auto'
+            return CrawlPage(content, final_url, engine, credits)
+        except CrawlError:
+            raise
+        except Exception:
+            raise CrawlError('Crawl4AI response failed validation') from None
+
+    def google_news(self, query):
+        payload = self.request(GOOGLE_NEWS_ENDPOINT, {'query': query, 'lang': 'en-PH', 'country': 'PH', 'limit': 12})
+        rows = payload.get('rows')
+        if not isinstance(rows, list) or len(rows) > 12:
+            raise CrawlError('Crawl4AI Google News response has invalid rows')
+        return rows
+
+    def request(self, endpoint, body):
+        if not self.enabled or not self.key:
+            raise CrawlError('Crawl4AI is disabled or its API key is missing')
         # Serialize across wage-source threads and stay below the free 10 requests/minute.
         with self.lock:
             if self.disabled_reason:
@@ -88,10 +127,9 @@ class CloudCrawler:
             self.requests += 1
             self.last_request = time.monotonic()
             try:
-                with self.client.stream('POST', ENDPOINT,
+                with self.client.stream('POST', endpoint,
                         headers={'Authorization': 'Bearer ' + self.key, 'Crawl4AI-Fresh': 'true'},
-                        json={'url': url, 'format': 'html', 'engine': 'auto',
-                              'proxy': 'standard', 'timeout': self.timeout, 'max_chars': MAX_BYTES}) as response:
+                        json=body) as response:
                     if response.status_code in {401, 402, 403, 429}:
                         self.disabled_reason = f'Crawl4AI HTTP {response.status_code}; check credentials, credits or request limits'
                     if response.status_code != 200:
@@ -103,27 +141,9 @@ class CloudCrawler:
                             raise CrawlError('Crawl4AI response size exceeded')
                         chunks.append(chunk)
                     payload = json.loads(b''.join(chunks))
-                data = payload.get('data', {})
                 credits = float(payload.get('usage', {}).get('credits', 0))
                 self.credits += credits
-                if data.get('ok') is not True or data.get('truncated'):
-                    raise CrawlError('Crawl4AI returned an unsuccessful or truncated page')
-                final_url = data.get('final_url')
-                if not isinstance(final_url, str):
-                    raise CrawlError('Crawl4AI final source URL missing')
-                validate_source(final_url, hosts)
-                html = data.get('html')
-                if not isinstance(html, str) or not html.strip():
-                    raise CrawlError('Crawl4AI returned no HTML')
-                content = html.encode('utf-8')
-                if len(content) > MAX_BYTES:
-                    raise CrawlError('Crawl4AI HTML size exceeded')
-                if needs_rendering(content):
-                    raise CrawlError('Crawl4AI returned a challenge or empty JavaScript shell')
-                engine = data.get('engine')
-                if engine not in {'auto', 'http', 'fetch', 'archive', 'browser', 'browser-light', 'browser-heavy', 'playwright'}:
-                    engine = 'auto'
-                return CrawlPage(content, final_url, engine, credits)
+                return payload
             except CrawlError:
                 raise
             except Exception:

@@ -1,7 +1,10 @@
 <section class="money-section">
-    <span class="eyebrow">DAILY MONEY DESK</span>
+    <span class="eyebrow">PHILIPPINE MONEY DESK</span>
     <h1 class="page-title">The headlines.<br><em>The original reporting.</em></h1>
-    <p class="page-lead">Economy, energy, banking and public money from Philippine publishers. Checked daily at 8:15 AM Philippine time. Choose a headline to read the story on its original site.</p>
+    <p class="page-lead">Economy, energy, banking and public money from Philippine publishers. Scheduled every three hours at minute 15, Philippine time. Choose a headline to read the original reporting.</p>
+    @if($news_checked_at)
+        <p class="small-print">Latest successful publisher check: <time datetime="{{ $news_checked_at }}">{{ \Carbon\Carbon::parse($news_checked_at)->timezone('Asia/Manila')->format('M j, Y · g:i A') }} PHT</time>. Google News adds discovery links from approved publishers; index metadata is labeled.</p>
+    @endif
     <div class="filter-bar">
         <label>Search headlines<input type="search" data-news-search placeholder="Try inflation, fuel, bank…"></label>
         <label>Topic<select data-news-topic><option value="">All topics</option><option value="economy">Economy & money</option><option value="energy">Energy</option><option value="banking">Banking & savings</option><option value="taxes">Taxes</option><option value="budget">Public budgets</option><option value="crypto">Crypto & digital assets</option></select></label>
@@ -9,8 +12,8 @@
         <span data-news-count class="count-chip" role="status">{{ $news->count() }} headlines</span>
     </div>
     <details class="publisher-directory">
-        <summary>{{ $publishers->count() }} publisher connections · view daily check status</summary>
-        <p class="small-print">General news and regional outlets are filtered for money-related headlines. Restricted sources retain their last verified links and retry after the 24-hour cache expires. Check time and publication time are different.</p>
+        <summary>{{ $publishers->count() }} publisher connections · view check status</summary>
+        <p class="small-print">General news and regional outlets are filtered for money-related headlines. Feeds and listings use a 150-minute cache; LlamaParse recovery uses a one-day cache. Check time and publication time are different. Scheduled starts may be delayed.</p>
         <div class="publisher-grid">
             @foreach($publishers as $publisher)
                 @php

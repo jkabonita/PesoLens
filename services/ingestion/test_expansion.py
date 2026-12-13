@@ -65,7 +65,7 @@ def test_rrp_keeps_year_month_units_and_excludes_future_cells():
 def test_forecast_headlines_remain_links_without_article_fetches(monkeypatch):
     monkeypatch.setattr(expansion,'FEEDS',[('GMA','https://data.gmanetwork.com/feed',{'www.gmanetwork.com'})])
     class Fetcher:
-        def get(self,name,url,daily):
+        def get(self,name,url,daily,**kwargs):
             assert url=='https://data.gmanetwork.com/feed'
             return '<rss><channel><item><title>Diesel rollback seen next week</title><link>https://www.gmanetwork.com/fuel</link><pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate></item></channel></rss>'
         def invalid(self,*args):pytest.fail('Forecast should remain a valid headline')
