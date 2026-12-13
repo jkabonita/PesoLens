@@ -21,6 +21,10 @@ jobs:
           cache: pip
           cache-dependency-path: services/ingestion/requirements.lock
       - run: pip install -r services/ingestion/requirements.lock
+      - name: Request Render deployment through the configured Actions hook
+        env:
+          RENDER_DEPLOY_HOOK_URL: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
+        run: python scripts/deploy_render.py
       - name: Verify the deployed revision and public features
         env:
           DEPLOYMENT_URL: ${{ vars.DEPLOYMENT_URL }}
