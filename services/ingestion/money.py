@@ -1,6 +1,6 @@
 """Bounded official-source ingestion with persistent seven-day HTTP cache."""
 from __future__ import annotations
-import argparse, hashlib, io, json, re
+import argparse, hashlib, io, json, re, time
 from contextlib import closing
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -73,6 +73,13 @@ class Fetcher:
   from llamaparse_client import LlamaParser
   self.fallback=LlamaParser(directory)
   self.client=httpx.Client(timeout=15,follow_redirects=False,transport=httpx.HTTPTransport(retries=2),headers={'User-Agent':'PesoLensBot/1.0 (+public-civic-tracker; bounded cached requests)'})
+  self._coingecko_requested_at=None;self._coingecko_rate_limited=False
+ def pace_market_api(self,url):
+  if urlparse(url).hostname!='api.coingecko.com':return
+  if self._coingecko_rate_limited:raise ValueError('CoinGecko rate limit reached; remaining live requests deferred')
+  if self._coingecko_requested_at is not None:
+   time.sleep(max(0,15-(time.monotonic()-self._coingecko_requested_at)))
+  self._coingecko_requested_at=time.monotonic()
  def render(self,name,url,daily=False,ttl_seconds=None):
   return self.get(name,url,daily,render=True,ttl_seconds=ttl_seconds)
  def get(self,name,url,daily=False,render=False,ttl_seconds=None):
@@ -86,6 +93,9 @@ class Fetcher:
     if current['status']=='failed':raise ValueError('Source already failed in this run')
     return body.read_bytes()
   old=json.loads(meta.read_text()) if meta.exists() else {};ttl=ttl_seconds or (86400 if daily else 604800)
+  # A transient public-API rate limit must not suppress recovery for the full data cache interval.
+  if urlparse(url).hostname=='api.coingecko.com' and old.get('status')=='failed' and (old.get('status_code')==429 or '429 Too Many Requests' in old.get('message','')):
+   ttl=min(ttl,120)
   cooldown=old.get('crawl4ai_retry_at') and NOW()<datetime.fromisoformat(old['crawl4ai_retry_at'])
   retry_with_crawler=self.crawler.enabled and html_source(url) and (render or old.get('status') in {'failed','review'}) and not old.get('crawl4ai_attempted') and not cooldown
   if old and not retry_with_crawler and (NOW()-datetime.fromisoformat(old['checked_at'])).total_seconds()<ttl:
@@ -116,6 +126,7 @@ class Fetcher:
     try:
      destination=url
      for _ in range(4):
+      self.pace_market_api(destination)
       response=self.client.send(self.client.build_request('GET',destination,headers=headers),stream=True)
       if response.status_code not in {301,302,303,307,308}:break
       target=urljoin(destination,response.headers.get('location',''));response.close()
@@ -139,6 +150,9 @@ class Fetcher:
    row.update(sha256=hashlib.sha256(content).hexdigest())
    row['changed']=old.get('sha256')!=row['sha256'];body.write_bytes(content)
   except Exception as e:
+   if urlparse(url).hostname=='api.coingecko.com' and ((isinstance(e,httpx.HTTPStatusError) and e.response.status_code==429) or self._coingecko_rate_limited):
+    self._coingecko_rate_limited=True
+    row.update(status_code=429,next_check_at=(checked+timedelta(seconds=min(ttl,120))).isoformat())
    row.update(status='failed',message=type(e).__name__+': '+str(e).split('\n')[0][:170]);meta.write_text(json.dumps(row),encoding='utf-8');self.checks.append(row);raise
   meta.write_text(json.dumps(row),encoding='utf-8');self.checks.append(row);return content
  def invalid(self,name,error):
