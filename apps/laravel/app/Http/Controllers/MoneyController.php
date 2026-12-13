@@ -24,7 +24,7 @@ class MoneyController extends Controller
             'regionNames' => PhilippineRegion::NAMES,
         ];
         $topic = $request->route('topic');
-        $titles = ['economy' => 'Economy & inflation', 'exchange' => 'Official exchange rates', 'budgets' => 'Public budgets', 'banks' => 'Banks & e-wallets', 'fuel' => 'Fuel watch', 'news' => 'Money headlines', 'taxes' => 'Tax & take-home pay', 'location' => 'Your region', 'source-health' => 'Sources & freshness'];
+        $titles = ['economy' => 'Economy & inflation', 'exchange' => 'Official exchange rates', 'budgets' => 'Public budgets', 'banks' => 'Banks & e-wallets', 'fuel' => 'Fuel watch', 'news' => 'Money headlines', 'crypto' => 'Crypto market watch', 'taxes' => 'Tax & take-home pay', 'location' => 'Your region', 'source-health' => 'Sources & freshness'];
         if ($topic) {
             abort_unless(isset($titles[$topic]), 404);
 

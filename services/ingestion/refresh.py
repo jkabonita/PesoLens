@@ -13,6 +13,7 @@ from urllib.parse import urlparse
 import httpx
 from bs4 import BeautifulSoup
 from pydantic import BaseModel, Field
+from crawl4ai_client import CloudCrawler, html_source, needs_rendering
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'scripts'))
 from prepare_laravel_seed import region as region_code
@@ -72,14 +73,22 @@ def validate_proposals(items,text):
     return accepted
 
 
-def fetch(client,url,raw,name,payload=None):
+def fetch(client,url,raw,name,payload=None,crawler=None):
     if urlparse(url).hostname not in {'nwpc.dole.gov.ph','openstat.psa.gov.ph'}: raise ValueError('Unapproved source host')
     response=None
     for attempt in range(2):
-        response=client.post(url,json=payload) if payload is not None else client.get(url)
+        try:response=client.post(url,json=payload) if payload is not None else client.get(url)
+        except httpx.TransportError:
+            if not crawler or not crawler.enabled or payload is not None or not html_source(url):raise
+            content=crawler.get(url,{'nwpc.dole.gov.ph','openstat.psa.gov.ph'}).content
+            (raw/name).write_bytes(content)
+            return content
         if response.status_code not in {429,500,502,503,504}:break
-    response.raise_for_status()
-    content=response.content
+    if crawler and crawler.enabled and payload is None and html_source(url) and (response.status_code in {403,408,429,500,502,503,504} or (response.is_success and needs_rendering(response.content))):
+        content=crawler.get(url,{'nwpc.dole.gov.ph','openstat.psa.gov.ph'}).content
+    else:
+        response.raise_for_status()
+        content=response.content
     if len(content)>20_000_000: raise ValueError('Source response too large')
     (raw/name).write_bytes(content)
     return content
@@ -164,11 +173,12 @@ def run(output,fixture_dir=None):
     model=os.getenv('GROQ_MODEL','') if provider=='groq' else os.getenv('GROK_MODEL','')
     limit=min(10,max(0,int(os.getenv('GROK_MAX_CALLS_PER_RUN','3'))))
     if enabled:report['llm_status']='configured' if key and model else 'missing_key_or_model'
+    crawler=CloudCrawler()
     with httpx.Client(timeout=35,follow_redirects=False,headers={'User-Agent':'SahodCheck/0.2 official-data weekly refresh'}) as client:
         def nwpc(item):
             code,slug=item;url='https://nwpc.dole.gov.ph/'+slug+'/'
             try:
-                content=(fixture_dir/f'region_{code}.html').read_bytes() if fixture_dir else fetch(client,url,raw,'region_'+code+'.html')
+                content=(fixture_dir/f'region_{code}.html').read_bytes() if fixture_dir else fetch(client,url,raw,'region_'+code+'.html',crawler=crawler)
                 text=wage_section(content);digest=hashlib.sha256(text.encode()).hexdigest()
                 if len(text)<100 or 'Wage Order' not in text:raise ValueError('Rate section unavailable or changed layout')
                 previous_file=output.parent/'source_hashes.json'
@@ -213,6 +223,8 @@ def run(output,fixture_dir=None):
                 report['thresholds' if kind in {'food','poverty'} else kind].extend(rows)
                 report['checks'].append({'name':'PSA '+kind,'url':API+TABLES[kind],'status':'ok','message':f'{len(rows)} observations retrieved','sha256':hashlib.sha256(json.dumps(rows,sort_keys=True).encode()).hexdigest()})
             except Exception as e:report['checks'].append({'name':'PSA '+kind,'url':API+TABLES[kind],'status':'failed','message':type(e).__name__+': '+str(e).split('\n')[0][:180]})
+    crawler.close()
+    report['crawl4ai']={'requests':crawler.requests,'credits':crawler.credits}
     report['finished_at']=datetime.now(timezone.utc).isoformat();report['fixture_replay']=bool(fixture_dir)
     (output/'result.json').write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf-8')
     # Remember only unchanged sections; changed sections continue to surface until reviewed.

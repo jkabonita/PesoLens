@@ -60,7 +60,7 @@ class MoneyTest extends TestCase
     {
         Http::preventStrayRequests();
         $this->get('/')->assertOk()->assertSee('PesoLens')->assertSee('A clearer picture.');
-        foreach (['economy', 'exchange', 'budgets', 'banks', 'fuel', 'news', 'taxes', 'location', 'sources'] as $path) {
+        foreach (['economy', 'exchange', 'budgets', 'banks', 'fuel', 'news', 'crypto', 'taxes', 'location', 'sources'] as $path) {
             $this->get('/'.$path)->assertOk();
         }
         $this->getJson('/api/v1/money')->assertOk()->assertJsonPath('brand', 'PesoLens')->assertJsonCount(0, 'fx');

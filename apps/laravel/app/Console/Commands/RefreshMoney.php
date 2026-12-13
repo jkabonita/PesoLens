@@ -11,19 +11,19 @@ use Illuminate\Support\Facades\Validator;
 
 class RefreshMoney extends Command
 {
-    protected $signature = 'pesolens:refresh {--fx : Check only daily official exchange rates} {--news : Daily publisher headlines and confirmed fuel reports}';
+    protected $signature = 'pesolens:refresh {--fx : Check only daily official exchange rates} {--news : Daily publisher headlines and confirmed fuel reports} {--crypto : Hourly indicative cryptocurrency quotes}';
 
     protected $description = 'Refresh cached economy, budgets, banks, energy news or daily BSP rates';
 
     public function handle(): int
     {
-        if ($this->option('fx') && $this->option('news')) {
-            $this->error('Choose either --fx or --news.');
+        if (count(array_filter([$this->option('fx'), $this->option('news'), $this->option('crypto')])) > 1) {
+            $this->error('Choose one of --fx, --news or --crypto.');
 
             return self::FAILURE;
         }
-        $mode = $this->option('fx') ? 'fx' : ($this->option('news') ? 'news' : 'weekly');
-        $lock = Cache::lock('pesolens-money-'.$mode, 1200);
+        $mode = $this->option('fx') ? 'fx' : ($this->option('news') ? 'news' : ($this->option('crypto') ? 'crypto' : 'weekly'));
+        $lock = Cache::lock('pesolens-money-'.$mode, 2400);
         if (! $lock->get()) {
             $this->warn('This refresh is already running.');
 
@@ -31,7 +31,7 @@ class RefreshMoney extends Command
         }
         try {
             $output = storage_path('app/private/money-'.$mode.'.json');
-            $result = Process::timeout(900)->env(['PYTHONUTF8' => '1'])->run([
+            $result = Process::timeout(1800)->env(array_merge(config('sahodcheck.crawl4ai'), config('sahodcheck.llamaparse'), ['PYTHONUTF8' => '1']))->run([
                 config('sahodcheck.python'), base_path('../../services/ingestion/money.py'), '--mode', $mode,
                 '--output', $output, '--cache', storage_path('app/private/money-cache'),
             ]);
@@ -40,8 +40,8 @@ class RefreshMoney extends Command
             }
             $data = json_decode(file_get_contents($output), true, 512, JSON_THROW_ON_ERROR);
             Validator::make($data, [
-                'records' => 'present|array|max:3000', 'checks' => 'required|array|max:100',
-                'records.*.kind' => 'required|in:fx,economy,budget,bank_transfer,bank_savings,bank_fee,institution,fuel,fuel_news,news,document,tax_rule',
+                'records' => 'present|array|max:3000', 'checks' => 'required|array|max:160',
+                'records.*.kind' => 'required|in:fx,economy,budget,bank_transfer,bank_savings,bank_fee,institution,fuel,fuel_news,news,document,tax_rule,crypto',
                 'records.*.key' => 'required|string|max:200', 'records.*.title' => 'required|string|max:500',
                 'records.*.source_url' => 'required|url:https', 'records.*.source_name' => 'required|string|max:200',
                 'records.*.period' => 'nullable|string|max:60', 'records.*.value' => 'nullable|numeric|between:-100000000000000,100000000000000',
@@ -74,7 +74,7 @@ class RefreshMoney extends Command
                     if (! $source || $source['status'] !== 'ok') {
                         continue;
                     }
-                    if (in_array($row['kind'], ['fx', 'fuel', 'economy']) && (! isset($row['value']) || empty($row['period']))) {
+                    if (in_array($row['kind'], ['fx', 'fuel', 'economy', 'crypto']) && (! isset($row['value']) || empty($row['period']))) {
                         throw new \RuntimeException('Observation missing value or period');
                     }
                     if ($row['kind'] === 'fx' && ($row['value'] <= 0 || $row['value'] > 100000 || $row['period'] > now('Asia/Manila')->toDateString())) {
@@ -94,6 +94,10 @@ class RefreshMoney extends Command
                 }
                 foreach (array_chunk(array_values($records), 100) as $rows) {
                     DB::table('money_records')->upsert($rows, ['fingerprint'], ['kind', 'record_key', 'period', 'title', 'source_url', 'source_name', 'payload', 'checked_at']);
+                }
+                // Keep a bounded quote history; provider outages leave the last published quotes intact.
+                if (collect($records)->contains(fn ($row) => $row['kind'] === 'crypto')) {
+                    DB::table('money_records')->where('kind', 'crypto')->where('checked_at', '<', now()->subDays(7))->delete();
                 }
             });
             $issues = collect($data['checks'])->where('status', '!=', 'ok')->count();

@@ -1,7 +1,7 @@
 name: Verify application and deployment
 on:
   push:
-    branches: [main, codex/neon-render-deploy]
+    branches: [main, codex/neon-render-deploy, codex/crawl4ai-actions, codex/verified-sources-crypto]
   pull_request:
     branches: [main]
   workflow_dispatch:

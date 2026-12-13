@@ -23,6 +23,9 @@ class MoneyData
             $item['checked_date'] = Carbon::parse($row->checked_at, 'UTC')->timezone('Asia/Manila')->toDateString();
             $item['source_status'] = $source?->status ?? 'unknown';
             $item['stale'] = Carbon::parse($row->checked_at, 'UTC')->lt(now()->subDays($row->kind === 'fx' ? 2 : 8));
+            if ($row->kind === 'crypto') {
+                $item['stale'] = Carbon::parse($item['provider_updated_at'] ?? $row->checked_at, 'UTC')->lt(now()->subHours(2));
+            }
             if ($row->kind === 'news') {
                 $host = parse_url($row->source_url, PHP_URL_HOST);
                 $publisher = $publishers->first(fn ($publisher) => in_array($host, $publisher['hosts'], true));
@@ -36,6 +39,8 @@ class MoneyData
         return [
             'brand' => 'PesoLens', 'fx' => $all->where('kind', 'fx')->where('period', $fxDate)->sortBy('key')->values(),
             'fx_date' => $fxDate, 'economy' => $all->where('kind', 'economy')->unique('key')->values(),
+            'crypto' => $all->where('kind', 'crypto')->unique('key')->sortBy('rank')->values(),
+            'crypto_news' => $all->where('kind', 'news')->where('category', 'crypto')->unique('key')->take(30)->values(),
             'fx_stale' => $fxDate ? Carbon::parse($fxDate, 'Asia/Manila')->lt(now('Asia/Manila')->startOfDay()->subDays(4)) : true,
             'economy_history' => $all->where('kind', 'economy')->values(),
             'budgets' => $all->where('kind', 'budget')->values(),
@@ -49,7 +54,7 @@ class MoneyData
             'news' => $all->where('kind', 'news')->reject(fn ($item) => preg_match('/rice terraces.*cultural|cultural.*rice terraces/i', $item['title']))->unique('key')->take(500)->values(),
             'publishers' => $publishers,
             'documents' => $all->where('kind', 'document')->values(), 'sources' => $sources,
-            'schedule' => ['weekly' => 'Tuesday 08:00 Asia/Manila', 'fx' => 'Weekdays 10:30 Asia/Manila', 'news' => 'Daily 08:15 Asia/Manila', 'institution_images' => 'Tuesday 08:20 Asia/Manila; seven-day per-site cache; at most 40 sites per run', 'financial_source_requests_on_page_load' => false, 'llm_requests_on_page_load' => false, 'location_requests_on_page_load' => 'Automatic unless disabled; browser permission applies', 'remote_logos' => false],
+            'schedule' => ['weekly' => 'Tuesday 08:00 Asia/Manila', 'fx' => 'Weekdays 10:30 Asia/Manila', 'news' => 'Daily 08:15 Asia/Manila', 'crypto' => 'Hourly at minute 45; Actions may be delayed; stale after two hours', 'institution_images' => 'Tuesday 08:20 Asia/Manila; seven-day per-site cache; at most 40 sites per run', 'financial_source_requests_on_page_load' => false, 'llm_requests_on_page_load' => false, 'location_requests_on_page_load' => 'Automatic unless disabled; browser permission applies', 'remote_logos' => false],
         ];
     }
 }

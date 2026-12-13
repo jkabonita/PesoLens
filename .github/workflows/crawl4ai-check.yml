@@ -1,0 +1,37 @@
+name: Verify Crawl4AI cloud integration
+on:
+  workflow_dispatch:
+  push:
+    branches: [codex/crawl4ai-actions]
+    paths:
+      - '.github/workflows/crawl4ai-check.yml'
+      - 'services/ingestion/**'
+      - 'scripts/smoke_crawl4ai.py'
+permissions:
+  contents: read
+concurrency:
+  group: crawl4ai-check
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: services/ingestion/requirements.lock
+      - run: pip install -r services/ingestion/requirements.lock
+      - name: Test source retrieval and parsers offline
+        run: python -m pytest services/ingestion -q
+      - name: Verify a real publisher through Crawl4AI without publishing data
+        env:
+          CRAWL4AI_ENABLED: 'true'
+          CRAWL4AI_API_KEY: ${{ secrets.CRAWL4AI_API_KEY }}
+          CRAWL4AI_MAX_REQUESTS: '1'
+          CRAWL4AI_TIMEOUT: '45'
+        run: |
+          test -n "$CRAWL4AI_API_KEY"
+          python scripts/smoke_crawl4ai.py >> "$GITHUB_STEP_SUMMARY"
