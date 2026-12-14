@@ -59,7 +59,7 @@ class MoneyTest extends TestCase
     public function test_money_home_renders_without_seed_data_or_external_requests(): void
     {
         Http::preventStrayRequests();
-        $this->get('/')->assertOk()->assertSee('PesoLens')->assertSee('A clearer picture.');
+        $this->get('/')->assertOk()->assertSee('PesoLens')->assertSee('Philippine money overview');
         foreach (['economy', 'exchange', 'budgets', 'banks', 'fuel', 'news', 'crypto', 'taxes', 'location', 'sources'] as $path) {
             $this->get('/'.$path)->assertOk();
         }

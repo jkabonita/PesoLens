@@ -1,6 +1,8 @@
 """Bounded official-source ingestion with persistent seven-day HTTP cache."""
 from __future__ import annotations
 import argparse, hashlib, io, json, re, time
+from concurrent.futures import ThreadPoolExecutor
+from tempfile import NamedTemporaryFile
 from contextlib import closing
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -68,6 +70,26 @@ def parse_fx(content):
  if not {'USD','EUR','JPY','SGD'}<={r['key'] for r in result}:raise ValueError('Core currencies missing')
  return result
 
+def atomic_write(path, data):
+ with NamedTemporaryFile(dir=path.parent, delete=False) as tmp:
+  temp=Path(tmp.name)
+  try:
+   tmp.write(data)
+  except Exception:
+   tmp.close();temp.unlink(missing_ok=True);raise
+ try:temp.replace(path)
+ finally:temp.unlink(missing_ok=True)
+
+
+def cache_info(meta,body):
+ try:
+  old=json.loads(meta.read_text(encoding='utf-8'))
+  if old['status']!='failed' and not body.is_file():return {}
+  datetime.fromisoformat(old['checked_at'])
+  return old
+ except (OSError,ValueError,KeyError,TypeError):return {}
+
+
 class Fetcher:
  def __init__(self,directory,default_ttl=None):
   self.directory=directory;directory.mkdir(parents=True,exist_ok=True);self.checks=[]
@@ -77,6 +99,22 @@ class Fetcher:
   self.client=httpx.Client(timeout=15,follow_redirects=False,transport=httpx.HTTPTransport(retries=2),headers={'User-Agent':'PesoLensBot/1.0 (+public-civic-tracker; bounded cached requests)'})
   self._coingecko_requested_at=None;self._coingecko_rate_limited=False
   self.default_ttl=default_ttl
+ def prefetch_feeds(self,feeds):
+  # Only independent feed hosts run concurrently. Rendered pages and metered fallbacks stay serial.
+  seen=set();work=[]
+  for name,url,_ in feeds:
+   host=urlparse(url).hostname
+   if host in seen or html_source(url) or host not in HOSTS:continue
+   seen.add(host);work.append((name,url))
+  def prime(job):
+   name,url=job
+   try:self.get(name+' headlines',url,True,ttl_seconds=9000)
+   except Exception:
+    # get records the failure. The normal pass still owns alternate and parser decisions.
+    return
+  if len(work)>1:
+   with ThreadPoolExecutor(max_workers=4) as pool:
+    list(pool.map(prime,work))
  def pace_market_api(self,url):
   if urlparse(url).hostname!='api.coingecko.com':return
   if self._coingecko_rate_limited:raise ValueError('CoinGecko rate limit reached; remaining live requests deferred')
@@ -95,7 +133,7 @@ class Fetcher:
    else:
     if current['status']=='failed':raise ValueError('Source already failed in this run')
     return body.read_bytes()
-  old=json.loads(meta.read_text()) if meta.exists() else {};ttl=ttl_seconds or self.default_ttl or (86400 if daily else 604800)
+  old=cache_info(meta,body);ttl=ttl_seconds or self.default_ttl or (86400 if daily else 604800)
   cache_ttl=ttl
   cadence='weekly' if ttl>86400 else ('daily' if ttl>=72000 else 'hourly')
   # A transient public-API rate limit must not suppress recovery for the full data cache interval.
@@ -139,7 +177,9 @@ class Fetcher:
       destination=target
      else:raise ValueError('Too many publisher redirects')
      with closing(response) as r:
-      if r.status_code==304 and body.exists():content=body.read_bytes()
+      if r.status_code==304:
+       content=body.read_bytes()
+       if hashlib.sha256(content).hexdigest()!=old.get('sha256'):raise ValueError('Cached source digest mismatch')
       else:
        r.raise_for_status();chunks=[];size=0
        for chunk in r.iter_bytes():
@@ -147,25 +187,26 @@ class Fetcher:
         if size>12_000_000:raise ValueError('Source response size exceeded')
         chunks.append(chunk)
        content=b''.join(chunks)
-      row.update(status='ok',transport='http',final_url=destination,etag=r.headers.get('etag') or old.get('etag'),last_modified=r.headers.get('last-modified') or old.get('last_modified'))
+      row.update(status='ok',transport='http',final_url=destination,etag=r.headers.get('etag',old.get('etag') if r.status_code==304 else None),last_modified=r.headers.get('last-modified',old.get('last_modified') if r.status_code==304 else None))
      if self.crawler.enabled and html_source(url) and needs_rendering(content):content=cloud_page()
     except (httpx.HTTPStatusError,httpx.TransportError) as error:
      if not self.crawler.enabled or not html_source(url) or (isinstance(error,httpx.HTTPStatusError) and error.response.status_code not in {403,408,429,500,502,503,504}):raise
      content=cloud_page()
    row.update(sha256=hashlib.sha256(content).hexdigest())
-   row['changed']=old.get('sha256')!=row['sha256'];body.write_bytes(content)
+   row['changed']=old.get('sha256')!=row['sha256']
+   if row['changed']:atomic_write(body,content)
   except Exception as e:
    if urlparse(url).hostname=='api.coingecko.com' and ((isinstance(e,httpx.HTTPStatusError) and e.response.status_code==429) or self._coingecko_rate_limited):
     self._coingecko_rate_limited=True
     row.update(status_code=429,next_check_at=(checked+timedelta(seconds=min(ttl,120))).isoformat())
-   row.update(status='failed',message=type(e).__name__+': '+str(e).split('\n')[0][:170]);meta.write_text(json.dumps(row),encoding='utf-8');self.checks.append(row);raise
-  meta.write_text(json.dumps(row),encoding='utf-8');self.checks.append(row);return content
+   row.update(status='failed',message=type(e).__name__+': '+str(e).split('\n')[0][:170]);atomic_write(meta,json.dumps(row).encode());self.checks.append(row);raise
+  atomic_write(meta,json.dumps(row).encode());self.checks.append(row);return content
  def invalid(self,name,error):
   for row in reversed(self.checks):
    if row['name']==name and row['status']=='ok':
     row.update(status='review',message='Parser needs review: '+str(error)[:180])
     if row.get('transport')=='crawl4ai':row['crawl4ai_retry_at']=(NOW()+timedelta(hours=12)).isoformat()
-    (self.directory/(hashlib.sha256(row['url'].encode()).hexdigest()+'.json')).write_text(json.dumps(row),encoding='utf-8');break
+    atomic_write(self.directory/(hashlib.sha256(row['url'].encode()).hexdigest()+'.json'),json.dumps(row).encode());break
 
 def parse_gotyme_transfer(content):
  t=text(content);m=re.search(r'(\d+) FREE InstaPay transfers.*?monthly.*?(?:₱|PHP|P)\s*(\d+(?:\.\d+)?) per transfer',t,re.I)
@@ -259,7 +300,7 @@ def parse_budget(content,year,stage):
  return result
 
 def run(output,cache,mode):
- f=Fetcher(cache/'context' if mode=='context' else cache,default_ttl=79200 if mode=='daily' else None);records=[];output.parent.mkdir(parents=True,exist_ok=True)
+ f=Fetcher(cache/'context' if mode=='context' else cache,default_ttl=79200 if mode in ('daily','fx') else None);records=[];output.parent.mkdir(parents=True,exist_ok=True)
  def ingest(name,url,kind,parser,daily=False):
   try:
    content=f.get(name,url,daily)

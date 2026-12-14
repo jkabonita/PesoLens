@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\DB;
 
 class MoneyData
 {
-    public function payload(): array
+    public function payload(?string $topic = null): array
     {
         $publishers = collect(json_decode(file_get_contents(base_path('../../services/ingestion/news_sources.json')), true));
         $sources = DB::table('money_sources')->orderBy('cadence')->orderBy('name')->get()->map(function ($source) {
@@ -17,24 +17,55 @@ class MoneyData
             return $source;
         });
         $byName = $sources->keyBy('name');
-        $all = DB::table('money_records')->orderByDesc('period')->orderByDesc('id')->get()->map(function ($row) use ($byName, $publishers) {
+        $hosts = [];
+        foreach ($publishers as $publisher) {
+            foreach ($publisher['hosts'] as $host) {
+                $hosts[$host] ??= $publisher['name'];
+            }
+        }
+        // The API and exports retain all series. Pages only fetch the datasets they display.
+        $kinds = match ($topic) {
+            'overview' => ['budget', 'economy', 'fx'],
+            'exchange' => ['fx'],
+            'economy' => ['economy'],
+            'budgets' => ['budget', 'document'],
+            'banks' => ['bank_fee', 'institution', 'bank_transfer', 'bank_savings'],
+            'fuel' => ['fuel', 'fuel_news'],
+            'crypto' => ['crypto', 'crypto_history'],
+            default => [],
+        };
+        $query = DB::table('money_records')->select(['source_name', 'kind', 'payload', 'checked_at', 'source_url']);
+        if ($topic !== null) {
+            $query->whereIn('kind', match ($topic) {
+                'source-health' => [], 'overview' => $kinds, default => [...$kinds, 'source_context'],
+            });
+            if ($topic !== 'source-health') {
+                $headlines = DB::table('money_records')->where('kind', 'news')->orderByDesc('period')->orderByDesc('id')
+                    ->select('id')->limit($topic === 'overview' ? 40 : 550);
+                $query->orWhereIn('id', $headlines);
+            }
+        }
+        $now = now('UTC');
+        $all = $query->orderByDesc('period')->orderByDesc('id')->get()->map(function ($row) use ($byName, $hosts, $now) {
             $item = json_decode($row->payload, true);
             $source = $byName->get($row->source_name);
-            $item['checked_at'] = Carbon::parse($row->checked_at, 'UTC')->toIso8601String();
-            $item['checked_date'] = Carbon::parse($row->checked_at, 'UTC')->timezone('Asia/Manila')->toDateString();
+            $checked = Carbon::parse($row->checked_at, 'UTC');
+            $item['checked_at'] = $checked->toIso8601String();
+            $item['checked_date'] = $checked->timezone('Asia/Manila')->toDateString();
             $item['source_status'] = $source?->status ?? 'unknown';
-            $item['stale'] = Carbon::parse($row->checked_at, 'UTC')->lt(now()->subDays($row->kind === 'fx' ? 2 : 8));
-            if (in_array($row->kind, ['crypto', 'crypto_history'])) {
-                $item['stale'] = Carbon::parse($item['provider_updated_at'] ?? $row->checked_at, 'UTC')->lt(now()->subHours(2));
-            }
-            if ($row->kind === 'source_context') {
-                $item['stale'] = Carbon::parse($row->checked_at, 'UTC')->lt(now()->subHours(48)) || ($source && $source->status !== 'ok');
-            }
+            $hours = match ($row->kind) {
+                'crypto','crypto_history' => 2,
+                'news' => 6,
+                'source_context','fx' => 48,
+                default => 192,
+            };
+            $timestamp = in_array($row->kind, ['crypto', 'crypto_history']) && isset($item['provider_updated_at'])
+                ? Carbon::parse($item['provider_updated_at'])->timestamp : $checked->timestamp;
+            $item['stale'] = $now->timestamp - $timestamp > $hours * 3600
+                || ($row->kind === 'source_context' && $source && $source->status !== 'ok');
             if ($row->kind === 'news') {
-                $item['stale'] = Carbon::parse($row->checked_at, 'UTC')->lt(now()->subHours(6));
                 $host = parse_url($row->source_url, PHP_URL_HOST);
-                $publisher = $publishers->first(fn ($publisher) => in_array($host, $publisher['hosts'], true));
-                $item['publisher'] = $publisher['name'] ?? $item['publisher'] ?? preg_replace('/ (headlines|feed)$/', '', $row->source_name);
+                $item['publisher'] = $hosts[$host] ?? $item['publisher'] ?? preg_replace('/ (headlines|feed)$/', '', $row->source_name);
             }
 
             return $item;
@@ -71,7 +102,7 @@ class MoneyData
                 'crypto' => 'Hourly at minute 45. Stale after two hours.',
                 'institution_images' => config('sahodcheck.hosted_refresh') ? 'Bundled with each release' : 'Tuesday 08:20 Asia/Manila',
                 'financial_source_requests_on_page_load' => false, 'llm_requests_on_page_load' => false,
-                'location_requests_on_page_load' => 'Automatic unless disabled. Browser permission applies.', 'remote_logos' => false,
+                'location_requests_on_page_load' => 'Only after opting in. Browser permission applies.', 'remote_logos' => false,
             ],
         ];
     }

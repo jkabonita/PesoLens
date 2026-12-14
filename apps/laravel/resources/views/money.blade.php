@@ -1,15 +1,62 @@
 @extends('layouts.portal')
 @section('content')
 @php
-    $latestCheck=$sources->max('checked_at');
-    $verifiedSources=$sources->where('status','ok')->count();
-    $freeTransfers=$bank_fees->filter(fn($bank)=>($bank['instapay_personal']??null)==='FREE')->count();
+    $lastCheck=$sources->max('checked_at');
+    $monthly=$economy_history->whereIn('key',['inflation','unemployment','international-reserves'])->groupBy('key')
+        ->map(fn($rows)=>$rows->unique('period')->take(36)->reverse()->values()->map(fn($record)=>\Illuminate\Support\Arr::only($record,['period','value'])));
+    $year=$enacted['fiscal_year']??null;
 @endphp
-<div class="overview-heading"><div><span class="eyebrow">YOUR PHILIPPINE MONEY DASHBOARD</span><h1>Your money.<br><span>A clearer picture.</span></h1><p>From your first paycheck to your next big decision.<br class="desktop-break"> Understand what you earn, spend, and keep.</p></div><a class="freshness-link" href="/sources"><span class="status-dot"></span><span>Sources checked<br><strong>{{ $latestCheck ? \Carbon\Carbon::parse($latestCheck)->timezone('Asia/Manila')->format('M j, Y · g:i A').' PHT' : 'Awaiting first refresh' }}</strong></span>@include('partials.icon',['name'=>'arrow'])</a></div>
-<section class="overview-feature" aria-label="Explore your take-home pay"><div class="feature-copy"><span class="feature-kicker">A LITTLE CLARITY GOES A LONG WAY</span><h2>You work for your money.<br>Make sense of it.</h2><p>See how much of your salary reaches your pocket, then find the fees and everyday costs that make a difference.</p><div class="feature-actions"><a href="/taxes" class="button primary">Calculate my take-home pay @include('partials.icon',['name'=>'arrow'])</a><a href="/wages#calculator">Explore wages by region ↗</a></div><span class="feature-footnote">Clear assumptions. Original sources. No sign-up.</span></div><div class="paycheck-preview"><div class="paycheck-top"><span>@include('partials.icon',['name'=>'wallet']) YOUR PAYCHECK, DECODED</span><span class="preview-badge">EXAMPLE</span></div><span class="paycheck-label">Monthly take-home pay</span><strong>₱26,542<span>.45</span></strong><div class="paycheck-track" aria-hidden="true"><span></span><span></span><span></span><span></span></div><div class="paycheck-legend"><span><i></i>Take-home</span><span><i></i>Contributions & tax</span></div><div class="paycheck-detail"><span>Gross monthly salary</span><strong>₱30,000.00</strong></div><div class="paycheck-detail"><span>Contributions & withholding</span><strong>₱3,457.55</strong></div><a href="/taxes">Make it your own @include('partials.icon',['name'=>'arrow'])</a><small>Regular employee · ₱30,000 basic pay · standard assumptions</small></div></section>
-<section class="snapshot-grid" aria-label="At a glance"><a href="/exchange" class="snapshot-card"><div><span class="snapshot-icon">@include('partials.icon',['name'=>'exchange'])</span><span>US dollar to peso</span><span class="card-arrow">↗</span></div><strong>{{ $usd?'₱'.number_format($usd['value'],4):'Unavailable' }}</strong><small>BSP reference · {{ $fx_date??'No bulletin loaded' }}</small></a><a href="/banks#transfer-fees" class="snapshot-card"><div><span class="snapshot-icon amber">@include('partials.icon',['name'=>'bank'])</span><span>Compare bank fees</span><span class="card-arrow">↗</span></div><strong>{{ $bank_fees->count() }}<span> institutions</span></strong><small>{{ $freeTransfers }} disclose free personal InstaPay · conditions apply</small></a><a href="/wages" class="snapshot-card"><div><span class="snapshot-icon purple">@include('partials.icon',['name'=>'pin'])</span><span>A local perspective</span><span class="card-arrow">↗</span></div><strong>18<span> regions</span></strong><small>Wages, food thresholds & living-cost scenarios</small></a></section>
-<section class="money-section start-section"><div class="money-heading"><div><span class="eyebrow">START WITH WHAT MATTERS TO YOU</span><h2>A better next money move.</h2><p>Practical tools. The context to use them well.</p></div><span class="section-count">01 — EXPLORE</span></div><div class="decision-grid">@foreach([['wages','wallet','Understand my wage','Compare regional wages with household needs.','Regional explorer','mint'],['banks','bank','Spend less on fees','Compare transfers, savings terms and bank disclosures.','Bank comparison','peach'],['exchange','exchange','Make a conversion','Use the dated BSP reference rate across currencies.','Currency converter','lavender'],['taxes','calculator','Know my take-home','Break down withholding tax and employee contributions.','Salary calculator','blue']] as [$path,$icon,$title,$description,$label,$tone])<a class="decision-card {{ $tone }}" href="/{{ $path }}"><span class="decision-icon">@include('partials.icon',['name'=>$icon])</span><span class="decision-arrow">↗</span><h3>{{ $title }}</h3><p>{{ $description }}</p><span class="decision-label">{{ $label }} @include('partials.icon',['name'=>'arrow'])</span></a>@endforeach</div></section>
-<div class="overview-columns"><section class="money-section economy-overview"><div class="money-heading"><div><span class="eyebrow">THE BIGGER PICTURE</span><h2>Beyond your wallet.</h2></div><a href="/economy" class="text-link">All indicators ↗</a></div><div class="indicator-list">@forelse($economy->take(3) as $item)<a class="indicator-row" href="/economy"><span class="indicator-symbol">@include('partials.icon',['name'=>'chart'])</span><div><strong>{{ $item['title'] }}</strong><small>{{ $item['period'] }} · {{ $item['source_name'] }}</small></div><span class="indicator-value">{{ number_format($item['value'],1) }}<small>{{ str_starts_with($item['unit'],'%')?'%':' USD m' }}</small></span><span>↗</span></a>@empty<p class="empty">Indicators appear after the first source refresh.</p>@endforelse</div><div class="context-links"><a href="/budgets">@include('partials.icon',['name'=>'layers'])Follow the public budget ↗</a><a href="/fuel">@include('partials.icon',['name'=>'fuel'])Check fuel announcements ↗</a></div></section><section class="trust-overview"><span class="trust-icon">@include('partials.icon',['name'=>'shield'])</span><span class="eyebrow">CONFIDENCE COMES FROM CONTEXT</span><h2>Every number has<br>a paper trail.</h2><p>Open the original source. Check the date. See the assumptions. When a source is unavailable, we say so.</p><div class="trust-counts"><span><strong>{{ $verifiedSources }}</strong> verified connections</span><span><strong>{{ $publishers->count() }}</strong> news publishers</span></div><a href="/sources">Explore sources & freshness @include('partials.icon',['name'=>'arrow'])</a></section></div>
-<section class="money-section headlines-overview"><div class="money-heading"><div><span class="eyebrow">WORTH A CLOSER LOOK</span><h2>The money conversation.</h2><p>Headlines from original publishers. Read the reporting at its source.</p></div><a class="button" href="/news">Browse headlines @include('partials.icon',['name'=>'arrow'])</a></div><div class="news-grid">@foreach($news->unique('publisher')->take(6) as $story)@include('money.news-card')@endforeach</div></section>
-<div class="source-signature"><span>CONNECTED TO PUBLIC SOURCES</span><a href="https://www.bsp.gov.ph/" target="_blank" rel="noopener">BSP</a><a href="https://openstat.psa.gov.ph/" target="_blank" rel="noopener">PSA</a><a href="https://nwpc.dole.gov.ph/" target="_blank" rel="noopener">NWPC</a><a href="https://www.dbm.gov.ph/" target="_blank" rel="noopener">DBM</a><a href="https://doe.gov.ph/" target="_blank" rel="noopener">DOE</a><a href="/sources">View the full library ↗</a></div>
+<div class="overview-title">
+    <h1>Philippine money overview</h1>
+    <a href="/sources">@include('partials.icon',['name'=>'shield']) {{ $lastCheck ? 'Latest source check '.\Carbon\Carbon::parse($lastCheck)->timezone('Asia/Manila')->format('M j, Y · g:i A').' PHT' : 'Source checks' }}</a>
+</div>
+<section class="civic-cover" aria-labelledby="national-budget">
+    @include('partials.landscape')
+    <div>
+        <div class="cover-line"><h2 id="national-budget">National budget {{ $year }}</h2>@if($enacted)<span>Enacted</span>@endif</div>
+        <strong>{{ $enacted ? '₱'.number_format($enacted['value']/1e12,3) : 'Pending' }} @if($enacted)<small>trillion</small>@endif</strong>
+        <p>See how the Philippines allocates public funds across education, health and other priorities.</p>
+        <div class="cover-actions"><a href="/budgets">Explore budget @include('partials.icon',['name'=>'arrow'])</a>
+        @if($enacted)<a href="{{ $enacted['source_url'] }}" target="_blank" rel="noopener">DBM source @include('partials.icon',['name'=>'up-right'])</a>@endif</div>
+    </div>
+</section>
+<section class="pulse" aria-label="Economic indicators">
+    @foreach([['inflation','Inflation rate','chart','economy','PSA via BSP',1],['USD','US dollar to peso','exchange','exchange','BSP',4],['unemployment','Unemployment','briefcase','economy','PSA via BSP',2],['gdp-growth','Real GDP growth','layers','economy','PSA via BSP',1]] as [$key,$label,$icon,$path,$provider,$precision])
+    @php
+        $row=$key==='USD'?$usd:$economy->firstWhere('key',$key);
+        $period = $row['period']??'';
+        $period = preg_match('/^\d{4}-\d\d-\d\d$/',$period) ? \Carbon\Carbon::parse($period)->format($key==='USD'?'M j, Y':'M Y') : str_replace('-Q1-Q3',' Q1–Q3',$period);
+    @endphp
+    <a class="pulse-item" href="/{{ $path }}">
+        <span><i>@include('partials.icon',['name'=>$icon])</i>{{ $label }}@include('partials.icon',['name'=>'up-right'])</span>
+        <strong>{{ $row ? ($key==='USD'?'₱':'').number_format($row['value'],$precision).($key==='USD'?'':'%') : 'Unavailable' }}</strong>
+        <small>{{ $period ? $provider.' · '.$period : 'Awaiting data' }}</small>
+    </a>
+    @endforeach
+</section>
+<div class="data-grid">
+    <section class="data-panel">
+        <div class="data-heading"><h2>Budget by sector</h2><a href="/budgets">View all @include('partials.icon',['name'=>'arrow'])</a></div>
+        <p>Top priorities in the {{ $year }} enacted budget</p>
+        @include('partials.allocations',['rows'=>$sectors->take(5)])
+    </section>
+    <section class="data-panel" id="trends" aria-label="Monthly economic trends">
+        <div class="data-heading"><h2>Economic trends</h2><div class="ranges" role="group" aria-label="Chart period">@foreach([6=>'6M',12=>'1Y',36=>'3Y'] as $length=>$label)<button type="button" data-range="{{ $length }}" aria-pressed="{{ $length===12?'true':'false' }}">{{ $label }}</button>@endforeach</div></div>
+        @if($monthly->isNotEmpty())
+        <select id="trend-series" aria-label="Select indicator">@foreach(['inflation'=>'Headline inflation','unemployment'=>'Unemployment rate','international-reserves'=>'International reserves'] as $key=>$name)@if(isset($monthly[$key]))<option value="{{ $key }}">{{ $name }}</option>@endif @endforeach</select>
+        <div class="chart-value" aria-live="polite"><strong id="point-value"></strong><span id="point-date"></span></div>
+        <svg id="trend-chart" role="img" aria-label="Historical observations" height="158" width="100%"></svg>
+        <input type="range" id="trend-index" min="0" value="0" max="0" aria-label="Inspect month on chart">
+        <script type="application/json" id="series-data">@json($monthly)</script>
+        @else<p>Monthly indicators will appear after a successful update.</p>@endif
+        <a class="chart-source" href="/economy">BSP & PSA · See series and sources @include('partials.icon',['name'=>'up-right'])</a>
+    </section>
+</div>
+<section class="tool-shelf"><h2>Everyday tools</h2><div>
+    @foreach([['taxes','calculator','Take-home pay','Estimate your monthly pay after deductions.'],['wages','wallet','Regional wages','Compare daily wages and household costs.'],['banks','card','Bank fees','Compare InstaPay and PESONet fees.'],['exchange','exchange','Currency converter','Convert using BSP reference rates.']] as [$path,$icon,$title,$copy])
+    <a href="/{{ $path }}">@include('partials.icon',['name'=>$icon])<h3>{{ $title }}</h3><p>{{ $copy }}</p></a>
+    @endforeach
+</div></section>
+<section class="latest-stories"><div class="data-heading"><h2>Money headlines</h2><a href="/news">All headlines @include('partials.icon',['name'=>'arrow'])</a></div>
+<div class="news-grid">@forelse($news->unique('publisher')->take(3) as $story)@include('money.news-card')@empty<p>Waiting for publisher reports.</p>@endforelse</div></section>
 @endsection

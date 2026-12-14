@@ -1,5 +1,5 @@
 <section class="money-section"><span class="eyebrow">FROM GROSS PAY TO TAKE-HOME</span><h1 class="page-title">Know where<br><em>your sahod goes.</em></h1><p class="page-lead">A monthly private-sector employee estimate using BIR TRAIN tables and employee SSS, PhilHealth and Pag-IBIG contributions. See each step, each source and each assumption.</p>
-<p class="data-warning">Pag-IBIG's source currently presents a browser challenge. Its reviewed contribution assumptions are displayed below. Verify eligibility and current rules with payroll.</p>
+<p class="data-warning">This estimate uses the Pag-IBIG assumptions below. Confirm your contribution with payroll.</p>
 @php($taxChecks = $sources->filter(fn($s)=>preg_match('/BIR withholding|SSS contribution|PhilHealth premium|Pag-IBIG contribution/',$s->name)))
 @foreach($taxChecks as $check)
 @if($check->status!=='ok' || \Carbon\Carbon::parse($check->checked_at)->lt(now()->subDays(8)))<p class="data-warning">{{ $check->name }}: {{ $check->status==='review'?'source needs legal review':($check->status==='failed'?'source unavailable':'source check is older than eight days') }}. The calculator retains its displayed rule version. <a href="/sources">See source checks ↗</a></p>@endif

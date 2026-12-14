@@ -207,7 +207,7 @@ Separate gross/basic salary, SSS/fund bases, eligible exemptions, union dues, vo
 
 ## Automatic location and privacy
 
-Pages invoke browser GPS automatically unless the local preference is off. The browser owns permission decisions; a website cannot force a fresh prompt after saved allow/deny. GPS failure/denial falls back to IPWhois. Round device coordinates to two decimals before the existing Nominatim endpoint. These external services receive IP/coarse location as disclosed on /location.
+Pages invoke browser GPS only after the user opts in on /location. The browser owns permission decisions; a website cannot force a fresh prompt after saved allow/deny. GPS failure/denial falls back to IPWhois. Round device coordinates to two decimals before the existing Nominatim endpoint. These external services receive IP/coarse location as disclosed on /location.
 
 No offline IP database or exact PSGC polygon lookup is falsely claimed. Centroids/bounding boxes cannot establish an exact municipality. Explicit aliases map provider place names to regions; NIR province overrides handle older labels. Overseas/uncertain results require manual choice. Remember region/preferences and coarse session cache; never raw IP or precise coordinates. Manual workplace selection takes precedence. Turning location off ignores pending results.
 

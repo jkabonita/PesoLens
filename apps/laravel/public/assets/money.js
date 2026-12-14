@@ -41,12 +41,17 @@
     function chooseRegion(value, remember = true) {
         if (!value) return;
         if (region && ![...region.options].some(option => option.value === value)) return;
+        if (!/^[A-Z-]{1,6}$/.test(value)) return;
         if (region) region.value = value;
+        document.querySelectorAll('[data-location-pill]').forEach(pill => { pill.textContent = 'Region · ' + value; });
         if (link) link.href = '/wages?region=' + encodeURIComponent(value) + '#calculator';
         if (remember) { try { localStorage.setItem('pesolens-region', value); } catch (_) {} }
     }
     region?.addEventListener('change', () => { chooseRegion(region.value); try { localStorage.setItem('pesolens-region-manual', 'true'); } catch (_) {} if (status) status.textContent = 'Workplace region selected manually. Automatic location will not replace it.'; });
     try { if (!new URLSearchParams(location.search).has('region')) chooseRegion(localStorage.getItem('pesolens-region'), false); } catch (_) {}
+    if (location.pathname === '/wages' && !location.search && region?.value && !region.selectedOptions[0].defaultSelected && [...region.options].some(option => option.defaultSelected)) {
+        location.replace('/wages?region=' + encodeURIComponent(region.value) + location.hash);
+    }
     async function post(url, body) {
         const response = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(body), signal: AbortSignal.timeout(15000) });
         const result = await response.json();
@@ -58,7 +63,7 @@
         let manual = false;
         try { manual = localStorage.getItem('pesolens-region-manual') === 'true'; } catch (_) {}
         if (result.region && !manual) chooseRegion(result.region);
-        document.querySelectorAll('[data-location-pill]').forEach(pill => { pill.textContent = result.region_name ? '⌖ ' + (result.city || result.region_name) : '⌖ Choose region'; pill.title = (result.city || '') + ' · ' + (result.region_name || 'Region unavailable') + ' · ' + provider; });
+        if (!manual) document.querySelectorAll('[data-location-pill]').forEach(pill => { pill.textContent = result.region_name ? (result.city || result.region_name) : 'Choose region'; pill.title = (result.city || '') + ' · ' + (result.region_name || 'Region unavailable') + ' · ' + provider; });
         if (result.region && location.pathname === '/wages' && !new URLSearchParams(location.search).has('region')) {
             const next = new URL(location.href); next.searchParams.set('region', (manual && region?.value) || result.region); location.replace(next.href);
         }
@@ -98,14 +103,14 @@
                     else await ipLocation();
                 }
             } else await ipLocation();
-        } catch (error) { if (locationEnabled) { if (status) status.textContent = (error.name === 'TimeoutError' ? 'Location lookup timed out.' : error.message) + ' You can choose a region manually.'; document.querySelectorAll('[data-location-pill]').forEach(pill => { pill.textContent = '⌖ Choose region'; }); } }
+        } catch (error) { if (locationEnabled) { if (status) status.textContent = (error.name === 'TimeoutError' ? 'Location lookup timed out.' : error.message) + ' You can choose a region manually.'; document.querySelectorAll('[data-location-pill]').forEach(pill => { pill.textContent = 'Choose region'; }); } }
         finally { locating = false; buttons.forEach(button => { button.disabled = false; }); }
     }
     function rememberMode(mode) { try { localStorage.setItem('pesolens-location-mode', mode); } catch (_) {} }
     document.getElementById('detect-device')?.addEventListener('click', () => { rememberMode('device'); locate(true); });
     document.getElementById('detect-ip')?.addEventListener('click', () => { rememberMode('ip'); locate(false); });
     window.pesolensLocate = locate;
-    window.pesolensStopLocation = () => { locationEnabled = false; document.querySelectorAll('[data-location-pill]').forEach(pill => { pill.textContent = '⌖ Location off'; }); };
+    window.pesolensStopLocation = () => { locationEnabled = false; document.querySelectorAll('[data-location-pill]').forEach(pill => { pill.textContent = 'Choose region'; }); };
     document.getElementById('clear-location')?.addEventListener('click', () => {
         try { localStorage.removeItem('pesolens-region'); localStorage.removeItem('pesolens-location-mode'); } catch (_) {}
         try { localStorage.removeItem('pesolens-region-manual'); } catch (_) {}

@@ -269,9 +269,12 @@ def collect_news(fetcher,records):
     fuel_count=0
     # Rotate the first source so restricted publishers share the finite paid fallback budget.
     offset=(int(datetime.now(timezone.utc).timestamp())//10800)%len(FEEDS) if FEEDS else 0
-    for name,url,hosts in FEEDS[offset:]+FEEDS[:offset]:
+    feeds=FEEDS[offset:]+FEEDS[:offset]
+    if hasattr(fetcher,'prefetch_feeds'):fetcher.prefetch_feeds(feeds)
+    registry={source['name']:source for source in NEWS_SOURCES}
+    for name,url,hosts in feeds:
         try:
-            config=next((s for s in NEWS_SOURCES if s['name']==name),{'mode':'feed','business':True})
+            config=registry.get(name,{'mode':'feed','business':True})
             rows,record_source=retrieve_news(fetcher,name,url,hosts,config)
             for row in rows:
                 records.append({**row,'source_name':record_source,'publisher':name})

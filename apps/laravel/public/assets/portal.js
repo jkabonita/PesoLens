@@ -80,11 +80,10 @@
     form?.addEventListener('submit',event => { event.preventDefault(); if (form.reportValidity()) calculate(); });
     calculate();
     const toggle = document.getElementById('auto-location');
-    let enabled = true;
-    try { enabled = localStorage.getItem('pesolens-location-off') !== 'true'; } catch (_) {}
+    let enabled = false;
+    try { enabled = localStorage.getItem('pesolens-location-off') === 'false'; } catch (_) {}
     if (toggle) toggle.checked = enabled;
     if (enabled && window.pesolensLocate) window.pesolensLocate(true);
-    else document.querySelectorAll('[data-location-pill]').forEach(el => { el.textContent = '⌖ Location off'; });
     toggle?.addEventListener('change',() => {
         try { localStorage.setItem('pesolens-location-off',String(!toggle.checked)); } catch (_) {}
         if (toggle.checked) window.pesolensLocate?.(true);

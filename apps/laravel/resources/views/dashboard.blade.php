@@ -1,4 +1,4 @@
-@extends('layouts.portal', ['pageTitle'=>'Wages & living costs · PesoLens', 'bodyClass'=>'wages-page'])
+@extends('layouts.portal', ['pageTitle'=>'Wages & living costs', 'bodyClass'=>'wages-page'])
 @section('content')
 @php
 $selected=$rates->first();$calc=$selected?->calculation;$observedFood=$calc['monthly_food_php']??null;$income=$calc['household_gross_monthly_php']??null;$share=$calc['food_income_share_percent']??null;

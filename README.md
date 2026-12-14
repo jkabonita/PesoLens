@@ -1,6 +1,6 @@
 # PesoLens
 
-**Your sahod. A clearer picture.** A Laravel + Python app for Philippine wages, inflation, budgets, official FX, bank/e-wallet fees, fuel, Philippine news, crypto and take-home pay. Local development uses SQLite; the live Render application uses persistent Neon PostgreSQL.
+**Philippine public funds and everyday money.** A Laravel + Python app for Philippine wages, inflation, budgets, official FX, bank/e-wallet fees, fuel, Philippine news, crypto and take-home pay. Local development uses SQLite; the live Render application uses persistent Neon PostgreSQL.
 
 Live app: https://pesolens-neon-render.onrender.com. See [DEPLOYMENT.md](DEPLOYMENT.md) for hosted setup and verification.
 
@@ -16,6 +16,12 @@ php artisan serve --host=127.0.0.1 --port=8000
 ~~~
 
 Open http://127.0.0.1:8000. Setup imports bundled public snapshots. No Node build or API key is needed to view the app. Existing runtime: Laravel 13/PHP 8.3+, Python 3.13 locally. Set SAHOD_PYTHON on Linux/macOS.
+
+## Overview and public questions
+
+The overview compares DBM priority allocations with the enacted national total, with a separate executive proposal on /budgets. Economic trends use the latest 6, 12 or 36 saved monthly observations. Motion can be paused and location lookup is opt-in.
+
+Ask PesoLens accepts short questions through POST /api/v1/ask with a JSON question field. Try “Health vs education”, “Magkano ang pondo sa edukasyon?” or “USD to PHP”. English and Filipino aliases, years and budget stages narrow the database search. SQL ranks each series before Laravel generates up to four cited answers from structured fields. The endpoint runs without an external text model and does not infer missing figures or actual disbursements. This is a limited public record lookup, not a general financial advisor.
 
 ## Pages
 
