@@ -178,7 +178,7 @@ HTTP uses a descriptive User-Agent, fixed HTTPS allowlist, 15-second timeout, bo
 | Institutions | BSP public Institutions directory | Identity coverage does not establish current fees or savings rates |
 | Products | Official GoTyme, MariBank and OwnBank pages | Retain exact allowance, fee, base/tiered/up-to distinction, eligibility and perks |
 | Fuel | DOE oil-monitor PDFs | Confirmed domestic change/date; old reports visibly marked |
-| News | 32 sources in services/ingestion/news_sources.json and Google News discovery | Limit publication to approved links, attribution, date when available and short descriptions |
+| News | 36 publishers and agencies in services/ingestion/news_sources.json and Google News discovery | Limit publication to approved links, attribution, date when available and short descriptions |
 | Section links | 15 financial, public agency and media pages | Direct HTML, Crawl4AI rendering, then LlamaParse for explicit source links. Flag failures and checks older than 48 hours. |
 | Crypto | Crypto Data Aggregator API and CoinGecko fallback | Preserve provider timestamps and reject incomplete quote sets or invalid histories. See [crawler operations](docs/CRAWLING.md). |
 | Taxes | BIR dataset 192, SSS Circular 2024-006, PhilHealth PA2025-0002, Pag-IBIG Circular 460 | Versioned legal rules and changed-source review flags |

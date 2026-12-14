@@ -76,7 +76,9 @@ class SectionContext
         $items ??= DB::table('money_records')->where('kind', 'news')->orderByDesc('period')->limit(500)->get()
             ->map(fn ($row) => [...json_decode($row->payload, true), 'checked_at' => Carbon::parse($row->checked_at, 'UTC')->toIso8601String(), 'stale' => Carbon::parse($row->checked_at, 'UTC')->lt(now()->subHours(6))]);
 
-        return $items->filter(fn ($item) => preg_match($patterns[$section], $item['title']))
+        return $items->filter(fn ($item) => ($section === 'banks' && in_array($item['category'] ?? '', ['banking', 'loans'], true))
+            || ($section === 'economy' && ($item['category'] ?? '') === 'investments')
+            || preg_match($patterns[$section], $item['title']))
             ->unique('key')->take(6)->values();
     }
 }

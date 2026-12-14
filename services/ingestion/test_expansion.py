@@ -106,3 +106,45 @@ def test_dzrh_listing_keeps_headline_separate_from_printed_date():
     assert row['title']=='Philippine peso hits a record low'
     assert row['publication_precision']=='day'
     assert row['published_at']=='2026-12-10T16:00:00+00:00'
+
+
+@pytest.mark.parametrize('title,topic', [
+    ('Mas mababang interes sa pautang para sa mga miyembro', 'loans'),
+    ('SSS LoanLite now available to members', 'loans'),
+    ('Mortgage lenders revise credit limits', 'loans'),
+    ('PSEi rises on late trading', 'investments'),
+    ('New T-bills and REITs available to investors', 'investments'),
+    ('BTC trading resumes on local exchange', 'crypto'),
+    ('New rules for virtual assets and stablecoins', 'crypto'),
+    ('GCash warns users of online scams', 'banking'),
+    ('Weekend concert attracts record audience', None),
+])
+def test_money_topics_for_general_news(title, topic):
+    row = expansion.headline(title, 'https://thechronicle.com.ph/story/', {'thechronicle.com.ph'})
+    assert (row and row['category']) == topic
+
+
+def test_publisher_crypto_tag_keeps_relevant_news_and_excludes_foreign_links():
+    item = '<item><title>Local exchange adds tokens</title><category>Cryptocurrency</category><link>https://bitpinas.com/story</link></item>'
+    feed = '<rss><channel>' + item + item.replace('bitpinas.com', 'other.example') + '</channel></rss>'
+    rows = expansion.parse_feed(feed, {'bitpinas.com'}, False)
+    assert [r['category'] for r in rows] == ['crypto']
+
+
+def test_businessworld_sections_preserve_manila_time_and_publisher(monkeypatch):
+    name = 'BusinessWorld Stock Market'
+    feed = next(f for f in expansion.FEEDS if f[0] == name)
+    monkeypatch.setattr(expansion, 'FEEDS', [feed])
+    card = '''<div class="cs-entry__content"><h2 class="cs-entry__title">
+        <a href="/stock-market/2026/12/14/story/">Market sentiment improves</a></h2>
+        <div class="cs-meta-date">December 14, 2026 | 6:59 pm</div></div>'''
+    page = card + card + card.replace('/stock-market/', '/sports/') + card.replace('2026', '2099')
+    fetcher = SimpleNamespace(get=lambda *a, **kw: page, invalid=lambda *a: pytest.fail(str(a)))
+    rows = []
+    expansion.collect_news(fetcher, rows)
+    assert len(rows) == 1
+    assert rows[0]['publisher'] == 'BusinessWorld' and rows[0]['source_name'] == name + ' headlines'
+    assert rows[0]['published_at'] == '2026-12-14T10:59:00+00:00'
+    assert rows[0]['category'] == 'investments'
+    with pytest.raises(ValueError):
+        expansion.parse_businessworld(card.replace('December', 'Unknown'), feed[1], feed[2])

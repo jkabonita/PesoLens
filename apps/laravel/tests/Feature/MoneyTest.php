@@ -56,6 +56,24 @@ class MoneyTest extends TestCase
         $this->getJson('/api/v1/money')->assertOk()->assertJsonPath('news.0.publisher', 'GMA News');
     }
 
+    public function test_new_topics_filter_by_publisher_and_surface_on_related_pages(): void
+    {
+        foreach ([
+            ['loans', 'SSS expands LoanLite', 'Social Security System', 'www.sss.gov.ph', 'banks'],
+            ['investments', 'PSEi closes higher', 'BusinessWorld', 'bworldonline.com', 'economy'],
+            ['crypto', 'Local exchange lists USDC', 'Fintech News Philippines', 'fintechnews.ph', 'crypto'],
+        ] as [$category, $title, $publisher, $host, $section]) {
+            $row = ['kind' => 'news', 'key' => $category, 'title' => $title, 'category' => $category,
+                'source_name' => $publisher.' headlines', 'source_url' => 'https://'.$host.'/story/', 'published_at' => '2026-12-14'];
+            DB::table('money_records')->insert(['fingerprint' => hash('sha256', $category), 'kind' => 'news',
+                'record_key' => $category, 'period' => $row['published_at'], 'title' => $title, 'source_url' => $row['source_url'],
+                'source_name' => $row['source_name'], 'payload' => json_encode($row), 'checked_at' => now('UTC')]);
+            $this->get('/news')->assertOk()->assertSee('<option value="'.$category.'">', false)
+                ->assertSee('data-topic="'.$category.'" data-publisher="'.$publisher.'"', false);
+            $this->get('/'.$section)->assertOk()->assertSee($title);
+        }
+    }
+
     public function test_money_home_renders_without_seed_data_or_external_requests(): void
     {
         Http::preventStrayRequests();

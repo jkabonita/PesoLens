@@ -16,7 +16,15 @@ FEES='https://www.bsp.gov.ph/PaymentAndSettlement/Fees.pdf'
 DIRECTORY="https://www.bsp.gov.ph/_api/web/lists/getbytitle('Institutions')/items?$top=5000&$select=Title,Website,InstitutionTypeID3,Modified&$orderby=Title"
 TYPES="https://www.bsp.gov.ph/_api/web/lists/getbytitle('Financial%20Institution')/items?$top=5000"
 NEWS_SOURCES=json.loads(Path(__file__).with_name('news_sources.json').read_text(encoding='utf-8'))
-FEEDS=[(s['name'],s['url'],set(s['hosts'])) for s in NEWS_SOURCES]
+def news_endpoints(sources):
+    for publisher in sources:
+        yield publisher['name'], publisher
+        for section in publisher.get('sections', []):
+            label = publisher['name'] + ' ' + section['name']
+            yield label, {**section, 'hosts': publisher['hosts'], 'publisher': publisher['name']}
+
+ENDPOINTS = dict(news_endpoints(NEWS_SOURCES))
+FEEDS = [(name, config['url'], set(config['hosts'])) for name, config in ENDPOINTS.items()]
 MONEY_TOPICS=re.compile(r'\b(?:econom(?:y|ic)|inflat\w*|bank\w*|budget\w*|appropriat\w*|bicam\w*|tax\w*|BIR|BSP|GDP|peso|dollar|currency|exchange rate|interest rate|wage\w*|salary|salaries|sahod|sweldo|employment|unemployment|job\w*|fuel|gasoline|diesel|kerosene|LPG|oil|energy|power|electric\w*|kuryente|presyo|langis|bilihin|pamasahe|transport fare|rice|food price|savings|deposit\w*|payment\w*|remittance\w*|InstaPay|PESONet|GCash|e-wallet|business\w*|trade|export\w*|import\w*|investment\w*|stock\w*|PSEi|treasury|debt|finance|financial|cost of living|poverty|SSS|PhilHealth|Pag-IBIG)\b',re.I)
 
 def clean(value):return ' '.join(str(value or '').split())
@@ -82,20 +90,30 @@ def canonical_link(link):
     query=urlencode([(k,v) for k,v in parse_qsl(p.query) if not k.lower().startswith('utm_') and k not in {'fbclid','gclid'}])
     return urlunsplit((p.scheme,p.netloc,p.path,query,''))
 
+CRYPTO = re.compile(r'\b(?:crypto(?:currenc(?:y|ies)|assets?|s)?|bitcoin|ethereum|ether|solana|blockchain|stablecoins?|digital assets?|virtual assets?|web3|DeFi|BTC|ETH|USDT|USDC|PDAX|Binance|GCrypto)\b', re.I)
+LOANS = re.compile(r'\b(?:loans?|LoanLite|microloans?|lenders?|lending|borrow(?:ing|ers?)?|mortgages?|credit cards?|credit scores?|microfinance|pautang|utang|pangungutang|pagpapautang|hulugan|BNPL|buy now pay later)\b', re.I)
+INVESTMENTS = re.compile(r'\b(?:invest(?:s|ing|ments?|ors?)?|pamumuhunan|mamumuhunan|PSEi?|stocks?|share (?:prices?|sale|buyback)|shares (?:rise|fall|climb|drop|slide|end|close|gain|rally)|equities|securities|dividends?|IPOs?|REITs?|ETFs?|UITFs?|mutual funds?|MP2|bonds?|treasury (?:bills?|notes?)|T-bills?|forex|trading|traders?|capital markets?)\b', re.I)
+PERSONAL_FINANCE = re.compile(r'\b(?:fintech|insurance|pensions?|savings|ipon|pag-iipon|e-wallets?|digital payments?|financial scams?|online scams?|wealth management)\b', re.I)
+
 def news_topic(title):
-    if re.search(r'crypto|bitcoin|ethereum|blockchain|stablecoin|digital asset',title,re.I):return 'crypto'
-    if re.search(r'fuel|gasoline|diesel|kerosene|\boil\b|LPG|energy|power|electric|kuryente|langis',title,re.I):return 'energy'
+    if CRYPTO.search(title):return 'crypto'
+    if LOANS.search(title):return 'loans'
+    if INVESTMENTS.search(title):return 'investments'
+    if PERSONAL_FINANCE.search(title):return 'banking'
+    if re.search(r'\b(?:fuels?|gasoline|diesel|kerosene|oil|LPG|energy|power|electric\w*|kuryente|langis)\b',title,re.I):return 'energy'
     if re.search(r'budget|appropriat|bicam|public spending',title,re.I):return 'budget'
-    if re.search(r'\btax|\bBIR\b',title,re.I):return 'taxes'
-    if re.search(r'bank|savings|deposit|interest rate|wallet|InstaPay|PESONet|GCash|remittance',title,re.I):return 'banking'
+    if re.search(r'\b(?:tax(?:es|ation|payer\w*|able)?|BIR)\b',title,re.I):return 'taxes'
+    if re.search(r'\b(?:banks?|banking|deposits?|interest rates?|wallets?|InstaPay|PESONet|GCash|remittances?)\b',title,re.I):return 'banking'
     return 'economy'
 
-def headline(title,link,hosts,published=None,business=False):
+def headline(title,link,hosts,published=None,business=False,topic_hint=None):
     title=clean(BeautifulSoup(title,'lxml').get_text(' ',strip=True))
     link=canonical_link(link)
     parsed=urlparse(link)
     if parsed.scheme!='https' or parsed.hostname not in hosts or parsed.username or parsed.password or parsed.port not in {None,443} or not 10<=len(title)<=400:return None
-    if not business and not MONEY_TOPICS.search(title) and news_topic(title)!='crypto':return None
+    category=news_topic(title)
+    if topic_hint=='crypto' or (topic_hint and category=='economy'):category=topic_hint
+    if not business and not MONEY_TOPICS.search(title) and category not in {'crypto','loans','investments','banking'}:return None
     if re.search(r'rice terraces.*cultural|cultural.*rice terraces',title,re.I):return None
     day=None
     if published:
@@ -107,7 +125,7 @@ def headline(title,link,hosts,published=None,business=False):
             day=stamp.isoformat()
         except (ValueError,TypeError):pass
     return {'kind':'news','key':hashlib.sha256(link.encode()).hexdigest(),'title':title,'source_url':link,
-        'period':day,'published_at':day,'category':news_topic(title),
+        'period':day,'published_at':day,'category':category,
         'basis':'Publisher headline only. Open the original article for reporting and context. An unavailable publication date is not replaced with the check date.'}
 
 def parse_feed(content,hosts,business=True):
@@ -118,13 +136,40 @@ def parse_feed(content,hosts,business=True):
         link=item.get('link','');title=item.get('title','')
         stamp=item.get('published_parsed') or item.get('updated_parsed');day=None
         if stamp:day=datetime(*stamp[:6],tzinfo=timezone.utc).isoformat()
-        row=headline(title,link,hosts,day,business)
+        tags={clean(tag.get('term')).casefold() for tag in item.get('tags',[])}
+        hint='crypto' if tags & {'crypto','cryptocurrency','crypto news','global crypto news','blockchain'} else None
+        row=headline(title,link,hosts,day,business,hint)
         if row and not any(r['key']==row['key'] for r in result):
             summary=clean(BeautifulSoup(item.get('summary',''),'lxml').get_text(' ',strip=True))
             if summary and summary!=title:row['description']=summary[:240]
             if item.get('author'):row['author']=clean(item['author'])[:100]
             result.append(row)
     return result
+
+def parse_businessworld(content,url,hosts):
+    # The section listings carry newer editions than the RSS feeds. Times are local to Manila.
+    page = BeautifulSoup(content, 'lxml')
+    section = urlparse(url).path
+    rows = {}
+    for card in page.select('.cs-entry__content')[:35]:
+        anchor = card.select_one('.cs-entry__title a[href]')
+        date = card.select_one('.cs-meta-date')
+        if not anchor or not date:
+            continue
+        link = urljoin(url, anchor['href'])
+        if not urlparse(link).path.startswith(section):
+            continue
+        try:
+            stamp = datetime.strptime(clean(date.get_text()), '%B %d, %Y | %I:%M %p')
+        except ValueError:
+            continue
+        hint = 'investments' if section == '/stock-market/' else None
+        row = headline(anchor.get_text(' ', strip=True), link, hosts, stamp.isoformat(), True, hint)
+        if row:
+            rows[row['key']] = row
+    if not rows:
+        raise ValueError('No dated BusinessWorld section headlines')
+    return list(rows.values())
 
 def parse_listing(content,url,hosts):
     """Read public listing metadata, never infer a date from a page's check time."""
@@ -224,7 +269,9 @@ def retrieve_news(fetcher,name,url,hosts,config):
                 links=sorted(set(links),key=lambda v:('business' not in v.lower(),len(v)))
                 if not links:raise ValueError('Publisher RSS directory exposes no retrievable feed')
                 target=links[0];source=name+' feed';content=fetcher.get(source,target,True,ttl_seconds=9000);mode='feed'
-            if mode=='html':
+            if mode=='businessworld':
+                rows=parse_businessworld(content,target,hosts)
+            elif mode=='html':
                 try:rows=parse_listing(content,target,hosts)
                 except ValueError:
                     if not hasattr(fetcher,'render'):raise
@@ -271,13 +318,12 @@ def collect_news(fetcher,records):
     offset=(int(datetime.now(timezone.utc).timestamp())//10800)%len(FEEDS) if FEEDS else 0
     feeds=FEEDS[offset:]+FEEDS[:offset]
     if hasattr(fetcher,'prefetch_feeds'):fetcher.prefetch_feeds(feeds)
-    registry={source['name']:source for source in NEWS_SOURCES}
     for name,url,hosts in feeds:
         try:
-            config=registry.get(name,{'mode':'feed','business':True})
+            config=ENDPOINTS.get(name,{'mode':'feed','business':True})
             rows,record_source=retrieve_news(fetcher,name,url,hosts,config)
             for row in rows:
-                records.append({**row,'source_name':record_source,'publisher':name})
+                records.append({**row,'source_name':record_source,'publisher':config.get('publisher',name)})
                 if row['category']!='energy' or fuel_count>=4 or not row['published_at']:continue
                 if not re.search(r'gasoline|diesel|kerosene|fuel price|oil price|pump price',row['title'],re.I):continue
                 if re.search(r'\b(?:seen|may|might|expected|forecast|possible|likely|could)\b|next week',row['title'],re.I):continue

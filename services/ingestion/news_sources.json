@@ -61,6 +61,34 @@
         "mode": "html",
         "business": true
       }
+    ],
+    "sections": [
+      {
+        "name": "Stock Market",
+        "url": "https://bworldonline.com/stock-market/",
+        "mode": "businessworld",
+        "business": true,
+        "alternates": [
+          {
+            "url": "https://bworldonline.com/stock-market/feed/",
+            "mode": "feed",
+            "business": true
+          }
+        ]
+      },
+      {
+        "name": "Banking and Finance",
+        "url": "https://bworldonline.com/banking-finance/",
+        "mode": "businessworld",
+        "business": true,
+        "alternates": [
+          {
+            "url": "https://bworldonline.com/banking-finance/feed/",
+            "mode": "feed",
+            "business": true
+          }
+        ]
+      }
     ]
   },
   {
@@ -641,5 +669,93 @@
     "provenance": "https://doe.gov.ph/press-releases",
     "source_type": "government",
     "coverage": "national"
+  },
+  {
+    "name": "Fintech News Philippines",
+    "url": "https://fintechnews.ph/feed/",
+    "home": "https://fintechnews.ph/",
+    "hosts": [
+      "fintechnews.ph"
+    ],
+    "mode": "feed",
+    "business": true,
+    "verified_on": "2026-12-15",
+    "provenance": "https://fintechnews.ph/",
+    "source_type": "publisher",
+    "coverage": "national",
+    "focus": "Digital banking, payments, lending and crypto",
+    "alternates": [
+      {
+        "url": "https://fintechnews.ph/",
+        "mode": "html",
+        "business": false
+      }
+    ]
+  },
+  {
+    "name": "Social Security System",
+    "url": "https://www.sss.gov.ph/news-and-updates/feed/",
+    "home": "https://www.sss.gov.ph/news-and-updates/",
+    "hosts": [
+      "www.sss.gov.ph"
+    ],
+    "mode": "feed",
+    "business": false,
+    "verified_on": "2026-12-15",
+    "provenance": "https://www.sss.gov.ph/news-and-updates/",
+    "source_type": "government",
+    "coverage": "national",
+    "focus": "Official SSS updates on loans, pensions and member services",
+    "alternates": [
+      {
+        "url": "https://www.sss.gov.ph/news-and-updates/",
+        "mode": "html",
+        "business": false
+      }
+    ]
+  },
+  {
+    "name": "The Market Monitor",
+    "url": "https://marketmonitor.com.ph/category/business/feed/",
+    "home": "https://marketmonitor.com.ph/category/business/",
+    "hosts": [
+      "marketmonitor.com.ph"
+    ],
+    "mode": "feed",
+    "business": false,
+    "verified_on": "2026-12-15",
+    "provenance": "https://marketmonitor.com.ph/category/business/",
+    "source_type": "publisher",
+    "coverage": "national",
+    "focus": "Lending, investments and business news",
+    "alternates": [
+      {
+        "url": "https://marketmonitor.com.ph/category/business/",
+        "mode": "html",
+        "business": false
+      }
+    ]
+  },
+  {
+    "name": "The Daily Chronicle PH",
+    "url": "https://thechronicle.com.ph/category/business/feed/",
+    "home": "https://thechronicle.com.ph/category/business/",
+    "hosts": [
+      "thechronicle.com.ph"
+    ],
+    "mode": "feed",
+    "business": false,
+    "verified_on": "2026-12-15",
+    "provenance": "https://thechronicle.com.ph/category/business/",
+    "source_type": "publisher",
+    "coverage": "national",
+    "focus": "Personal finance, credit and business news",
+    "alternates": [
+      {
+        "url": "https://thechronicle.com.ph/category/business/",
+        "mode": "html",
+        "business": false
+      }
+    ]
   }
 ]

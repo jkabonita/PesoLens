@@ -1,13 +1,23 @@
 <section class="money-section">
     <span class="eyebrow">PHILIPPINE MONEY DESK</span>
     <h1 class="page-title">The headlines.<br><em>The original reporting.</em></h1>
-    <p class="page-lead">Economy, energy, banking and public money from Philippine publishers. Scheduled every three hours at minute 15, Philippine time. Choose a headline to read the original reporting.</p>
+    <p class="page-lead">Follow Philippine news on savings, loans, investments, trading, crypto and the economy. We check publishers every three hours at 15 minutes past the hour, Philippine time. Choose a headline to read the original story.</p>
     @if($news_checked_at)
         <p class="small-print">Latest successful publisher check: <time datetime="{{ $news_checked_at }}">{{ \Carbon\Carbon::parse($news_checked_at)->timezone('Asia/Manila')->format('M j, Y · g:i A') }} PHT</time>. Google News adds discovery links from approved publishers; index metadata is labeled.</p>
     @endif
     <div class="filter-bar">
-        <label>Search headlines<input type="search" data-news-search placeholder="Try inflation, fuel, bank…"></label>
-        <label>Topic<select data-news-topic><option value="">All topics</option><option value="economy">Economy & money</option><option value="energy">Energy</option><option value="banking">Banking & savings</option><option value="taxes">Taxes</option><option value="budget">Public budgets</option><option value="crypto">Crypto & digital assets</option></select></label>
+        <label>Search headlines<input type="search" data-news-search placeholder="Try PSEi, SSS, bitcoin…"></label>
+        <label>Topic<select data-news-topic>
+            <option value="">All topics</option>
+            <option value="economy">Economy & money</option>
+            <option value="banking">Banking & savings</option>
+            <option value="loans">Loans & credit</option>
+            <option value="investments">Investing & trading</option>
+            <option value="crypto">Crypto & digital assets</option>
+            <option value="energy">Energy</option>
+            <option value="taxes">Taxes</option>
+            <option value="budget">Public budgets</option>
+        </select></label>
         <label>Publisher<select data-news-publisher><option value="">All publishers</option>@foreach($publishers as $publisher)<option>{{ $publisher['name'] }}</option>@endforeach</select></label>
         <span data-news-count class="count-chip" role="status">{{ $news->count() }} headlines</span>
     </div>
@@ -25,8 +35,12 @@
                     <h3>{{ $publisher['name'] }}</h3>
                     <span class="publisher-status {{ $healthy?'':'issue' }}">{{ $healthy?'Connection checked':($health?'Unavailable / review':'Awaiting first check') }}</span>
                     @if($health)<time datetime="{{ $health->checked_at }}">Checked {{ \Carbon\Carbon::parse($health->checked_at)->timezone('Asia/Manila')->format('M j, Y · g:i A') }} PHT</time>@endif
-                    <small>{{ $publisher['business']?'Business-focused source':'Relevant money headlines from general / regional coverage' }}</small>
+                    <small>{{ $publisher['focus'] ?? ($publisher['business']?'Business-focused source':'Money headlines from general or regional coverage') }}</small>
                     <a href="{{ $publisher['home'] }}" target="_blank" rel="noopener">Visit publisher ↗</a>
+                    @foreach($publisher['sections'] ?? [] as $section)
+                        @php($sectionHealth = $sources->firstWhere('name', $publisher['name'].' '.$section['name'].' headlines'))
+                        <small><a href="{{ $section['url'] }}" target="_blank" rel="noopener">{{ $section['name'] }} ↗</a> · {{ $sectionHealth?->status === 'ok' ? 'Checked' : ($sectionHealth ? 'Unavailable / review' : 'Awaiting first check') }}</small>
+                    @endforeach
                 </article>
             @endforeach
         </div>

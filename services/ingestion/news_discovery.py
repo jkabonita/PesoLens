@@ -6,8 +6,8 @@ from email.utils import parsedate_to_datetime
 from urllib.parse import urlencode, urlparse
 
 QUERIES = (
-    'Philippines economy inflation peso wages banking when:3d',
-    'Philippines bitcoin cryptocurrency stablecoin BSP SEC when:3d',
+    'Philippines (economy OR inflation OR peso OR wages OR banking) when:3d',
+    'Philippines (bitcoin OR cryptocurrency OR stablecoin OR "digital assets" OR "crypto trading") when:3d',
 )
 SECTION_QUERIES = (
     'Philippines minimum wage employment salary NWPC DOLE when:3d',
@@ -15,6 +15,8 @@ SECTION_QUERIES = (
     'Philippines BIR income tax SSS PhilHealth Pag-IBIG contributions when:3d',
     'Philippines DOE fuel oil diesel gasoline electricity prices when:3d',
     'Philippines peso exchange rate BSP banking savings transfer fees when:3d',
+    'Philippines (PSEi OR "stock trading" OR investments OR bonds OR dividends) when:3d',
+    'Philippines (loans OR lending OR mortgage OR "credit cards" OR pautang) when:3d',
 )
 TTL = 9000
 
