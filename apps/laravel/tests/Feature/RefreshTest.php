@@ -31,13 +31,13 @@ class RefreshTest extends TestCase
         parent::tearDown();
     }
 
-    private function prepareResult(array $overrides = []): void
+    private function prepareResult(array $overrides = [], int $id = 1): void
     {
         $data = array_replace([
             'checks' => [['name' => 'PSA cpi', 'url' => 'https://openstat.psa.gov.ph/', 'status' => 'ok', 'message' => 'Fixture test']],
             'thresholds' => [], 'cpi' => [], 'rice' => [], 'wages' => [], 'llm_status' => 'disabled', 'fixture_replay' => false,
         ], $overrides);
-        file_put_contents($this->temporaryStorage.'/app/private/updates/1/result.json', json_encode($data));
+        file_put_contents($this->temporaryStorage.'/app/private/updates/'.$id.'/result.json', json_encode($data));
         Process::fake(['*' => Process::result(output: 'Complete', exitCode: 0)]);
     }
 
@@ -119,5 +119,17 @@ class RefreshTest extends TestCase
         $this->artisan('sahod:refresh')->assertExitCode(0);
         Process::assertNothingRan();
         $this->assertSame(1, DB::table('update_runs')->count());
+    }
+
+    public function test_force_runs_a_wage_refresh_within_seven_days(): void
+    {
+        DB::table('update_runs')->insert(['status' => 'success', 'started_at' => now()->subDay(), 'llm_status' => 'disabled']);
+        mkdir($this->temporaryStorage.'/app/private/updates/2', 0750, true);
+        $this->prepareResult(id: 2);
+
+        $this->artisan('sahod:refresh --force')->assertExitCode(0);
+
+        Process::assertRan(fn ($process) => str_contains(implode(' ', $process->command), 'refresh.py'));
+        $this->assertSame(2, DB::table('update_runs')->count());
     }
 }

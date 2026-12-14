@@ -24,7 +24,8 @@
         <h2 id="about-method-title">Behind the numbers</h2>
         <div>
             <p>Jancee Kenn Abonita developed PesoLens as an independent project. The calculators use published rules. For example, the take-home pay calculator shows income tax and contributions separately so you can see how each deduction changes your pay.</p>
-            <p>Ask PesoLens matches English and Filipino terms to public records. It uses the period and budget stage to select figures and links each answer to the original publication. Each source has its own release schedule. A check date tells you when PesoLens last looked. The effective date tells you when a rate applies. If an update fails, the last verified figures stay available.</p>
+            <p>Ask PesoLens matches English and Filipino terms to public records. It uses the period and budget stage to select figures and links each answer to the original publication. For some questions, it sends Groq the matched public facts, language and request type to write a short summary. The original question stays with PesoLens. AI summaries can make mistakes.</p>
+            <p>Each source has its own release schedule. A check date tells you when PesoLens last looked. The effective date tells you when a rate applies. If an update fails, the last verified figures stay available.</p>
             <a href="/sources">View sources and check dates @include('partials.icon', ['name' => 'arrow'])</a>
         </div>
     </section>

@@ -29,6 +29,14 @@ services:
         value: "true"
       - key: APP_KEY
         sync: false
+      - key: GROQ_API_KEY
+        sync: false
+      - key: ASK_GROQ_ENABLED
+        value: "true"
+      - key: ASK_GROQ_MODEL
+        value: qwen/qwen3.8-27b
+      - key: ASK_GROQ_DAILY_CALLS
+        value: "100"
       - key: DATABASE_URL
         sync: false
       - key: DATABASE_URL_UNPOOLED

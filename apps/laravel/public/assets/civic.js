@@ -38,9 +38,17 @@
             if (!res.ok) throw new Error(res.status === 429 ? 'Please wait a minute before asking again.' : 'Try a short question about a public figure or rate.');
             const data = await res.json();
             if (pending !== request) return;
-            answer.textContent = data.message;
+            answer.replaceChildren();
+            if (data.summary) {
+                const summary = node(answer, 'section', '');
+                summary.className = 'ask-summary';
+                node(summary, 'strong', 'AI summary · Groq');
+                node(summary, 'p', data.summary);
+            }
+            node(answer, 'strong', data.message);
             for (const item of data.answers) {
                 const card = node(answer, 'article', '');
+                if (item.stale) card.classList.add('saved-answer');
                 node(card, 'strong', item.title);
                 node(card, 'p', item.text);
                 const link = node(card, 'a', item.source + ' ↗');

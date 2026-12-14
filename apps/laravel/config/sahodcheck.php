@@ -24,4 +24,9 @@ return [
     'llm_provider' => env('LLM_PROVIDER', 'groq'),
     'groq_key' => env('GROQ_API_KEY', ''),
     'groq_model' => env('GROQ_MODEL', 'llama-3.3-70b-versatile'),
+    'ask' => [
+        'enabled' => filter_var(env('ASK_GROQ_ENABLED', true), FILTER_VALIDATE_BOOL),
+        'model' => env('ASK_GROQ_MODEL', 'qwen/qwen3.8-27b'),
+        'daily_calls' => max(0, (int) env('ASK_GROQ_DAILY_CALLS', 100)),
+    ],
 ];

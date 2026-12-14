@@ -21,7 +21,11 @@ Open http://127.0.0.1:8000. Setup imports bundled public snapshots. No Node buil
 
 The overview compares DBM priority allocations with the enacted national total, with a separate executive proposal on /budgets. Economic trends use the latest 6, 12 or 36 saved monthly observations. Motion can be paused and location lookup is opt-in.
 
-Ask PesoLens accepts short questions through POST /api/v1/ask with a JSON question field. Try “Health vs education”, “Magkano ang pondo sa edukasyon?” or “USD to PHP”. English and Filipino aliases, years and budget stages narrow the database search. SQL ranks each series before Laravel generates up to four cited answers from structured fields. The endpoint runs without an external text model and does not infer missing figures or actual disbursements. This is a limited public record lookup, not a general financial advisor.
+Ask PesoLens accepts a JSON `question` field of 2–180 characters at `POST /api/v1/ask`. Try “Economic overview”, “Health vs education”, “Magkano ang pondo sa edukasyon?”, “NCR inflation April 2026”, “GCash fees” or “USD to PHP”. Laravel reads the latest matching published records on each request and returns up to four dated source cards. The overview brings together headline inflation, unemployment, GDP growth and the BSP USD reference rate. Regional inflation uses the same month one year earlier. Headlines are retrieved separately. Missing periods and actual disbursements are never inferred.
+
+For optional summaries, set `GROQ_API_KEY` in `apps/laravel/.env` or in the hosting provider’s secret settings. Ask uses the existing Python environment and pinned HTTPX and Pydantic dependencies. On Linux or macOS, set `SAHOD_PYTHON` to the virtual environment’s Python executable. The defaults are `ASK_GROQ_ENABLED=true`, `ASK_GROQ_MODEL=qwen/qwen3.8-27b` and `ASK_GROQ_DAILY_CALLS=100` across the application per Manila calendar day. Set the limit to zero to stop new calls, or disable the feature to hide summaries entirely. The weekly extraction settings are independent.
+
+Only the requested language, task and up to four public facts of 240 characters each are sent to Groq. Raw questions, links, documents, salary inputs and history stay out of the prompt. Each completion is capped at 128 tokens. The one-day cache is keyed by model, task, language and matched facts, so a changed value or period selects a new entry immediately. Simple English lookups, stale records, legal wage categories, headlines and missing matches skip generation. If the key, Python, Groq or validation is unavailable, the source cards still work. AI summaries can misinterpret a record. Verify important figures with the linked publication.
 
 ## Pages
 
@@ -53,7 +57,7 @@ php apps/laravel/artisan pesolens:refresh --context
 php apps/laravel/artisan pesolens:refresh-brandmarks
 ~~~
 
-Source-specific persistent caches also limit manual reruns and failed-source retries. Pages never trigger financial scraping or LLM calls. Optional Groq extraction is hash-deduplicated and capped; legal wage changes remain pending review. Keep keys only in apps/laravel/.env.
+Source-specific persistent caches also limit manual reruns and failed-source retries. Page loads never trigger financial scraping or LLM calls. Submitting a question may request a Groq summary. Weekly extraction is hash-deduplicated and capped. Legal wage changes remain pending review.
 
 Direct publisher requests run first. Crawl4AI Cloud recovers HTML listings and retries blocked or JavaScript-only bank/wage pages. Set `CRAWL4AI_API_KEY` to a read key in GitHub Actions Secrets; the refresh workflow enables it automatically. For local refreshes, set `CRAWL4AI_ENABLED=true` and the key in `apps/laravel/.env`. Existing parsers still validate every financial value. Feeds, APIs, PDFs and spreadsheets use their original retrieval. The hosted refresh sets a limit of 24 Crawl4AI calls and eight LlamaParse submissions per process. Local defaults are 12 and four. Crawl4AI spaces requests at least 6.1 seconds apart and stops on credential, credit or account rate failures. Successful and failed money-source checks share the existing persistent cache. `Verify Crawl4AI cloud integration` checks the real key and a publisher parser without changing Neon or public snapshots. See [DEPLOYMENT.md](DEPLOYMENT.md) for limits and operation.
 

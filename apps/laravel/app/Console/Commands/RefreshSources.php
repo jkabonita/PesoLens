@@ -11,7 +11,7 @@ use Illuminate\Validation\Rule;
 
 class RefreshSources extends Command
 {
-    protected $signature = 'sahod:refresh {--fixtures= : Offline fixture directory; never publishes}';
+    protected $signature = 'sahod:refresh {--fixtures= : Offline fixture directory; never publishes} {--force : Run the official-source check even when the weekly interval has not elapsed}';
 
     protected $description = 'Fetch official sources, update validated statistics and stage wage changes';
 
@@ -23,7 +23,7 @@ class RefreshSources extends Command
 
             return self::SUCCESS;
         }
-        if (! $this->option('fixtures') && DB::table('update_runs')->whereIn('status', ['success', 'partial'])->where('started_at', '>', now()->subDays(7))->exists()) {
+        if (! $this->option('fixtures') && ! $this->option('force') && DB::table('update_runs')->whereIn('status', ['success', 'partial'])->where('started_at', '>', now()->subDays(7))->exists()) {
             $lock->release();
             $this->info('Weekly wage/statistics check is not due. Retained the last verified data.');
 
