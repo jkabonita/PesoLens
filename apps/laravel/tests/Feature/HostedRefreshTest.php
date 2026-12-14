@@ -29,7 +29,7 @@ class HostedRefreshTest extends TestCase
         $this->assertSame([], $calls);
         $this->travel(3)->minutes();
         $refresh->runDue($run);
-        $this->assertSame(['pesolens:refresh --daily', 'pesolens:refresh --context'], $calls);
+        $this->assertSame(['pesolens:refresh --fuel', 'pesolens:refresh --daily', 'pesolens:refresh --context'], $calls);
         $this->travelTo(Carbon::parse('2026-12-15 08:01', 'Asia/Manila'));
         $calls = [];
         $refresh->runDue($run);

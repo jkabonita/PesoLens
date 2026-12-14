@@ -48,6 +48,7 @@ php apps/laravel/artisan pesolens:refresh --fx
 php apps/laravel/artisan pesolens:refresh --news
 php apps/laravel/artisan pesolens:refresh --crypto
 php apps/laravel/artisan pesolens:refresh --daily
+php apps/laravel/artisan pesolens:refresh --fuel
 php apps/laravel/artisan pesolens:refresh --context
 php apps/laravel/artisan pesolens:refresh-brandmarks
 ~~~

@@ -5,10 +5,10 @@
 <title>{{ isset($pageTitle) ? $pageTitle.' · PesoLens' : 'PesoLens · Philippine public finance and everyday money' }}</title>
 <link rel="icon" type="image/svg+xml" href="{{ asset('assets/lens.svg') }}">
 <link rel="preload" href="{{ asset('assets/manrope-latin.woff2') }}" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{{ asset('assets/dashboard.css') }}?v=4"><link rel="stylesheet" href="{{ asset('assets/money.css') }}?v=1">
+<link rel="stylesheet" href="{{ asset('assets/dashboard.css') }}?v=5"><link rel="stylesheet" href="{{ asset('assets/money.css') }}?v=1">
 <link rel="stylesheet" href="{{ asset('assets/portal.css') }}?v=4"><link rel="stylesheet" href="{{ asset('assets/experience.css') }}?v=1">
 @stack('styles')
-<link rel="stylesheet" href="{{ asset('assets/civic.css') }}?v=1">
+<link rel="stylesheet" href="{{ asset('assets/civic.css') }}?v=2">
 <script src="{{ asset('assets/civic.js') }}?v=1" defer></script>
 <script src="{{ asset('assets/dashboard.js') }}?v=4" defer></script><script src="{{ asset('assets/money.js') }}?v=2" defer></script>
 </head><body class="money-page experience {{ $bodyClass ?? '' }}">

@@ -7,7 +7,7 @@ from urllib.request import urlopen
 
 def check():
     mode = os.environ.get('CI_PIPELINE_SCHEDULE_DESCRIPTION', '').split(' ')[0].lower()
-    modes = [mode, 'context'] if mode == 'daily' else [mode]
+    modes = [mode, 'context', 'fuel'] if mode == 'daily' else [mode]
     if mode not in ('weekly', 'daily', 'fx', 'news', 'crypto'):
         raise SystemExit('Unknown refresh schedule: ' + mode)
     deadline = time.monotonic() + 2400

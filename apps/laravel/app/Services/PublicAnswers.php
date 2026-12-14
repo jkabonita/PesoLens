@@ -90,7 +90,7 @@ final class PublicAnswers
                 $data = json_decode($row->payload, true);
 
                 return [...$data, 'source_url' => $row->source_url, 'source_name' => $row->source_name, 'checked_at' => $row->checked_at];
-            })->filter(fn ($row) => isset($row['value'],$row['period']) && is_numeric($row['value']) && str_starts_with($row['source_url'], 'https://'));
+            })->filter(fn ($row) => ($row['kind'] === 'fuel' ? FuelChange::valid($row) : (isset($row['value'], $row['period']) && is_numeric($row['value']))) && str_starts_with($row['source_url'], 'https://'));
         $totals = $rows->where('kind', 'budget')->filter(fn ($r) => str_ends_with($r['key'], '-total'))->unique('key')->keyBy('key');
         $records = $rows->filter(function ($row) use ($targets, $proposal, $enacted) {
             if ($row['kind'] !== 'budget') {
@@ -114,7 +114,7 @@ final class PublicAnswers
         $statuses = DB::table('money_sources')->whereIn('name', $records->pluck('source_name'))->pluck('status', 'name');
         $answers = [];
         foreach ($records as $row) {
-            $value = $row['value'];
+            $value = $row['value'] ?? null;
             $period = $row['period'];
             $title = $row['title'];
             if ($row['kind'] === 'budget') {
@@ -134,7 +134,7 @@ final class PublicAnswers
                 $path = '/exchange';
             } elseif ($row['kind'] === 'fuel') {
                 $title .= ' · '.$period;
-                $text = 'DOE reported a change of '.($value < 0 ? '−' : '+').'₱'.number_format(abs($value), 2).' per liter. Station prices vary.';
+                $text = 'DOE reported a change of '.FuelChange::label($row).' per liter. '.($row['conditions'] ?? 'Station prices vary.');
                 $path = '/fuel';
             } else {
                 $title .= ' · '.$period;

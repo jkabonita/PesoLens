@@ -2,6 +2,7 @@
 
 namespace App\Console\Commands;
 
+use App\Services\FuelChange;
 use App\Services\SectionContext;
 use Carbon\Carbon;
 use Illuminate\Console\Command;
@@ -12,13 +13,13 @@ use Illuminate\Support\Facades\Validator;
 
 class RefreshMoney extends Command
 {
-    protected $signature = 'pesolens:refresh {--fx : Check only daily official exchange rates} {--news : Three-hour publisher headlines and confirmed fuel reports} {--crypto : Hourly indicative cryptocurrency quotes} {--context : Official source context for all sections} {--daily : Daily official economy, budget, bank and energy sources}';
+    protected $signature = 'pesolens:refresh {--fx : Check only daily official exchange rates} {--news : Three-hour publisher headlines and confirmed fuel reports} {--crypto : Hourly indicative cryptocurrency quotes} {--context : Official source context for all sections} {--daily : Daily official economy, budget, bank and energy sources} {--fuel : DOE oil monitor reports only}';
 
     protected $description = 'Refresh cached economy, budgets, banks, energy news or daily BSP rates';
 
     public function handle(): int
     {
-        $modes = array_values(array_filter(['fx', 'news', 'crypto', 'context', 'daily'], fn ($mode) => $this->option($mode)));
+        $modes = array_values(array_filter(['fx', 'news', 'crypto', 'context', 'daily', 'fuel'], fn ($mode) => $this->option($mode)));
         if (count($modes) > 1) {
             $this->error('Choose one refresh mode.');
 
@@ -35,6 +36,7 @@ class RefreshMoney extends Command
             $output = storage_path('app/private/money-'.$mode.'.json');
             $result = Process::timeout(1800)->env(array_merge(config('sahodcheck.crawl4ai'), config('sahodcheck.llamaparse'), ['PYTHONUTF8' => '1']))->run([
                 config('sahodcheck.python'), base_path('../../services/ingestion/money.py'), '--mode', $mode,
+                ...($mode === 'daily' && config('sahodcheck.hosted_refresh') ? ['--skip-oil-monitor'] : []),
                 '--output', $output, '--cache', storage_path('app/private/money-cache'),
             ]);
             if (! $result->successful()) {
@@ -81,7 +83,7 @@ class RefreshMoney extends Command
                     if (! $source || $source['status'] !== 'ok') {
                         continue;
                     }
-                    if (in_array($row['kind'], ['fx', 'fuel', 'economy', 'crypto']) && (! isset($row['value']) || empty($row['period']))) {
+                    if (($row['kind'] === 'fuel' && ! FuelChange::valid($row)) || (in_array($row['kind'], ['fx', 'economy', 'crypto']) && (! isset($row['value']) || empty($row['period'])))) {
                         throw new \RuntimeException('Observation missing value or period');
                     }
                     if ($row['kind'] === 'fx' && ($row['value'] <= 0 || $row['value'] > 100000 || $row['period'] > now('Asia/Manila')->toDateString())) {

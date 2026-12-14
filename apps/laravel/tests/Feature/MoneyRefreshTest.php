@@ -139,4 +139,20 @@ class MoneyRefreshTest extends TestCase
         $this->artisan('pesolens:refresh', ['--crypto' => true])->assertFailed();
         $this->getJson('/api/v1/money')->assertJsonPath('crypto_history.bitcoin.prices.168.1', 120)->assertJsonPath('crypto_history.bitcoin.source_status', 'failed');
     }
+
+    public function test_fuel_ranges_are_preserved_in_page_answers_and_csv(): void
+    {
+        $row = ['kind' => 'fuel', 'key' => 'kerosene', 'title' => 'Kerosene', 'period' => '2026-12-07', 'value' => null, 'value_min' => 0.6, 'value_max' => 0.65, 'conditions' => 'Station prices vary.', 'source_name' => 'DOE', 'source_url' => 'https://doe.gov.ph/'];
+        $write = function ($row) {
+            file_put_contents($this->temporaryStorage.'/app/private/money-fuel.json', json_encode(['records' => [$row], 'checks' => [['name' => 'DOE', 'url' => 'https://doe.gov.ph/', 'status' => 'ok', 'cadence' => 'daily', 'checked_at' => '2026-12-14T09:05:00+08:00', 'next_check_at' => '2026-12-15T09:05:00+08:00', 'cached' => false]]]));
+        };
+        $write($row);
+        $this->artisan('pesolens:refresh', ['--fuel' => true])->assertSuccessful();
+        $this->postJson('/api/v1/ask', ['question' => 'kerosene'])->assertOk()->assertJsonPath('answers.0.text', 'DOE reported a change of +₱0.60 to +₱0.65 per liter. Station prices vary.');
+        $this->get('/fuel')->assertOk()->assertSee('+₱0.60 to +₱0.65');
+        $this->assertStringContainsString(',0.6,0.65', $this->get('/exports/money.csv')->streamedContent());
+        $write([...$row, 'value_min' => 0.8]);
+        $this->artisan('pesolens:refresh', ['--fuel' => true])->assertFailed();
+        $this->get('/fuel')->assertOk()->assertSee('+₱0.60 to +₱0.65');
+    }
 }

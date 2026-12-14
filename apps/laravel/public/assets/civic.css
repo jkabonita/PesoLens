@@ -62,3 +62,6 @@
 
 @media(max-width:1020px){.experience .site-header #mobile-nav:not([hidden]){display:grid;grid-template-columns:1fr 1fr;align-items:stretch}.experience .site-header #mobile-nav a{justify-content:flex-start;align-items:center;font-size:13px;min-height:46px;height:auto;padding:9px 10px;border:0;line-height:1.45;white-space:normal}.experience .site-header #mobile-nav a:after{display:none}}
 @media(min-width:631px) and (max-width:720px){.civic-cover:after{background:linear-gradient(90deg,#074d42 36%,#074d42bb 49%,transparent 65%)}}
+
+.experience .fuel-card strong.fuel-range{font-size:clamp(19px,1.65vw,26px);letter-spacing:-.65px;line-height:1.55;white-space:normal}.fuel-range small{display:block}.experience .fuel-card .period-pill{white-space:normal}
+@media(max-width:1020px){.experience .site-header #mobile-nav:not([hidden]){column-gap:12px}.experience .site-header #mobile-nav a{font-size:14px}}

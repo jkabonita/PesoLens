@@ -14,6 +14,7 @@ class HostedRefresh
         'fx' => ['30 10 * * 1-5', 'pesolens:refresh --fx'],
         'crypto' => ['45 * * * *', 'pesolens:refresh --crypto'],
         'news' => ['15 2-23/3 * * *', 'pesolens:refresh --news'],
+        'fuel' => ['5 9 * * *', 'pesolens:refresh --fuel'],
         'daily' => ['5 9 * * *', 'pesolens:refresh --daily'],
         'context' => ['5 9 * * *', 'pesolens:refresh --context'],
         'weekly' => ['0 8 * * 2', 'sahod:refresh'],

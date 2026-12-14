@@ -127,3 +127,17 @@ def test_market_rate_limit_defers_remaining_calls_and_recovers_next_run(monkeypa
     assert recovered.get('usdc',url,True,ttl_seconds=3000)==b'fresh series'
     recovered_check=recovered.checks[-1]
     assert (money.datetime.fromisoformat(recovered_check['next_check_at'])-money.datetime.fromisoformat(recovered_check['checked_at'])).total_seconds()==3000
+
+
+@pytest.mark.parametrize('direction,bounds', [('increased', (0.6,0.65)), ('decreased', (-0.65,-0.6))])
+def test_fuel_range_preserves_both_endpoints_and_effective_window(monkeypatch,direction,bounds):
+    pdf_text(monkeypatch,f'As of 07 December 2026. Oil companies implemented price adjustments effective 08 through 14 December 2026. Domestic pump prices {direction} by: Php 2.90/L for gasoline, Php 1.30/L for diesel, Php 0.60/L to 0.65/L for kerosene The 49th price movement')
+    row=money.parse_fuel(b'')[-1]
+    assert row['value'] is None and (row['value_min'],row['value_max'])==bounds
+    assert row['period']=='2026-12-07' and row['effective_period']=='08 through 14 December 2026'
+
+
+@pytest.mark.parametrize('adjustment',['Php 1/L for diesel','Php 2/L to 1/L for kerosene','Php 0.6/L or Php 0.7/L for kerosene'])
+def test_fuel_rejects_duplicate_product_or_ambiguous_amount(monkeypatch,adjustment):
+    pdf_text(monkeypatch,'As of 07 December 2026 Domestic pump prices increased by: P2/L for gasoline, P1/L for diesel, '+adjustment+' The 49th price movement')
+    with pytest.raises(ValueError):money.parse_fuel(b'')

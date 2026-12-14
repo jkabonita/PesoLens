@@ -231,13 +231,34 @@ def parse_own(content):
 
 def parse_fuel(content):
  txt=clean(' '.join(p.extract_text() for p in PdfReader(io.BytesIO(content)).pages[:5]))
- d=re.search(r'As of (\d{1,2} \w+ 20\d{2})',txt);window=re.search(r'Domestic pump prices (decreased|increased) by:(.*?)(?:The \d|For the updated)',txt,re.I)
+ d=re.search(r'As of (\d{1,2} \w+ 20\d{2})',txt)
+ window=re.search(r'Domestic pump prices (decreased|increased) by:(.*?)(?:The \d|For the updated)',txt,re.I)
  if not d or not window:raise ValueError('Fuel adjustment section changed')
- day=datetime.strptime(d[1],'%d %B %Y').date().isoformat();sign=-1 if window[1].lower()=='decreased' else 1
+ day=datetime.strptime(d[1],'%d %B %Y').date().isoformat()
+ sign=-1 if window[1].lower()=='decreased' else 1
+ effective=re.search(r'price adjustments effective (\d{1,2} through \d{1,2} [A-Za-z]+ 20\d{2})',txt,re.I)
  rows=[]
- for amount,product in re.findall(r'(?:Php|PHP|P)\s*([\d.]+)\s*(?:/)?(?:L|liter)\s+for\s+(gasoline|diesel|kerosene)',window[2],re.I):
-  rows.append({'key':product.lower(),'period':day,'title':product.capitalize(),'value':sign*float(amount),'unit':'PHP per liter change','effective_date':day,'conditions':'Reported domestic pump-price adjustment; station pump prices vary.','evidence':window[0][:700]})
- if len(rows)!=3:raise ValueError('Three fuel products required')
+ amount=r'(\d+(?:\.\d{1,2})?)\s*/?(?:L|liter)'
+ pattern=r'\b(?:Php|P)\s*'+amount+r'(?:\s+to\s+(?:(?:Php|P)\s*)?'+amount+r')?\s+for\s+(gasoline|diesel|kerosene)\b'
+ # A second currency prefix must never turn an unsupported range into a point observation.
+ if len(re.findall(r'\bfor\s+(?:gasoline|diesel|kerosene)\b',window[2],re.I))!=3:
+  raise ValueError('Missing or duplicate product adjustment')
+ for match in re.finditer(pattern,window[2],re.I):
+  first,last,product=match.groups()
+  if re.search(r'(?:\bto|[-–]|\bor)\s*$',window[2][:match.start()],re.I):raise ValueError('Ambiguous fuel range')
+  low,high=float(first),float(last or first)
+  if not 0<low<=high<100:raise ValueError('Unexpected fuel adjustment bounds')
+  row={'key':product.lower(),'period':day,'title':product.capitalize(),'unit':'PHP per liter change',
+       'conditions':'Station prices vary.','evidence':window[0][:700]}
+  if effective:
+   row['effective_period']=effective[1]
+   row['conditions']='DOE lists '+effective[1]+' as the effective period. '+row['conditions']
+  if last:
+   row['value_min'],row['value_max']=sorted([sign*low,sign*high])
+   row['value']=None
+  else:row['value']=sign*low
+  rows.append(row)
+ if len(rows)!=3 or {r['key'] for r in rows}!={'gasoline','diesel','kerosene'}:raise ValueError('Three distinct fuel products required')
  return rows
 
 def table_rows(content):return [[clean(c.get_text(' ',strip=True)) for c in tr.find_all(['td','th'],recursive=False)] for tr in soup(content).select('tr')]
@@ -299,8 +320,8 @@ def parse_budget(content,year,stage):
    result.append({'key':f'{year}-{stage}-'+name.lower().replace(' ','-'),'title':name,'period':str(year),'fiscal_year':year,'stage':stage,'value':float(amount)*(1e12 if unit=='T' else 1e9),'unit':'PHP','basis':'DBM priority-sector presentation; categories are not exhaustive and are not a complete spending decomposition.'})
  return result
 
-def run(output,cache,mode):
- f=Fetcher(cache/'context' if mode=='context' else cache,default_ttl=79200 if mode in ('daily','fx') else None);records=[];output.parent.mkdir(parents=True,exist_ok=True)
+def run(output,cache,mode,skip_oil_monitor=False):
+ f=Fetcher(cache/'context' if mode=='context' else cache,default_ttl=79200 if mode in ('daily','fx','fuel') else None);records=[];output.parent.mkdir(parents=True,exist_ok=True)
  def ingest(name,url,kind,parser,daily=False):
   try:
    content=f.get(name,url,daily)
@@ -310,7 +331,17 @@ def run(output,cache,mode):
     rows=parser(f.render(name,url,daily))
    for row in rows:records.append({'kind':kind,'source_name':name,'source_url':url,**row})
   except Exception as e:f.invalid(name,e)
- if mode=='fx':ingest('BSP reference exchange rates',FX,'fx',parse_fx,True)
+ def oil_monitor():
+  try:
+   listing='https://doe.gov.ph/data-and-prices/liquid-fuels/oil-monitor';s=soup(f.get('DOE oil-monitor index',listing));urls=[]
+   for a in s.select('a[href]'):
+    url=urljoin(listing,a['href'])
+    if '.pdf' in url.lower() and 'oil' in url.lower() and url not in urls:urls.append(url)
+   for url in urls[:3]:ingest('DOE '+urlparse(url).path.rsplit('/',1)[-1],url,'fuel',parse_fuel)
+   if not urls:raise ValueError('No oil reports discovered')
+  except Exception as e:f.invalid('DOE oil-monitor index',e)
+ if mode=='fuel':oil_monitor()
+ elif mode=='fx':ingest('BSP reference exchange rates',FX,'fx',parse_fx,True)
  elif mode=='news':
   from expansion import collect_news
   collect_news(f,records)
@@ -351,14 +382,7 @@ def run(output,cache,mode):
     pdf=next(urljoin(briefer,a['href']) for a in p.select('a[href]') if '.pdf' in a['href'].lower() and 'budget' in a.get_text().lower())
     ingest(f'DBM enacted {year}',pdf,'budget',lambda b:parse_budget(b,year,'enacted'))
   except Exception as e:f.invalid('DBM budget documents',e)
-  try:
-   listing='https://doe.gov.ph/data-and-prices/liquid-fuels/oil-monitor';s=soup(f.get('DOE oil-monitor index',listing));urls=[]
-   for a in s.select('a[href]'):
-    url=urljoin(listing,a['href'])
-    if '.pdf' in url.lower() and 'oil' in url.lower() and url not in urls:urls.append(url)
-   for url in urls[:3]:ingest('DOE '+urlparse(url).path.rsplit('/',1)[-1],url,'fuel',parse_fuel)
-   if not urls:raise ValueError('No oil reports discovered')
-  except Exception as e:f.invalid('DOE oil-monitor index',e)
+  if not skip_oil_monitor:oil_monitor()
   for name,url,pattern in [
    ('DOE energy news','https://doe.gov.ph/news-and-events/press-releases',r'fuel|rollback|LPG|oil'),
    ('PNA business','https://www.pna.gov.ph/news/business',r'.'),
@@ -402,4 +426,4 @@ def run(output,cache,mode):
  output.write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf-8');print(json.dumps({'records':len(records),'checks':len(f.checks),'issues':sum(r['status']!='ok' for r in f.checks),'output':str(output)}));return report
 
 if __name__=='__main__':
- p=argparse.ArgumentParser();p.add_argument('--mode',choices=['weekly','daily','fx','news','crypto','context'],required=True);p.add_argument('--output',type=Path,required=True);p.add_argument('--cache',type=Path,required=True);a=p.parse_args();run(a.output,a.cache,a.mode)
+ p=argparse.ArgumentParser();p.add_argument('--mode',choices=['weekly','daily','fx','news','crypto','context','fuel'],required=True);p.add_argument('--skip-oil-monitor',action='store_true');p.add_argument('--output',type=Path,required=True);p.add_argument('--cache',type=Path,required=True);a=p.parse_args();run(a.output,a.cache,a.mode,a.skip_oil_monitor)

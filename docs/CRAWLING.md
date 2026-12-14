@@ -90,3 +90,7 @@ References: [LlamaParse recipes](https://developers.llamaindex.ai/llamaparse/par
 ## Feed concurrency and cache updates
 
 The news worker warms primary feed caches with up to four concurrent direct requests, one per host in that batch. HTML, alternate discovery and paid recovery keep their existing order and service limits. The parsing pass reuses each result, including failed checks. Identical bodies keep their existing file. Changed responses and check metadata use same-directory atomic replacement. Missing bodies and unreadable metadata trigger a fresh download. Weekday FX refresh uses a 22-hour minimum cache interval to tolerate small differences in worker start time.
+
+## DOE Oil Monitor
+
+The hosted worker runs the oil monitor independently at 09:05 PHT alongside the other daily checks. Local daily runs include the oil monitor by default. A single amount uses the numeric value field. A reported range has a null value and signed value_min and value_max fields, also exposed in the last two money CSV columns. A decrease has negative endpoints. The period is the report date. The effective period is retained separately when the report specifies it. Missing or repeated products fail validation.
