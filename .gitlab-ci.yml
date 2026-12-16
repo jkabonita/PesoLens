@@ -13,7 +13,7 @@ python_tests:
   image: python:3.13-slim-bookworm
   script:
     - pip install -r services/ingestion/requirements.lock
-    - python -m pytest services/ingestion -q
+    - python -m pytest services/ingestion scripts/test_check_refresh.py -q
     - python scripts/validate_public_data.py
 
 .laravel_runtime:
