@@ -12,7 +12,7 @@ Install JDK 17, Android SDK platform 35 and build tools 35.0.0. Set ANDROID_HOME
 .\gradlew.bat --no-daemon :app:assembleDebug :app:lintDebug
 ~~~
 
-The installable test APK is app/build/outputs/apk/debug/app-debug.apk. The Actions Android workflow builds and uploads it for relevant pull requests, main changes and manual runs. Android 8.0/API 26 or newer is required.
+The installable test APK is app/build/outputs/apk/debug/app-debug.apk. The Actions Android workflow builds and uploads it on manual runs. Android 8.0/API 26 or newer is required.
 
 For a signed distribution build, provide PESOLENS_KEYSTORE_PATH and PESOLENS_KEYSTORE_PASSWORD and use alias pesolens. Set PESOLENS_VERSION_CODE above any installed build. Run the following commands with the signing environment set.
 
@@ -26,4 +26,4 @@ Keep the signing identity for future upgrades; changing it prevents in-place upd
 
 Actions reads ANDROID_KEYSTORE_BASE64 and ANDROID_KEYSTORE_PASSWORD from encrypted repository secrets to build a signed release artifact on main. It never signs untrusted pull-request code with the distribution key. Builds without those secrets still produce the clearly labelled debug artifact.
 
-For a signed main build, the publish job attaches PesoLens.apk and SHA256SUMS.txt to a GitHub Release named for the run. Debug artifacts expire after 30 days and signed workflow artifacts after 90 days. To verify a download, compare its SHA-256 hash with SHA256SUMS.txt. App updates require installation of the newer signed APK. Financial data updates appear when the app loads the website.
+When publish_release is selected for a signed main build, the publish job attaches PesoLens.apk and SHA256SUMS.txt to a GitHub Release named for the run. Debug artifacts expire after seven days and signed workflow artifacts after fourteen days. To verify a download, compare its SHA-256 hash with SHA256SUMS.txt. App updates require installation of the newer signed APK. Financial data updates appear when the app loads the website.

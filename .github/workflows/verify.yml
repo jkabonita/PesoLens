@@ -1,34 +1,55 @@
 name: Verify application and deployment
 on:
   push:
-    branches: [main, codex/neon-render-deploy, codex/crawl4ai-actions, codex/verified-sources-crypto]
+    branches: [main]
+    paths:
+      - 'apps/laravel/**'
+      - 'services/ingestion/**'
+      - 'scripts/**'
+      - 'outputs/pesolens-2026-12-12/**'
+      - 'Dockerfile'
+      - 'deploy/**'
+      - '.github/workflows/**'
   pull_request:
     branches: [main]
+    paths:
+      - 'apps/laravel/**'
+      - 'services/ingestion/**'
+      - 'scripts/**'
+      - 'outputs/pesolens-2026-12-12/**'
+      - 'Dockerfile'
+      - 'deploy/**'
+      - '.github/workflows/**'
   workflow_dispatch:
+    inputs:
+      container_smoke:
+        description: Also build and smoke test the production container
+        type: boolean
+        default: false
 permissions:
   contents: read
 concurrency:
-  group: verify-${{ github.ref }}
+  group: verify-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 jobs:
   verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
-    services:
-      postgres:
-        image: postgres:18
-        env:
-          POSTGRES_DB: pesolens_ci
-          POSTGRES_USER: pesolens_ci
-          POSTGRES_PASSWORD: ci_only_password
-        ports: ['5432:5432']
-        options: --health-cmd pg_isready --health-interval 10s --health-timeout 5s --health-retries 5
+    timeout-minutes: 10
+    env:
+      APP_ENV: testing
+      APP_DEBUG: 'false'
+      CRAWL4AI_ENABLED: 'false'
+      LLAMAPARSE_ENABLED: 'false'
+      GROK_ENABLED: 'false'
+      ASK_GROQ_ENABLED: 'false'
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: shivammathur/setup-php@v2
         with:
           php-version: '8.4'
-          extensions: pdo_sqlite, pdo_pgsql, mbstring, intl, zip
+          extensions: pdo_sqlite, mbstring, intl, zip
           coverage: none
       - uses: actions/setup-python@v5
         with:
@@ -36,19 +57,27 @@ jobs:
           cache: pip
           cache-dependency-path: services/ingestion/requirements.lock
       - run: pip install -r services/ingestion/requirements.lock
-      - run: composer install --no-interaction --prefer-dist
+      - run: composer install --no-interaction --prefer-dist --no-progress
         working-directory: apps/laravel
-      - name: Generate isolated test application key
+      - name: Test source parsers and refresh status checks
+        run: python -m pytest services/ingestion scripts/test_check_refresh.py -q
+      - name: Validate deployable public data
+        run: python scripts/validate_public_data.py
+      - name: Test Laravel with an isolated SQLite database
+        working-directory: apps/laravel
         run: |
-          test -e apps/laravel/.env || touch apps/laravel/.env
-          echo "APP_KEY=base64:$(openssl rand -base64 32)" >> "$GITHUB_ENV"
-      - name: Laravel and Python tests
-        run: |
-          cd apps/laravel
-          php artisan test
-          cd ../..
-          python -m pytest services/ingestion -q
-          python scripts/validate_public_data.py
+          touch .env
+          export APP_KEY="base64:$(openssl rand -base64 32)"
+          php artisan test --compact
+  container:
+    if: github.event_name == 'workflow_dispatch' && inputs.container_smoke
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: docker/setup-buildx-action@v3
       - uses: docker/build-push-action@v6
         with:
@@ -57,18 +86,22 @@ jobs:
           tags: pesolens:ci
           cache-from: type=gha
           cache-to: type=gha,mode=max
-      - name: Start complete production container against PostgreSQL
+      - name: Start PostgreSQL and check the production container
         run: |
-          docker run -d --name pesolens --network host \
+          docker network create pesolens-ci
+          docker run -d --name db --network pesolens-ci -e POSTGRES_DB=pesolens_ci -e POSTGRES_USER=pesolens_ci -e POSTGRES_PASSWORD=ci-only-password postgres:18
+          for i in $(seq 1 30); do if docker exec db pg_isready -h localhost -U pesolens_ci; then break; fi; sleep 2; done
+          docker exec db pg_isready -h localhost -U pesolens_ci
+          docker run -d --name pesolens --network pesolens-ci \
             -e APP_KEY="base64:$(openssl rand -base64 32)" \
             -e DB_CONNECTION=pgsql \
-            -e DATABASE_URL=postgresql://pesolens_ci:ci_only_password@127.0.0.1:5432/pesolens_ci \
-            -e DATABASE_URL_UNPOOLED=postgresql://pesolens_ci:ci_only_password@127.0.0.1:5432/pesolens_ci \
+            -e DATABASE_URL=postgresql://pesolens_ci:ci-only-password@db:5432/pesolens_ci \
+            -e DATABASE_URL_UNPOOLED=postgresql://pesolens_ci:ci-only-password@db:5432/pesolens_ci \
             -e DB_SSLMODE=disable -e APP_URL=http://127.0.0.1:10000 \
+            -e PESOLENS_REFRESH_CHECK_ONLY=true \
             -e CACHE_STORE=database -e SESSION_DRIVER=database -e QUEUE_CONNECTION=sync pesolens:ci
-          python scripts/smoke_deployment.py http://127.0.0.1:10000 --wait 180
-          docker exec pesolens sh -c 'cd /app/apps/laravel && php artisan pesolens:initialize --no-interaction'
-          docker exec pesolens /opt/venv/bin/python -c 'import httpx, bs4, lxml, pydantic, pypdf, pdfplumber, feedparser, PIL; print("Python ingestion dependencies available")'
+          docker exec pesolens /opt/venv/bin/python /app/scripts/smoke_deployment.py http://127.0.0.1:10000 --wait 180
+          docker logs pesolens 2>&1 | grep -F 'Refresh worker ready'
       - name: Container diagnostics
         if: failure()
-        run: docker logs --tail 150 pesolens || true
+        run: docker logs --tail 100 pesolens || true

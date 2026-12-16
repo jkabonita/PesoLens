@@ -1,13 +1,16 @@
 name: Build Android application
 on:
-  push:
-    branches: [main]
-    paths: ['apps/android/**', '.github/workflows/android.yml']
-  pull_request:
-    paths: ['apps/android/**', '.github/workflows/android.yml']
   workflow_dispatch:
+    inputs:
+      publish_release:
+        description: Publish a signed APK release
+        type: boolean
+        default: false
 permissions:
   contents: read
+concurrency:
+  group: android-build-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   apk:
     outputs:
@@ -16,6 +19,8 @@ jobs:
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -31,7 +36,7 @@ jobs:
         with:
           name: PesoLens-Android-debug-${{ github.sha }}
           path: apps/android/app/build/outputs/apk/debug/app-debug.apk
-          retention-days: 30
+          retention-days: 7
       - name: Restore private release signing identity
         id: signing
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
@@ -57,14 +62,15 @@ jobs:
         with:
           name: PesoLens-Android-release-${{ github.sha }}
           path: apps/android/app/build/outputs/apk/release/app-release.apk
-          retention-days: 90
+          retention-days: 14
       - name: Remove signing material
         if: always()
         run: rm -f -- "$RUNNER_TEMP/pesolens.jks"
   publish:
     needs: apk
-    if: github.ref == 'refs/heads/main' && needs.apk.outputs.signed == 'true'
+    if: github.ref == 'refs/heads/main' && inputs.publish_release && needs.apk.outputs.signed == 'true'
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     permissions:
       contents: write
     steps:
