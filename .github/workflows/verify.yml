@@ -69,6 +69,30 @@ jobs:
           touch .env
           export APP_KEY="base64:$(openssl rand -base64 32)"
           php artisan test --compact
+  deploy:
+    if: github.event_name == 'push'
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: services/ingestion/requirements.lock
+      - run: pip install -r services/ingestion/requirements.lock
+      - name: Trigger the GitHub-backed Render service
+        env:
+          RENDER_DEPLOY_HOOK_URL: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
+        run: python scripts/deploy_render.py
+      - name: Verify the deployed revision and current-rate Ask answer
+        env:
+          DEPLOYMENT_URL: ${{ vars.DEPLOYMENT_URL || 'https://pesolens-neon-render.onrender.com' }}
+          EXPECTED_REVISION: ${{ github.sha }}
+        run: python scripts/smoke_deployment.py "$DEPLOYMENT_URL" --wait 900 --revision "$EXPECTED_REVISION"
   container:
     if: github.event_name == 'workflow_dispatch' && inputs.container_smoke
     needs: verify

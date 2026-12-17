@@ -47,6 +47,13 @@ def smoke(url, wait, revision=None):
         data = money.json()
         assert isinstance(data['section_context'], list) and 'daily' in data['schedule']
         assert 'crypto' in data and 'crypto_news' in data and 'crypto_history' in data
+        ask = client.post('/api/v1/ask', json={'question': 'What is the current peso rate to dollar?'})
+        assert ask.status_code == 200
+        answer = ask.json()
+        assert answer.get('answered_at') and answer.get('answers')
+        assert answer['answers'][0]['title'].startswith('1 USD = ₱')
+        assert 'BSP reference bulletin' in answer['answers'][0]['text']
+        assert answer['answers'][0].get('url', '').startswith('https://')
         if data['crypto_history']:
             assert len(crypto_page.select('[data-crypto-asset]')) == len(data['crypto'])
             assert len(crypto_page.select('[data-chart-range]')) == 2 * len(data['crypto_history'])
