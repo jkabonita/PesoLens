@@ -21,7 +21,7 @@ Route::get('/healthz', function () {
 Route::get('/', MoneyController::class);
 Route::view('/about', 'about', ['pageTitle' => 'About PesoLens'])->name('about');
 Route::get('/wages', DashboardController::class);
-foreach (['economy', 'exchange', 'budgets', 'banks', 'fuel', 'news', 'crypto', 'taxes', 'location'] as $topic) {
+foreach (['economy', 'exchange', 'global', 'budgets', 'banks', 'fuel', 'news', 'crypto', 'taxes', 'location'] as $topic) {
     Route::get('/'.$topic, MoneyController::class)->defaults('topic', $topic);
 }
 Route::get('/sources', MoneyController::class)->defaults('topic', 'source-health');

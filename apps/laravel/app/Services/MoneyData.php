@@ -27,6 +27,7 @@ class MoneyData
         $kinds = match ($topic) {
             'overview' => ['budget', 'economy', 'fx'],
             'exchange' => ['fx'],
+            'global' => ['fx'],
             'economy' => ['economy'],
             'budgets' => ['budget', 'document'],
             'banks' => ['bank_fee', 'institution', 'bank_transfer', 'bank_savings'],
@@ -73,10 +74,16 @@ class MoneyData
         $fxDate = $all->where('kind', 'fx')->max('period');
         $news = $all->where('kind', 'news')->groupBy('key')->map(fn ($rows) => $rows->sortBy(fn ($row) => empty($row['published_at']) ? 2 : (($row['retrieval_method'] ?? '') === 'crawl4ai-google-news' ? 1 : 0)
         )->first())->sortByDesc(fn ($row) => $row['published_at'] ?? '')->values();
+        $globalCodes = collect(['USD', 'SGD', 'JPY', 'EUR', 'AUD', 'SAR', 'HKD', 'CAD', 'GBP']);
+        $globalNews = $news->filter(function ($item) {
+            return preg_match('/remittance|OFW|overseas|cross-border|global|foreign|Japan|Singapore|United States|Saudi|Australia|Canada|Europe|ADB|World Bank/i', ($item['title'] ?? '').' '.($item['description'] ?? ''));
+        })->take(12)->values();
 
         return [
             'brand' => 'PesoLens', 'fx' => $all->where('kind', 'fx')->where('period', $fxDate)->sortBy('key')->values(),
             'fx_date' => $fxDate, 'economy' => $all->where('kind', 'economy')->unique('key')->values(),
+            'global_fx' => $all->where('kind', 'fx')->whereIn('key', $globalCodes)->sortBy(fn ($item) => $globalCodes->search($item['key']))->values(),
+            'global_news' => $globalNews,
             'crypto' => $all->where('kind', 'crypto')->unique('key')->sortBy('rank')->values(),
             'crypto_history' => $all->where('kind', 'crypto_history')->sortByDesc('provider_updated_at')->unique('key')->keyBy('key'),
             'news_checked_at' => $sources->filter(fn ($source) => $source->status === 'ok' && str_ends_with($source->name, ' headlines'))->max('checked_at'),

@@ -53,7 +53,7 @@
     </section>
 </div>
 <section class="tool-shelf"><h2>Everyday tools</h2><div>
-    @foreach([['taxes','calculator','Take-home pay','Estimate your monthly pay after deductions.'],['wages','wallet','Regional wages','Compare daily wages and household costs.'],['banks','card','Bank fees','Compare InstaPay and PESONet fees.'],['exchange','exchange','Currency converter','Convert using BSP reference rates.']] as [$path,$icon,$title,$copy])
+    @foreach([['taxes','calculator','Take-home pay','Estimate your monthly pay after deductions.'],['wages','wallet','Regional wages','Compare daily wages and household costs.'],['banks','card','Bank fees','Compare InstaPay and PESONet fees.'],['exchange','exchange','Currency converter','Convert using BSP reference rates.'],['global','exchange','Global money links','Track currencies and Philippine connections abroad.']] as [$path,$icon,$title,$copy])
     <a href="/{{ $path }}">@include('partials.icon',['name'=>$icon])<h3>{{ $title }}</h3><p>{{ $copy }}</p></a>
     @endforeach
 </div></section>

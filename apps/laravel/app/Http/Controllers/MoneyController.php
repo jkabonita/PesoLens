@@ -24,7 +24,7 @@ class MoneyController extends Controller
             'sectors' => $payload['budgets']->filter(fn ($row) => $row['stage'] === 'enacted' && $row['fiscal_year'] === ($enacted['fiscal_year'] ?? null) && ! str_ends_with($row['key'], '-total'))->sortByDesc('value'),
             'regionNames' => PhilippineRegion::NAMES,
         ];
-        $titles = ['economy' => 'Economy & inflation', 'exchange' => 'Official exchange rates', 'budgets' => 'Public budgets', 'banks' => 'Banks & e-wallets', 'fuel' => 'Fuel watch', 'news' => 'Money headlines', 'crypto' => 'Crypto market watch', 'taxes' => 'Tax & take-home pay', 'location' => 'Your region', 'source-health' => 'Sources & freshness'];
+        $titles = ['economy' => 'Economy & inflation', 'exchange' => 'Official exchange rates', 'global' => 'Global money links', 'budgets' => 'Public budgets', 'banks' => 'Banks & e-wallets', 'fuel' => 'Fuel watch', 'news' => 'Money headlines', 'crypto' => 'Crypto market watch', 'taxes' => 'Tax & take-home pay', 'location' => 'Your region', 'source-health' => 'Sources & freshness'];
         if ($topic) {
             abort_unless(isset($titles[$topic]), 404);
 
