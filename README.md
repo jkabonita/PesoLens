@@ -1,8 +1,45 @@
 # PesoLens
 
-**Philippine public funds and everyday money.** A Laravel + Python app for Philippine wages, inflation, budgets, official FX, bank/e-wallet fees, fuel, Philippine news, crypto and take-home pay. Local development uses SQLite; the live Render application uses persistent Neon PostgreSQL.
+**Philippine public finance and everyday money.** I designed and built PesoLens as a source-linked dashboard for readers comparing public spending, regional wages, economic indicators, and everyday costs. It combines a Laravel web application with Python data collectors, calculators, an English and Filipino question interface, and an Android client. Local development uses SQLite; the hosted Render service stores records in Neon PostgreSQL.
 
-Live app: https://pesolens-neon-render.onrender.com. See [DEPLOYMENT.md](DEPLOYMENT.md) for hosted setup and verification.
+Live app: https://pesolens-neon-render.onrender.com · [Portfolio case study](https://jancee.vercel.app/projects/pesolens) · [Source repository](https://github.com/jkabonita/PesoLens#readme)
+
+[![PHP](https://img.shields.io/badge/PHP-8.3%2B-777BB4?logo=php&logoColor=white)](https://www.php.net/)
+[![Laravel](https://img.shields.io/badge/Laravel-13-FF2D20?logo=laravel&logoColor=white)](https://laravel.com/)
+[![Python](https://img.shields.io/badge/Python-3.13-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Neon-4169E1?logo=postgresql&logoColor=white)](https://www.postgresql.org/)
+[![SQLite](https://img.shields.io/badge/SQLite-local-003B57?logo=sqlite&logoColor=white)](https://www.sqlite.org/)
+[![Kotlin](https://img.shields.io/badge/Kotlin-Android-7F52FF?logo=kotlin&logoColor=white)](https://kotlinlang.org/)
+[![Docker](https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=white)](https://www.docker.com/)
+[![GitLab CI](https://img.shields.io/badge/GitLab-CI%2FCD-FC6D26?logo=gitlab&logoColor=white)](https://about.gitlab.com/)
+[![Render](https://img.shields.io/badge/Render-hosting-46E3B7?logo=render&logoColor=111827)](https://render.com/)
+
+## Product screenshots
+
+| Public-money dashboard | Budget comparison | Take-home pay calculator |
+| --- | --- | --- |
+| ![PesoLens dashboard with dated indicators, budget sectors, and economic trends](docs/screenshots/money-dashboard.webp) | ![PesoLens enacted budget and executive proposal comparison](docs/screenshots/budget-comparison.webp) | ![PesoLens take-home pay estimate with deductions](docs/screenshots/take-home-pay.webp) |
+
+## Feature highlights
+
+- Compare ten priority sectors across the enacted national budget and the following-year executive proposal with links to source publications.
+- Explore monthly inflation, unemployment, international reserves, official exchange rates, fuel, crypto, and Philippine financial news.
+- Compare minimum wages across all 18 regions, estimate payroll deductions, and check bank or e-wallet transfer fees.
+- Ask a budget question in English or Filipino and inspect dated source cards for the retrieved figures.
+- Review source freshness and the latest saved data when a publisher is temporarily unavailable.
+
+## Technology stack
+
+| Layer | Technologies | Purpose |
+| --- | --- | --- |
+| Web application | PHP 8.3+, Laravel 13, Blade, JavaScript, CSS, SVG | Serves responsive pages, calculators, APIs, and source-linked answers. |
+| Data ingestion | Python 3.13, HTTPX, Beautiful Soup, feedparser, lxml, pypdf, pdfplumber, Pydantic | Collects and validates dated reports, tables, PDFs, and publisher feeds. |
+| Question assistance | SQL-based retrieval, optional Groq summaries, Crawl4AI and LlamaParse fallbacks | Matches saved records to questions, with bounded optional summaries and source recovery. |
+| Storage | Neon PostgreSQL in production, SQLite locally | Keeps dated observations available to the hosted service and local setup. |
+| Android client | Kotlin, Android WebView | Presents the shared dashboard with native navigation and permission controls. |
+| Quality and delivery | PHPUnit, pytest, Playwright, Docker, GitLab CI/CD, GitHub Actions, Render | Checks application changes, refreshes public datasets, and hosts the application and worker. |
+
+See [DEPLOYMENT.md](DEPLOYMENT.md) for hosted setup and verification.
 
 ## Run locally
 
