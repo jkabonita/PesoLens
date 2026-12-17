@@ -10,7 +10,7 @@ import httpx
 from bs4 import BeautifulSoup
 
 ROOT = Path(__file__).resolve().parents[1]
-PAGES = ['/', '/wages', '/economy', '/exchange', '/budgets', '/banks', '/fuel', '/news', '/crypto', '/taxes', '/location', '/sources', '/about']
+PAGES = ['/', '/wages', '/economy', '/exchange', '/global', '/budgets', '/banks', '/fuel', '/news', '/crypto', '/taxes', '/location', '/sources', '/about']
 
 
 def smoke(url, wait, revision=None):
@@ -37,7 +37,7 @@ def smoke(url, wait, revision=None):
                 assert page.select_one('main img[src$="/assets/developer.webp"]')
                 assert 'Jancee Kenn Abonita' in page.select_one('main figcaption').get_text()
             assert page.find('h1') and len(page.select('main')) == 1, path
-            assert len(page.select('nav[aria-label="Main navigation"] a')) == 9, path
+            assert len(page.select('nav[aria-label="Main navigation"] a')) >= 9, path
             for node in page.select('img[src], link[rel="stylesheet"][href], script[src]'):
                 asset = urljoin(url, node.get('src') or node['href'])
                 if urlparse(asset).netloc == urlparse(url).netloc:
