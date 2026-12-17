@@ -2,7 +2,7 @@ services:
   - type: web
     name: pesolens-neon-render
     runtime: docker
-    repo: https://gitlab.com/jkabonita/pesolens
+    repo: https://github.com/jkabonita/PesoLens
     branch: main
     region: singapore
     plan: free

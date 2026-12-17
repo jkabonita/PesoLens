@@ -44,7 +44,7 @@ def check(mode=None, wait=2400):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--mode', choices=MODES, help='Defaults to the GitLab schedule description')
+    parser.add_argument('--mode', choices=MODES, help='Defaults to the hosted schedule description')
     parser.add_argument('--wait', type=int, default=2400, help='Maximum polling time in seconds, 0 to 2400')
     args = parser.parse_args()
     check(args.mode, args.wait)

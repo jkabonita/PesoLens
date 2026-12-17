@@ -66,3 +66,4 @@
 .experience .fuel-card strong.fuel-range{font-size:clamp(19px,1.65vw,26px);letter-spacing:-.65px;line-height:1.55;white-space:normal}.fuel-range small{display:block}.experience .fuel-card .period-pill{white-space:normal}
 @media(max-width:1020px){.experience .site-header #mobile-nav:not([hidden]){column-gap:12px}.experience .site-header #mobile-nav a{font-size:14px}}
 #answer{overflow-wrap:anywhere}#answer .ask-summary{border-left:3px solid #008263;padding-left:14px;margin:0 0 18px}#answer .ask-summary strong{font-size:12px;letter-spacing:.04em;color:#006451}#answer .ask-summary p{margin:4px 0;font-size:15px}#answer article.saved-answer small{color:#844d0a;font-weight:600}
+#answer .ask-as-of{display:block;color:var(--muted);font-size:11px;margin:0 0 12px}

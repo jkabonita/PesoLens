@@ -39,6 +39,10 @@
             const data = await res.json();
             if (pending !== request) return;
             answer.replaceChildren();
+            if (data.answered_at) {
+                const asOf = node(answer, 'small', 'Answered from PesoLens records at ' + new Intl.DateTimeFormat('en-PH', {timeZone:'Asia/Manila', dateStyle:'medium', timeStyle:'short'}).format(new Date(data.answered_at)) + ' PHT');
+                asOf.className = 'ask-as-of';
+            }
             if (data.summary) {
                 const summary = node(answer, 'section', '');
                 summary.className = 'ask-summary';

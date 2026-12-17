@@ -11,7 +11,7 @@ class HostedRefreshWorker extends Command
 {
     protected $signature = 'pesolens:hosted-refresh {--check : Check worker dependencies without requesting source data}';
 
-    protected $description = 'Catch up on scheduled source checks in the GitLab-backed Render service';
+    protected $description = 'Catch up on scheduled source checks in the GitHub-backed Render service';
 
     public function handle(HostedRefresh $refresh): int
     {

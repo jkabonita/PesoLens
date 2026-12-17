@@ -43,7 +43,7 @@ All pages share the same desktop/mobile navigation and footer, including /wages.
 
 ## Automatic updates
 
-Render deploys GitLab main after CI passes. A worker in the web service updates Neon, and [GitLab schedules](DEPLOYMENT.md#hosted-source-updates) verify its progress. In Philippine time, crypto runs hourly at minute 45, headlines every three hours at minute 15, and economic, budget, bank, fuel and tax sources plus section links daily at 09:05. Official FX runs weekdays at 10:30. Regional wage checks run on Tuesdays at 08:00. Institution images ship with each release. After sleep, the worker catches up on the most recent check for each feed. Check /sources for actual retrieval times.
+Render deploys GitHub main after CI passes. A worker in the web service updates Neon and GitHub Actions verifies hosted progress. In Philippine time, crypto runs hourly at minute 45, headlines every three hours at minute 15, and economic, budget, bank, fuel and tax sources plus section links daily at 09:05. Official FX runs weekdays at 10:30. Regional wage checks run on Tuesdays at 08:00. Institution images ship with each release. After sleep, the worker catches up on the most recent check for each feed. Check /sources for actual retrieval times.
 
 ~~~powershell
 php apps/laravel/artisan sahod:refresh
@@ -67,7 +67,7 @@ The Philippine news registry in services/ingestion/news_sources.json covers 36 n
 
 Coverage is broad, not every public record, bank product, fee channel or perk. Senate/ABS-CBN/BusinessMirror/Panay News/Maya restrictions and the Pag-IBIG circular challenge are visible; missing rates are not guessed. The calculator labels its Pag-IBIG assumption and changed legal sources require review. Treasury auction yields are linked only. Some official sites restrict image retrieval; unavailable logos keep labelled initials. Browser permission decisions cannot be forced to re-prompt. Reference FX excludes retail spreads; older DOE reports are dated; forecasts are not implemented price changes.
 
-[ARCHITECTURE.md](ARCHITECTURE.md) provides CLI/database/source contracts, privacy, schedules and the Android client. Public JSON/CSV exports and the original all-region XLSX are under outputs. GitHub runs bounded code checks for relevant changes. Its scheduled refresh updates Neon, commits validated snapshot exports on applicable refresh modes, and requests a verified Render deployment. GitLab main also passes deployment checks before Render builds the release, and Neon retains data across restarts.
+[ARCHITECTURE.md](ARCHITECTURE.md) provides CLI/database/source contracts, privacy, schedules and the Android client. Public JSON/CSV exports and the original all-region XLSX are under outputs. GitHub runs bounded code checks for relevant changes. Its scheduled refresh updates Neon, commits validated snapshot exports on applicable refresh modes, and requests a verified Render deployment. Neon retains data across restarts.
 
 The GitHub source refresh remains scheduled, while Docker verification and Android delivery are manual. See [deployment and CI](DEPLOYMENT.md) for workflow time limits, permissions and recovery.
 

@@ -28,7 +28,7 @@ def test_daily_check_waits_for_all_related_modes_and_uses_only_public_status(mon
     assert all(url == 'https://example.test/api/v1/refresh-status' and 0 < timeout <= 30 for url, timeout in calls)
 
 
-def test_gitlab_schedule_still_selects_mode_without_arguments(monkeypatch):
+def test_hosted_schedule_still_selects_mode_without_arguments(monkeypatch):
     monkeypatch.setenv('DEPLOYMENT_URL', 'https://example.test')
     monkeypatch.setenv('CI_PIPELINE_SCHEDULE_DESCRIPTION', 'News and confirmed fuel reports')
     monkeypatch.setattr(check_refresh, 'urlopen', lambda *a, **kw: response({'news': 'ok'}))

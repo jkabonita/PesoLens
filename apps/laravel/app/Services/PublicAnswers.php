@@ -52,7 +52,7 @@ final class PublicAnswers
         if (preg_match('/\b(news|headlines?|balita)\b/', $q)) {
             $answers = $this->headlines($q, $years, $period);
 
-            return $answers ? ['message' => 'Publisher headlines', 'answers' => $answers] : $missing;
+            return $answers ? ['message' => 'Publisher headlines', 'answered_at' => now('Asia/Manila')->toIso8601String(), 'answers' => $answers] : $missing;
         }
         $regional = $this->regional->lookup($q, $years, $period);
         if ($regional !== null) {
@@ -88,18 +88,30 @@ final class PublicAnswers
         $budget = $targets || preg_match('/\b(budget|badyet|pondo|funds|appropriations?|gaa|nep)\b/', $q);
         $proposal = preg_match('/\b(proposal|proposed|panukala|nep)\b/', $q);
         $enacted = preg_match('/\b(enacted|signed|gaa|approved)\b/', $q);
-        $codes = preg_split('/ +/', strtoupper(str_replace('usd coin', '', $q)));
+        $knownCodes = DB::table('money_records')->where('kind', 'fx')->distinct()->pluck('record_key')
+            ->map(fn ($code) => strtoupper($code))->all();
+        $codes = array_values(array_intersect(preg_split('/ +/', strtoupper(str_replace('usd coin', '', $q))), $knownCodes));
         if ($overview) {
             $codes[] = 'USD';
         }
-        foreach (['SGD' => 'singapore dollars?', 'AUD' => 'australian dollars?', 'CAD' => 'canadian dollars?', 'USD' => 'us dollars?|dolyar|dollars?', 'JPY' => 'yen', 'EUR' => 'euros?', 'GBP' => 'british pounds?'] as $code => $pattern) {
+        foreach (['SGD' => 'singapore dollars?', 'AUD' => 'australian dollars?', 'CAD' => 'canadian dollars?', 'USD' => 'us dollars?|dolyar|dollars?', 'JPY' => 'yen', 'EUR' => 'euros?', 'GBP' => 'british pounds?', 'SAR' => 'saudi riyals?', 'HKD' => 'hong kong dollars?'] as $code => $pattern) {
             if (preg_match('/\b(?:'.$pattern.')\b/', $q)) {
-                $codes[] = $code;
+                if (in_array($code, $knownCodes, true)) {
+                    $codes[] = $code;
+                }
                 break;
             }
         }
+        if (preg_match('/\b(?:dollar|peso to dollar)\b/', $q) && in_array('USD', $knownCodes, true)) {
+            $codes[] = 'USD';
+        }
+        // A current peso-rate question without a named currency defaults to the USD reference rate.
+        if (! $codes && preg_match('/\b(?:current|today|now|right now|latest|ngayon)\b/', $q)
+            && preg_match('/\b(?:peso|php|rate|palitan|exchange|forex|fx)\b/', $q)) {
+            $codes[] = 'USD';
+        }
         $crypto = array_intersect($keys, ['bitcoin', 'ethereum', 'solana', 'tether', 'usd-coin']);
-        $codes = array_values(array_filter($codes, fn ($c) => strlen($c) === 3 && $c !== 'PHP' && ($c !== 'USD' || ! $crypto)));
+        $codes = array_values(array_unique(array_filter($codes, fn ($c) => in_array($c, $knownCodes, true) && ($c !== 'USD' || ! $crypto))));
         if (! $budget && ! $keys && ! $codes) {
             return $missing;
         }
@@ -164,7 +176,10 @@ final class PublicAnswers
                 $path = '/budgets';
             } elseif ($row['kind'] === 'fx') {
                 $title = '1 '.$row['key'].' = ₱'.rtrim(rtrim(number_format($value, 6), '0'), '.');
-                $text = 'BSP reference rate for '.$period.' before spreads and transfer fees.';
+                $bulletinDate = Carbon::parse($period, 'Asia/Manila')->format('M j, Y');
+                $checkedAt = Carbon::parse($row['checked_at'], 'UTC')->timezone('Asia/Manila')->format('M j, Y H:i');
+                $inverse = $value > 0 ? rtrim(rtrim(number_format(1 / $value, 8), '0'), '.') : null;
+                $text = 'BSP reference bulletin for '.$bulletinDate.'. ₱1 = '.$inverse.' '.$row['key'].' before spreads and transfer fees. PesoLens checked this record at '.$checkedAt.' PHT.';
                 $path = '/exchange';
             } elseif ($row['kind'] === 'crypto') {
                 $title .= ' · '.Carbon::parse($period)->timezone('Asia/Manila')->format('M j, Y H:i').' PHT';
@@ -190,7 +205,7 @@ final class PublicAnswers
 
     private function respond(string $question, array $answers): array
     {
-        return ['message' => 'Matching published figures', 'answers' => $answers,
+        return ['message' => 'Matching published figures', 'answered_at' => now('Asia/Manila')->toIso8601String(), 'answers' => $answers,
             'summary' => $this->summary->generate($question, $answers)];
     }
 

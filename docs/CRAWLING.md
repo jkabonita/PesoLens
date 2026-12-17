@@ -1,6 +1,6 @@
 # Crawling and crypto operations
 
-PesoLens uses scheduled ingestion and serves saved observations from Neon. Page views do not contact publishers, Crawl4AI, LlamaParse or market APIs. The hosted Laravel worker on Render checks for due jobs. GitLab schedules can wake the service and verify completion.
+PesoLens uses scheduled ingestion and serves saved observations from Neon. Page views do not contact publishers, Crawl4AI, LlamaParse or market APIs. The hosted Laravel worker on Render checks for due jobs. GitHub Actions schedules wake the service and verify completion.
 
 ## Philippine source coverage
 

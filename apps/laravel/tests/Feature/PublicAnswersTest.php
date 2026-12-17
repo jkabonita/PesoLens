@@ -40,4 +40,17 @@ class PublicAnswersTest extends TestCase
         $this->postJson('/api/v1/ask', ['question' => 'inflation rate'])->assertOk()->assertJsonCount(1, 'answers')->assertSee('4% year on year');
         $this->postJson('/api/v1/ask', ['question' => 'inflation in 2025'])->assertOk()->assertSee('3% year on year');
     }
+
+    public function test_current_peso_rate_defaults_to_usd_and_shows_bulletin_and_answer_timestamps(): void
+    {
+        $today = now('Asia/Manila')->toDateString();
+        $data = ['kind' => 'fx', 'key' => 'USD', 'period' => $today, 'title' => 'USD', 'value' => 58.25, 'country' => 'UNITED STATES'];
+        DB::table('money_records')->insert(['fingerprint' => hash('sha256', 'current-usd'), 'kind' => 'fx', 'record_key' => 'USD', 'title' => 'USD', 'period' => $today,
+            'checked_at' => now('UTC')->subMinutes(4), 'source_url' => 'https://www.bsp.gov.ph/Statistics/RERB/RERB.xlsx', 'source_name' => 'BSP', 'payload' => json_encode($data)]);
+
+        $this->postJson('/api/v1/ask', ['question' => 'What is the current peso rate to dollar?'])
+            ->assertOk()->assertJsonPath('answers.0.title', '1 USD = ₱58.25')
+            ->assertSee('0.01716738 USD')->assertSee('PHT')->assertJsonPath('summary', null)
+            ->assertJsonStructure(['answered_at']);
+    }
 }

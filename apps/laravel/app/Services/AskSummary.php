@@ -17,6 +17,10 @@ final class AskSummary
         }
         $filipino = preg_match('/\b(magkano|ano|ang|ng|sa|kumpara|ihambing|ipaliwanag|sahod|sweldo|edukasyon|kalusugan|badyet|implasyon|inflasyon|palitan)\b/', $question);
         $explain = preg_match('/\b(explain|means?|meaning|ipaliwanag|ibig sabihin)\b/', $question);
+        // Exact exchange-rate lookups stay numeric; explicit explain requests may use the configured model.
+        if (count($answers) === 1 && ($answers[0]['path'] ?? null) === '/exchange' && ! $explain) {
+            return null;
+        }
         // A short direct lookup already fits on a single card.
         if (count($answers) === 1 && ! $filipino && ! $explain && str_word_count($question) <= 3) {
             return null;
