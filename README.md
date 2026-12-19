@@ -2,6 +2,10 @@
 
 **Philippine public finance and everyday money.** I designed and built PesoLens as a source-linked dashboard for readers comparing public spending, regional wages, economic indicators, and everyday costs. It combines a Laravel web application with Python data collectors, calculators, an English and Filipino question interface, and an Android client. Local development uses SQLite; the hosted Render service stores records in Neon PostgreSQL.
 
+PesoLens exists to make scattered public records easier to understand and verify. Its purpose is to help people connect national budget decisions with regional wages and everyday money questions, while keeping the date, scope, and original source visible beside the figures. It is intended for Philippine residents, workers, students, journalists, civic groups, and anyone who needs a clear starting point for exploring public financial information.
+
+Read the [project overview](docs/PROJECT_OVERVIEW.md) for its purpose, intended readers, product principles, and data flow.
+
 Live app: https://pesolens-neon-render.onrender.com · [Portfolio case study](https://jancee.vercel.app/projects/pesolens) · [Source repository](https://github.com/jkabonita/PesoLens#readme)
 
 [![PHP](https://img.shields.io/badge/PHP-8.3%2B-777BB4?logo=php&logoColor=white)](https://www.php.net/)
@@ -11,7 +15,7 @@ Live app: https://pesolens-neon-render.onrender.com · [Portfolio case study](ht
 [![SQLite](https://img.shields.io/badge/SQLite-local-003B57?logo=sqlite&logoColor=white)](https://www.sqlite.org/)
 [![Kotlin](https://img.shields.io/badge/Kotlin-Android-7F52FF?logo=kotlin&logoColor=white)](https://kotlinlang.org/)
 [![Docker](https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=white)](https://www.docker.com/)
-[![GitLab CI](https://img.shields.io/badge/GitLab-CI%2FCD-FC6D26?logo=gitlab&logoColor=white)](https://about.gitlab.com/)
+[![GitHub Actions](https://img.shields.io/badge/GitHub-Actions-2088FF?logo=githubactions&logoColor=white)](https://github.com/features/actions)
 [![Render](https://img.shields.io/badge/Render-hosting-46E3B7?logo=render&logoColor=111827)](https://render.com/)
 
 ## Product screenshots
@@ -28,6 +32,14 @@ Live app: https://pesolens-neon-render.onrender.com · [Portfolio case study](ht
 - Ask a budget question in English or Filipino and inspect dated source cards for the retrieved figures.
 - Review source freshness and the latest saved data when a publisher is temporarily unavailable.
 
+## What PesoLens is for
+
+Public budgets, wage orders, economic releases, tax rules, and bank fees are published by different institutions and often use different formats and reporting periods. That makes basic questions harder to answer: What changed between a proposal and an enacted budget? How does a regional wage compare with estimated take-home pay? Which period does an inflation figure describe, and where was it published?
+
+PesoLens brings these records into one browsable reference. It labels budget stages separately, presents wage and payroll calculations with their assumptions, groups dated economic observations into trends, and links figures and answers to their source publications. When a publisher is unavailable, the app can continue showing the latest saved observation with its date and source status.
+
+The project is a research and information tool. It does not claim complete coverage of every government dataset or financial product, does not treat a proposal as enacted spending, and does not invent missing values. Estimates depend on displayed inputs and documented assumptions. See [accuracy and limits](#accuracy-and-limits) and the [project overview](docs/PROJECT_OVERVIEW.md).
+
 ## Technology stack
 
 | Layer | Technologies | Purpose |
@@ -37,7 +49,7 @@ Live app: https://pesolens-neon-render.onrender.com · [Portfolio case study](ht
 | Question assistance | SQL-based retrieval, optional Groq summaries, Crawl4AI and LlamaParse fallbacks | Matches saved records to questions, with bounded optional summaries and source recovery. |
 | Storage | Neon PostgreSQL in production, SQLite locally | Keeps dated observations available to the hosted service and local setup. |
 | Android client | Kotlin, Android WebView | Presents the shared dashboard with native navigation and permission controls. |
-| Quality and delivery | PHPUnit, pytest, Playwright, Docker, GitLab CI/CD, GitHub Actions, Render | Checks application changes, refreshes public datasets, and hosts the application and worker. |
+| Quality and delivery | PHPUnit, pytest, Playwright, Docker, GitHub Actions, Render | Checks application changes, refreshes selected public datasets, and hosts the application and worker. |
 
 See [DEPLOYMENT.md](DEPLOYMENT.md) for hosted setup and verification.
 
