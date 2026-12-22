@@ -4,7 +4,7 @@ from datetime import datetime, timezone, timedelta
 import httpx
 import pytest
 
-from crypto import COINS, parse_market, parse_history, collect_crypto
+from crypto import COINS, PAPRIKA_IDS, parse_market, parse_coinpaprika, parse_history, collect_crypto
 from llamaparse_client import LlamaParser, ParseError, ENDPOINT
 from expansion import parse_markdown_links, parse_feed
 
@@ -13,6 +13,52 @@ def markets():
     return [{'id':key,'name':key.title(),'symbol':'BTC','last_updated':datetime.now(timezone.utc).isoformat(),
              'current_price':10,'market_cap':1000,'total_volume':100,'market_cap_rank':1,
              'price_change_percentage_24h':-1,'price_change_percentage_7d_in_currency':2} for key in COINS]
+
+
+def paprika_markets():
+    return [{'id':key,'name':value.title(),'symbol':'BTC','rank':1,
+             'last_updated':datetime.now(timezone.utc).isoformat(),
+             'quotes':{'USD':{'price':10,'market_cap':1000,'volume_24h':100,
+                              'percent_change_24h':-1,'percent_change_7d':2}}} for key,value in PAPRIKA_IDS.items()]
+
+
+def test_independent_quotes_preserve_timestamps_and_unavailable_fields():
+    data=paprika_markets();rows=parse_coinpaprika(json.dumps(data),'CoinPaprika')
+    assert {row['key'] for row in rows}==COINS
+    assert rows[0]['provider_updated_at']==data[0]['last_updated']
+    assert rows[0]['value']==10 and rows[0]['change_24h_percent']==-1
+    assert rows[0]['asset_url']=='https://coinpaprika.com/coin/btc-bitcoin/'
+    assert all(row['high_24h'] is None and row['low_24h'] is None for row in rows)
+    for bad in [data[:-1],data+[data[0]],{'error':'unavailable'}]:
+        with pytest.raises(ValueError):parse_coinpaprika(json.dumps(bad),'CoinPaprika')
+
+
+@pytest.mark.parametrize('field,value',[('price',False),('price',0),('market_cap',float('nan')),('volume_24h',-1)])
+def test_independent_provider_cannot_bypass_numeric_validation(field,value):
+    data=paprika_markets();data[0]['quotes']['USD'][field]=value
+    with pytest.raises(ValueError):parse_coinpaprika(json.dumps(data),'CoinPaprika')
+
+
+def test_independent_provider_rejects_stale_or_missing_usd_quotes():
+    data=paprika_markets();data[0]['last_updated']=(datetime.now(timezone.utc)-timedelta(days=1)).isoformat()
+    with pytest.raises(ValueError):parse_coinpaprika(json.dumps(data),'CoinPaprika')
+    data=paprika_markets();data[0]['quotes']={}
+    with pytest.raises(ValueError):parse_coinpaprika(json.dumps(data),'CoinPaprika')
+
+
+def test_two_provider_outages_recover_quotes_without_fabricating_history():
+    class Fetcher:
+        def __init__(self):self.calls=[];self.errors=[]
+        def get(self,name,url,daily,ttl_seconds):
+            self.calls.append(name)
+            assert ttl_seconds==3000
+            if name=='CoinPaprika public fallback':return json.dumps(paprika_markets())
+            raise ValueError('Upstream unavailable or rate limited')
+        def invalid(self,name,error):self.errors.append(name)
+    f=Fetcher();records=[];collect_crypto(f,records)
+    assert len(records)==5 and all(row['kind']=='crypto' for row in records)
+    assert all(row['provider']=='CoinPaprika public fallback' for row in records)
+    assert f.calls.count('CoinPaprika public fallback')==1 and len(f.calls)==13
 
 
 def test_market_requires_all_core_coins_and_preserves_provider_timestamp():

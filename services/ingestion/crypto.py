@@ -7,6 +7,9 @@ from datetime import datetime, timezone, timedelta
 AGGREGATOR = 'https://crypto-data-aggregator.modelcontextprotocol.name/api/market/coins?type=top&limit=20'
 COINS = {'bitcoin', 'ethereum', 'solana', 'tether', 'usd-coin'}
 COINGECKO = 'https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=bitcoin,ethereum,solana,tether,usd-coin&price_change_percentage=24h,7d'
+COINPAPRIKA = 'https://api.coinpaprika.com/v1/tickers?quotes=USD'
+PAPRIKA_IDS = {'btc-bitcoin': 'bitcoin', 'eth-ethereum': 'ethereum', 'sol-solana': 'solana',
+               'usdt-tether': 'tether', 'usdc-usd-coin': 'usd-coin'}
 
 
 def numeric(value, minimum=0, maximum=1e16):
@@ -53,11 +56,37 @@ def parse_market(content, provider):
     return list(rows.values())
 
 
+def parse_coinpaprika(content, provider):
+    data = json.loads(content)
+    if not isinstance(data, list) or len(data) > 10000:
+        raise ValueError('CoinPaprika response must contain a bounded ticker list')
+    normalized = []
+    for coin in data:
+        if not isinstance(coin, dict) or coin.get('id') not in PAPRIKA_IDS:
+            continue
+        quote = coin.get('quotes', {}).get('USD') if isinstance(coin.get('quotes'), dict) else None
+        if not isinstance(quote, dict):
+            raise ValueError('CoinPaprika USD quote missing')
+        normalized.append({
+            'id': PAPRIKA_IDS[coin['id']], 'name': coin.get('name'), 'symbol': coin.get('symbol'),
+            'last_updated': coin.get('last_updated'), 'market_cap_rank': coin.get('rank'),
+            'current_price': quote.get('price'), 'market_cap': quote.get('market_cap'),
+            'total_volume': quote.get('volume_24h'), 'price_change_percentage_24h': quote.get('percent_change_24h'),
+            'price_change_percentage_7d_in_currency': quote.get('percent_change_7d'),
+            **{field: coin.get(field) for field in ('circulating_supply', 'total_supply', 'max_supply')},
+        })
+    rows = parse_market(json.dumps(normalized), provider)
+    ids = {value: key for key, value in PAPRIKA_IDS.items()}
+    return [{**row, 'asset_url': 'https://coinpaprika.com/coin/' + ids[row['key']] + '/'} for row in rows]
+
+
 def collect_crypto(fetcher, records):
-    for name, url in [('Crypto Data Aggregator', AGGREGATOR), ('CoinGecko direct fallback', COINGECKO)]:
+    for name, url, parser in [('Crypto Data Aggregator', AGGREGATOR, parse_market),
+            ('CoinGecko direct fallback', COINGECKO, parse_market),
+            ('CoinPaprika public fallback', COINPAPRIKA, parse_coinpaprika)]:
         try:
             content = fetcher.get(name,url,True,ttl_seconds=3000)
-            rows = parse_market(content,name)
+            rows = parser(content,name)
             records.extend({**row,'source_name':name,'source_url':url} for row in rows)
             break
         except Exception as error:

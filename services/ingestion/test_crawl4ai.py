@@ -11,6 +11,19 @@ import money
 from refresh import fetch
 
 URL = 'https://www.dzrh.com.ph/'
+
+
+@pytest.mark.parametrize('url',['https://api.coinpaprika.com/v1/tickers?quotes=USD',
+                                'https://api.coingecko.com/api/v3/coins/markets'])
+def test_market_api_failures_never_use_metered_html_fallback(monkeypatch,tmp_path,url):
+    monkeypatch.setenv('CRAWL4AI_ENABLED','true')
+    f=money.Fetcher(tmp_path)
+    f.client.close()
+    f.client=httpx.Client(transport=httpx.MockTransport(lambda _:httpx.Response(403)))
+    monkeypatch.setattr(f.crawler,'get',lambda *args:pytest.fail('JSON API sent to HTML crawler'))
+    with pytest.raises(httpx.HTTPStatusError):f.get('Market API',url,True,ttl_seconds=3000)
+    assert f.checks[-1]['status']=='failed'
+
 HTML = '<html><title>News</title><article><h2>Philippine inflation and bank rates</h2><p>' + 'Verified reporting. ' * 15 + '</p></article></html>'
 
 

@@ -18,7 +18,7 @@ NOW=lambda:datetime.now(timezone.utc)
 HOSTS={'www.bsp.gov.ph','www.dbm.gov.ph','doe.gov.ph','d24qbtp4vooyzi.cloudfront.net','www.gotyme.com.ph','www.maribank.ph','www.ownbank.com','www.mayabank.ph','www.senate.gov.ph','www.pna.gov.ph','budget-transparency-portal.senate.gov.ph','data.gmanetwork.com','www.gmanetwork.com','www.philstar.com','bworldonline.com','www.bworldonline.com','www.abs-cbn.com','business.inquirer.net','bir-cms-ws.bir.gov.ph','www.bir.gov.ph','www.sss.gov.ph','www.philhealth.gov.ph','www.pagibigfund.gov.ph','www.treasury.gov.ph'}
 for source in json.loads(Path(__file__).with_name('news_sources.json').read_text(encoding='utf-8')):
  HOSTS.update(source['hosts']);HOSTS.add(urlparse(source['url']).hostname)
-HOSTS.update({'crypto-data-aggregator.modelcontextprotocol.name','api.coingecko.com'})
+HOSTS.update({'crypto-data-aggregator.modelcontextprotocol.name','api.coingecko.com','api.coinpaprika.com'})
 for source in json.loads(Path(__file__).with_name('section_sources.json').read_text(encoding='utf-8')):
  host=urlparse(source['url']).hostname;HOSTS.update({host,host.removeprefix('www.'),'www.'+host.removeprefix('www.')})
 BSP='https://www.bsp.gov.ph'

@@ -22,6 +22,8 @@ class CrawlError(ValueError):
 
 
 def html_source(url):
+    if (urlparse(url).hostname or '').startswith('api.'):
+        return False
     path = urlparse(url).path.lower()
     return not (re.search(r'\.(?:pdf|xlsx?|csv|json|xml|zip|png|jpe?g|svg)$', path)
                 or '/_api/' in path or '/api/' in path
