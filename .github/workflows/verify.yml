@@ -8,6 +8,8 @@ on:
       - 'scripts/**'
       - 'outputs/pesolens-2026-12-12/**'
       - 'Dockerfile'
+      - 'render.yaml'
+      - '.dockerignore'
       - 'deploy/**'
       - '.github/workflows/**'
   pull_request:
@@ -18,6 +20,8 @@ on:
       - 'scripts/**'
       - 'outputs/pesolens-2026-12-12/**'
       - 'Dockerfile'
+      - 'render.yaml'
+      - '.dockerignore'
       - 'deploy/**'
       - '.github/workflows/**'
   workflow_dispatch:

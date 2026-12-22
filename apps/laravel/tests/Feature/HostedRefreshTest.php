@@ -21,7 +21,7 @@ class HostedRefreshTest extends TestCase
         $refresh->runDue($run);
         $this->getJson('/api/v1/refresh-status')->assertOk()
             ->assertJsonPath('jobs.fx.due', '2026-12-11T10:30:00+08:00')
-            ->assertJsonPath('jobs.news.state', 'failed')
+            ->assertJsonPath('jobs.news.state', 'retrying')
             ->assertJsonPath('jobs.news.last_success', null)
             ->assertJsonPath('jobs.context.state', 'ok');
         $calls = [];
@@ -83,5 +83,35 @@ class HostedRefreshTest extends TestCase
         (new HostedRefresh)->runDue(fn () => $this->fail('Duplicate worker'));
         $lock->release();
         $this->assertSame('pending', (new HostedRefresh)->status()['daily']['state']);
+    }
+
+    public function test_daily_sources_retry_after_a_temporary_outage_and_stop_after_two_attempts(): void
+    {
+        $this->travelTo(Carbon::parse('2026-12-23 09:07:00', 'Asia/Manila'));
+        $refresh = new HostedRefresh;
+        $refresh->runDue(fn ($command) => ! in_array($command, [
+            'pesolens:refresh --daily', 'pesolens:refresh --context', 'pesolens:refresh --fuel',
+        ], true));
+        foreach (['daily', 'context', 'fuel'] as $mode) {
+            $this->assertSame('retrying', $refresh->status()[$mode]['state']);
+        }
+        $this->travel(299)->seconds();
+        $refresh->runDue(fn () => $this->fail('Retry before provider cooldown'));
+        $this->travel(1)->seconds();
+        $calls = [];
+        $refresh->runDue(function ($command) use (&$calls) {
+            $calls[] = $command;
+
+            return ! str_ends_with($command, '--context');
+        });
+        $this->assertSame(['pesolens:refresh --fuel', 'pesolens:refresh --daily', 'pesolens:refresh --context'], $calls);
+        $this->assertSame('ok', $refresh->status()['daily']['state']);
+        $this->assertSame('2026-12-23T09:12:00+08:00', $refresh->status()['daily']['last_success']);
+        $this->assertSame('failed', $refresh->status()['context']['state']);
+        $this->travel(10)->minutes();
+        $refresh->runDue(fn () => $this->fail('Third attempt in one slot'));
+        $this->travelTo(Carbon::parse('2026-12-24 09:05:00', 'Asia/Manila'));
+        $refresh->runDue(fn () => true);
+        $this->assertSame('ok', $refresh->status()['context']['state']);
     }
 }

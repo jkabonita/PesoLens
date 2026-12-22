@@ -10,7 +10,7 @@
         if (menu.getAttribute('aria-expanded') === 'true' && !e.target.closest('.menu-toggle,#mobile-nav')) menu.click();
     });
     const dialog = find('#ask-dialog'), form = find('#ask-form'), input = form.querySelector('input'), answer = find('#answer');
-    find('[data-ask]').addEventListener('click', () => { dialog.showModal(); input.focus(); });
+    document.querySelectorAll('[data-ask]').forEach(button => button.addEventListener('click', () => { dialog.showModal(); input.focus(); }));
     find('[data-close-ask]').addEventListener('click', () => dialog.close());
     dialog.addEventListener('click', event => {
         const r = dialog.getBoundingClientRect();
@@ -34,8 +34,8 @@
         answer.textContent = 'Checking public records…';
         const timer = setTimeout(() => request.abort(), 16000);
         try {
-            const res = await fetch('/api/v1/ask', {method:'POST', signal:request.signal, headers:{'Content-Type':'application/json', Accept:'application/json'}, body:JSON.stringify({question:input.value.trim()})});
-            if (!res.ok) throw new Error(res.status === 429 ? 'Please wait a minute before asking again.' : 'Try a short question about a public figure or rate.');
+            const res = await fetch('/tools/ask', {method:'POST', credentials:'same-origin', signal:request.signal, headers:{'X-CSRF-TOKEN':find('meta[name=csrf-token]').content, 'Content-Type':'application/json', Accept:'application/json'}, body:JSON.stringify({question:input.value.trim()})});
+            if (!res.ok) throw new Error(res.status === 419 ? 'Your session expired. Reload the page and try again.' : res.status === 429 ? 'Please wait a minute before asking again.' : 'Try a short question about a public figure or rate.');
             const data = await res.json();
             if (pending !== request) return;
             answer.replaceChildren();
@@ -137,4 +137,10 @@
     }));
     indicator.addEventListener('change',()=>{ slider.max=0; draw(); });
     new ResizeObserver(draw).observe(chart);
+})();
+
+(() => {
+    const menu = document.querySelector('.explore-menu');
+    document.addEventListener('click', event => { if (menu && !menu.contains(event.target)) menu.open = false; });
+    document.addEventListener('keydown', event => { if (event.key === 'Escape' && menu?.open) { menu.open = false; menu.querySelector('summary').focus(); } });
 })();

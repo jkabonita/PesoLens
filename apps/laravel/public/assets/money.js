@@ -53,7 +53,8 @@
         location.replace('/wages?region=' + encodeURIComponent(region.value) + location.hash);
     }
     async function post(url, body) {
-        const response = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(body), signal: AbortSignal.timeout(15000) });
+        const response = await fetch(url, { method: 'POST', credentials: 'same-origin', headers: { 'X-CSRF-TOKEN': document.querySelector('meta[name=csrf-token]').content, 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(body), signal: AbortSignal.timeout(15000) });
+        if (response.status === 419) throw new Error('Your session expired. Reload the page and try again.');
         const result = await response.json();
         if (!response.ok) throw new Error(result.message || 'Location lookup failed.');
         return result;
@@ -81,7 +82,7 @@
         const place = await response.json();
         if (!locationEnabled) return;
         if (!response.ok || !place.success) throw new Error('Approximate IP location is unavailable. Select your region manually.');
-        const result = await post('/api/v1/location/map', { country_code: place.country_code, region: place.region, province: place.region, city: place.city });
+        const result = await post('/tools/location/map', { country_code: place.country_code, region: place.region, province: place.region, city: place.city });
         try { sessionStorage.setItem('pesolens-ip-location', JSON.stringify({ at: Date.now(), place: result })); } catch (_) {}
         applyLocation(result, 'IPWhois (approximate IP)');
     }
@@ -96,7 +97,7 @@
                 try {
                     const position = await new Promise((resolve, reject) => navigator.geolocation.getCurrentPosition(resolve, reject, { enableHighAccuracy: false, timeout: 10000, maximumAge: 300000 }));
                     if (!locationEnabled) return;
-                    const result = await post('/api/v1/location/device', { latitude: Math.round(position.coords.latitude * 100) / 100, longitude: Math.round(position.coords.longitude * 100) / 100 });
+                    const result = await post('/tools/location/device', { latitude: Math.round(position.coords.latitude * 100) / 100, longitude: Math.round(position.coords.longitude * 100) / 100 });
                     applyLocation(result, 'OpenStreetMap Nominatim');
                 } catch (error) {
                     if (error.code === 1 || error.code === 2 || error.code === 3) await ipLocation();

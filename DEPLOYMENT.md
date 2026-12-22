@@ -10,13 +10,12 @@ Only application verification starts automatically on relevant main pushes or pu
 | --- | --- | --- | --- |
 | Verify application and deployment | Relevant main pushes, pull requests, or manual | 10 minutes | Python tests, public snapshot validation and Laravel tests |
 | Optional production-container check | Manual verification with container_smoke enabled | 15 minutes | Docker startup, PostgreSQL and hosted worker dependency checks |
-| Refresh public data and merge to main | Scheduled or manual | 60 minutes | Crawl sources, update Neon, validate and commit eligible public snapshots, then request and verify a Render deployment |
-| Check hosted data freshness | Manual | 4 minutes | Read the public Render status endpoint, with at most 120 seconds of polling |
+| Check hosted data freshness | Hourly and after news, daily, FX and weekly slots; or manual | 43 minutes | Wake Render and verify all due worker jobs through the private status endpoint, with at most 40 minutes of polling |
 | Verify live Render deployment | Manual | 6 minutes | Check public pages, APIs, exports, assets and optional deployed commit |
 | Verify Crawl4AI cloud integration | Manual | 5 minutes | One metered publisher check using the configured read key |
 | Build Android application | Manual | 25 minutes | Build and lint APKs, with an explicit option to publish a signed release |
 
-The scheduled GitHub refresh remains enabled. It writes validated observations to Neon; eligible snapshot modes commit exports to GitHub main and request a verified Render deployment. News, crypto, daily and context refreshes update Neon without committing snapshots. Render's hosted worker processes due source jobs. Keep database, crawler and deployment credentials in encrypted settings. The deployment-hook secret is used by the refresh workflow when a snapshot commit is produced. Manual Crawl4AI and Android signing jobs use their specific secrets only when invoked.
+The scheduled GitHub freshness workflow wakes Render and verifies the latest slot of every feed. Only Render's hosted worker fetches sources and writes observations to Neon. The monitor has a read-only repository token and receives only DEPLOYMENT_URL and the server API credential; it has no database, crawler or deployment secrets and never commits snapshots. Code verification triggers the existing Render deployment hook after tests pass and verifies the deployed revision. Manual Crawl4AI and Android signing jobs use their specific secrets only when invoked.
 
 Android debug artifacts expire after seven days and signed artifacts after fourteen days. Publishing a GitHub Release requires selecting publish_release on a main-branch run and supplying the signing secrets.
 
@@ -42,15 +41,21 @@ The supervised worker checks due jobs every 45 seconds and serializes ingestion 
 | Official BSP exchange rates | Weekdays 10:30 |
 | Wage and statistics review | Tuesday 08:00 |
 
-/api/v1/refresh-status reports pending, running, retrying, ok or failed for each mode. A failed crypto check gets one retry after five minutes in the same hourly slot. A successful mode can still include unavailable individual sources. /sources shows those results. Previously validated observations remain available during outages. Wage changes remain candidates for review.
+The private /api/v1/refresh-status endpoint requires a server-held PESOLENS_API_TOKEN (at least 32 securely generated characters) in an Authorization: Bearer header and reports pending, running, retrying, ok or failed for each mode. Every failed feed gets one retry after five minutes in the same slot. A successful mode can still include unavailable individual sources. /sources shows those results. Previously validated observations remain available during outages. Wage changes remain candidates for review.
 
-Hosted schedules wake the existing service and verify job status through scripts/check_refresh.py. The first word of the schedule description selects weekly, daily, fx, news or crypto. A daily check also waits for context and fuel. These jobs do not receive database credentials, scrape sources or commit exports. The CLI supports --mode and --wait for bounded manual checks.
+The refresh-data.yml schedule wakes the existing service through scripts/check_refresh.py two minutes after worker slots: hourly at :47, every three hours at :17, daily at 09:07, weekdays at 10:32, and Tuesdays at 08:02 (Philippine time). Every scheduled run uses --mode all to catch missed jobs after sleep. Manual runs can select a single mode; daily also waits for context and fuel. Configure the same PESOLENS_API_TOKEN as an encrypted GitHub Actions secret and Render environment variable. The checker fails immediately if credentials or job statuses are invalid. It polls while jobs are pending, running or retrying and fails when attempts are exhausted or the wait budget expires. Keep the workflow enabled in GitHub Actions; a disabled workflow cannot wake a sleeping service.
+
+### Public website security settings
+
+The Blueprint sets APP_DEBUG=false, SESSION_SECURE_COOKIE=true and SESSION_ENCRYPT=true for HTTPS deployment. All /api/* routes reject anonymous access. An empty PESOLENS_API_TOKEN disables the integration API while public pages, CSVs and session/CSRF-protected tools continue to work. Configure a token only when trusted server integrations need it. Never place it in browser or Android configuration. Rotate it on the server and trusted runners together, then refresh cached application configuration or redeploy.
+
+The deployment smoke script checks anonymous API rejection, rejects tool POSTs without CSRF, then uses a website session to verify Ask, salary estimates, location mapping, exports, pages and assets. It needs no private API credential. Health checks and deployed revision verification remain available. Apply and verify the application release before relying on these restrictions in production.
 
 Free Render services can sleep and scheduled starts may be late. Neither workflow configuration nor a successful refresh guarantees upstream source availability. Check source publication dates and retrieval times.
 
 ## Manual operation and recovery
 
-Run local Artisan refresh commands against the configured database. Use a hosted environment only when intending to update production. scripts/refresh_hosted.sh supports explicit operator runs and snapshot exports. scripts/deploy_render.py remains a legacy manual deploy-hook utility and is not called by GitHub workflows. Brand images are bundled with releases.
+Run local Artisan refresh commands against the configured database. Use a hosted environment only when intending to update production. scripts/refresh_hosted.sh supports explicit operator runs and snapshot exports. scripts/deploy_render.py requests the configured Render hook from the verification workflow after successful tests. Brand images are bundled with releases.
 
 To release reviewed changes, push the commit to GitHub main. Render deploys the GitHub main commit after its configured checks. Verify /healthz against that commit after the build. Local backups remain available through the configured local-backup remote.
 

@@ -1,4 +1,4 @@
-"""Exercise deployed pages, APIs, calculators, location mapping, CSVs and images."""
+"""Exercise public pages, API access controls, CSRF-protected tools, CSVs and images."""
 import argparse
 import hashlib
 import json
@@ -20,19 +20,21 @@ def smoke(url, wait, revision=None):
             try:
                 response = client.get('/healthz')
                 assert response.status_code == 200 and response.json()['status'] == 'ok'
-                assert response.json()['database'] == 'pgsql'
+                assert urlparse(url).hostname in ('localhost', '127.0.0.1') or response.json()['database'] == 'pgsql'
                 assert not revision or response.json().get('revision') == revision
                 break
             except (httpx.HTTPError, AssertionError, ValueError):
                 if time.monotonic() >= deadline:
                     raise RuntimeError('Deployment did not become healthy within the requested wait') from None
                 time.sleep(10)
-        assets = set(); crypto_page = None
+        assets = set(); crypto_page = None; csrf_token = None
         for path in PAGES:
             response = client.get(path)
             assert response.status_code == 200, (path, response.status_code)
             page = BeautifulSoup(response.content, 'lxml')
             if path == '/crypto':crypto_page = page
+            csrf_token = page.select_one('meta[name=csrf-token]')['content']
+            assert not page.select('a[href^="/api/"]'), path
             if path == '/about':
                 assert page.select_one('main img[src$="/assets/developer.webp"]')
                 assert 'Jancee Kenn Abonita' in page.select_one('main figcaption').get_text()
@@ -42,32 +44,29 @@ def smoke(url, wait, revision=None):
                 asset = urljoin(url, node.get('src') or node['href'])
                 if urlparse(asset).netloc == urlparse(url).netloc:
                     assets.add(asset)
-        money = client.get('/api/v1/money')
-        assert money.status_code == 200
-        data = money.json()
-        assert isinstance(data['section_context'], list) and 'daily' in data['schedule']
-        assert 'crypto' in data and 'crypto_news' in data and 'crypto_history' in data
-        ask = client.post('/api/v1/ask', json={'question': 'What is the current peso rate to dollar?'})
+        for path in ['/api/v1/money', '/api/v1/dashboard', '/api/v1/refresh-status']:
+            assert client.get(path).status_code == 404, path
+        for path in ['ask', 'taxes/calculate', 'location/map', 'location/device']:
+            assert client.post('/api/v1/' + path, json={}).status_code == 404, path
+        assert client.post('/tools/taxes/calculate', json={'gross': 30000, 'basic': 30000}).status_code == 419
+        client.headers.update({'Accept': 'application/json', 'X-CSRF-TOKEN': csrf_token})
+        ask = client.post('/tools/ask', json={'question': 'What is the current peso rate to dollar?'})
         assert ask.status_code == 200
         answer = ask.json()
         assert answer.get('answered_at') and answer.get('answers')
         assert answer['answers'][0]['title'].startswith('1 USD = ₱')
         assert 'BSP reference bulletin' in answer['answers'][0]['text']
         assert answer['answers'][0].get('url', '').startswith('https://')
-        if data['crypto_history']:
-            assert len(crypto_page.select('[data-crypto-asset]')) == len(data['crypto'])
-            assert len(crypto_page.select('[data-chart-range]')) == 2 * len(data['crypto_history'])
-            assert all(len(h['prices']) >= 48 and h['currency'] == 'USD' for h in data['crypto_history'].values())
-        assert data['institutions'] and data['sources'] and data['economy'] and data['fx']
-        dashboard = client.get('/api/v1/dashboard?region=I')
-        assert dashboard.status_code == 200 and dashboard.json()
-        tax = client.post('/api/v1/taxes/calculate', json={'gross': 30000, 'basic': 30000})
+        assert crypto_page is not None
+        assert crypto_page.select('[data-crypto-asset]')
+        assert crypto_page.select('[data-chart-range]')
+        tax = client.post('/tools/taxes/calculate', json={'gross': 30000, 'basic': 30000})
         assert tax.status_code == 200 and tax.json()['amounts']['take_home'] == 26542.45
-        mapped = client.post('/api/v1/location/map', json={'country_code': 'PH', 'province': 'Cebu'})
+        mapped = client.post('/tools/location/map', json={'country_code': 'PH', 'province': 'Cebu'})
         assert mapped.status_code == 200 and mapped.json()['region'] == 'VII'
-        device = client.post('/api/v1/location/device', json={'latitude': 1.35, 'longitude': 103.82})
+        device = client.post('/tools/location/device', json={'latitude': 1.35, 'longitude': 103.82})
         assert device.status_code == 200 and device.json()['region'] is None
-        assert client.post('/api/v1/taxes/calculate', json={'gross': -1}, headers={'Accept': 'application/json'}).status_code == 422
+        assert client.post('/tools/taxes/calculate', json={'gross': -1}, headers={'Accept': 'application/json'}).status_code == 422
         for path in ['/exports/money.csv', '/exports/regional-data.csv']:
             response = client.get(path)
             assert response.status_code == 200 and 'text/csv' in response.headers.get('content-type', '')
@@ -78,8 +77,7 @@ def smoke(url, wait, revision=None):
             assert not response.headers.get('content-type', '').startswith('text/html'), path
         assert client.get('/.env').status_code in [403, 404]
         assert client.get('/up').status_code == 200
-        result = {'host': urlparse(url).netloc, 'pages': len(PAGES), 'apis_and_exports': 'passed', 'assets': len(assets),
-                  'source_issues': [{'name': s['name'], 'status': s['status']} for s in data['sources'] if s['status'] != 'ok']}
+        result = {'host': urlparse(url).netloc, 'pages': len(PAGES), 'api_access_controls_and_public_tools': 'passed', 'assets': len(assets)}
         print(json.dumps(result, ensure_ascii=False))
 
 

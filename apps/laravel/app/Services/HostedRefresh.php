@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\Cache;
 
 class HostedRefresh
 {
-    private const CRYPTO_RETRY_SECONDS = 300;
+    private const RETRY_SECONDS = 300;
 
     // A sleeping instance only needs the most recent slot for each feed.
     public const JOBS = [
@@ -31,8 +31,8 @@ class HostedRefresh
             $current = ($last['slot'] ?? 0) >= $slot->getTimestamp();
             $state = $current ? $last['state'] : 'pending';
             // A failed feed can recover after the provider cooldown. Older workers only stored the slot.
-            if ($mode === 'crypto' && $state === 'failed' && ($last['attempts'] ?? 1) < 2) {
-                $retryAt = ($last['failed_at'] ?? $last['slot']) + self::CRYPTO_RETRY_SECONDS;
+            if ($state === 'failed' && ($last['attempts'] ?? 1) < 2) {
+                $retryAt = ($last['failed_at'] ?? $last['slot']) + self::RETRY_SECONDS;
                 $state = $now->getTimestamp() < $retryAt ? 'retrying' : 'pending';
             }
             $status[$mode] = [

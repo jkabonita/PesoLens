@@ -19,8 +19,8 @@ class MoneyTest extends TestCase
         $this->artisan('sahod:import')->assertSuccessful();
         $wages = $this->get('/wages?region=I')->assertOk()->content();
         $banks = $this->get('/banks')->assertOk()->content();
-        preg_match('/<nav aria-label="Main navigation">(.*?)<\/nav>/s', $wages, $wageNav);
-        preg_match('/<nav aria-label="Main navigation">(.*?)<\/nav>/s', $banks, $bankNav);
+        preg_match('/<nav[^>]*aria-label="Main navigation"[^>]*>(.*?)<\/nav>/s', $wages, $wageNav);
+        preg_match('/<nav[^>]*aria-label="Main navigation"[^>]*>(.*?)<\/nav>/s', $banks, $bankNav);
         $stripActive = fn ($html) => preg_replace('/\s+>/', '>', preg_replace('/\s+aria-current="page"/', '', $html));
         $this->assertSame($stripActive($bankNav[1]), $stripActive($wageNav[1]));
         $this->assertStringContainsString('/wages?region=', $wages);

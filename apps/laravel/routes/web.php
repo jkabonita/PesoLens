@@ -1,9 +1,12 @@
 <?php
 
+use App\Http\Controllers\AskController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ExportController;
+use App\Http\Controllers\LocationController;
 use App\Http\Controllers\MoneyController;
 use App\Http\Controllers\MoneyExportController;
+use App\Http\Controllers\TaxController;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
 
@@ -27,3 +30,12 @@ foreach (['economy', 'exchange', 'global', 'budgets', 'banks', 'fuel', 'news', '
 Route::get('/sources', MoneyController::class)->defaults('topic', 'source-health');
 Route::get('/exports/regional-data.csv', ExportController::class)->middleware('throttle:30,1');
 Route::get('/exports/money.csv', MoneyExportController::class)->middleware('throttle:30,1');
+
+// Public interactive tools: session cookies and request-forgery protection come from the web group.
+// These return only the result of a validated request, never the bulk dataset or worker status.
+Route::prefix('tools')->group(function () {
+    Route::post('/ask', AskController::class)->middleware('throttle:30,1,ask');
+    Route::post('/taxes/calculate', TaxController::class)->middleware('throttle:30,1,taxes');
+    Route::post('/location/map', [LocationController::class, 'map'])->middleware('throttle:10,1,location-map');
+    Route::post('/location/device', [LocationController::class, 'device'])->middleware('throttle:5,1,location-device');
+});

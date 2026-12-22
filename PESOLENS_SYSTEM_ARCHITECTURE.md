@@ -159,7 +159,7 @@ Laravel alone mutates the configured database through short transactions. Local 
 
 TTL applies to manual reruns and failures. The first scheduled run after setup can reuse a still-valid initial snapshot. A check does not imply a new release. Next eligible source check differs from the job schedule. Daily and weekly money checks share a cache. Section links use a separate cache.
 
-The Render hosted worker runs source refreshes and writes validated observations to Neon. GitHub Actions runs bounded code verification and the scheduled source refresh workflow. Successful snapshot refreshes validate and commit exports to GitHub main, then request and verify a Render deployment. Three duplicate laptop Codex automations are paused. HTTP caches enforce minimum source intervals. See DEPLOYMENT.md and .github/workflows/refresh-data.yml.
+The Render hosted worker runs source refreshes and writes validated observations to Neon. GitHub Actions runs bounded code verification, verifies deployments, and wakes Render through a scheduled private status check. The monitor receives no database credentials, runs no scraper, and publishes no snapshots. Each feed retries one temporary failure after five minutes. HTTP caches enforce minimum source intervals. See DEPLOYMENT.md and .github/workflows/refresh-data.yml.
 
 HTTP uses a descriptive User-Agent, fixed HTTPS allowlist, 15-second timeout, bounded connection retries, response/workbook size limits, conditional validators, bounded discoveries and up to three HTTPS redirects restricted to the existing approved hosts. Institution-image retrieval separately validates public HTTPS destinations, image sizes and SVG safety. It never bypasses site challenges. Parser failures enter review and retain prior data.
 
@@ -212,6 +212,12 @@ Pages invoke browser GPS only after the user opts in on /location. The browser o
 No offline IP database or exact PSGC polygon lookup is falsely claimed. Centroids/bounding boxes cannot establish an exact municipality. Explicit aliases map provider place names to regions; NIR province overrides handle older labels. Overseas/uncertain results require manual choice. Remember region/preferences and coarse session cache; never raw IP or precise coordinates. Manual workplace selection takes precedence. Turning location off ignores pending results.
 
 ## API, exports, design and security
+
+All `/api/*` routes are trusted server integration routes protected by `RequirePrivateApiToken` and a shared rate limiter. `PESOLENS_API_TOKEN` lives only in server secret settings, requires at least 32 characters, and disables access when empty or short. Invalid/missing bearer credentials receive 404; query tokens are never accepted. Never embed this credential in client assets or Android builds.
+
+Public tools use `/tools/ask`, `/tools/taxes/calculate`, `/tools/location/map` and `/tools/location/device` in the web middleware group. They are anonymous, validated and rate-limited routes with session/CSRF protection, exposing only the requested tool result. CSRF is not user authentication. The browser sends the page token on same-origin requests. The website and Android WebView need no integration credential. Pages return HTML regardless of the Accept header; CSV exports remain public. Response middleware adds CSP/security headers and marks HTML/tool responses no-store. Source and update pages omit internal diagnostic messages and API links.
+
+The shared layout uses public desktop/mobile navigation, a visitor-oriented homepage and a resource footer instead of an application sidebar. Browser requests remain inspectable; access control and server-held credentials protect private JSON and worker status.
 
 | Endpoint | Purpose |
 |---|---|

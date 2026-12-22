@@ -6,6 +6,14 @@ use Illuminate\Foundation\Testing\TestCase as BaseTestCase;
 
 abstract class TestCase extends BaseTestCase
 {
+    protected function setUp(): void
+    {
+        parent::setUp();
+        // Existing integration contract tests exercise the API as a trusted server.
+        config(['security.api_token' => str_repeat('test-only-', 8)]);
+        $this->withToken(config('security.api_token'));
+    }
+
     public function createApplication()
     {
         // Hosted runners inherit real connection variables in both PHP superglobals.

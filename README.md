@@ -70,11 +70,19 @@ Open http://127.0.0.1:8000. Setup imports bundled public snapshots. No Node buil
 
 The overview compares DBM priority allocations with the enacted national total, with a separate executive proposal on /budgets. Economic trends use the latest 6, 12 or 36 saved monthly observations. Motion can be paused and location lookup is opt-in.
 
-Ask PesoLens accepts a JSON `question` field of 2–180 characters at `POST /api/v1/ask`. Try “Economic overview”, “Health vs education”, “Magkano ang pondo sa edukasyon?”, “NCR inflation April 2026”, “GCash fees” or “USD to PHP”. Laravel reads the latest matching published records on each request and returns up to four dated source cards. The overview brings together headline inflation, unemployment, GDP growth and the BSP USD reference rate. Regional inflation uses the same month one year earlier. Headlines are retrieved separately. Missing periods and actual disbursements are never inferred.
+Ask PesoLens accepts a JSON `question` field of 2–180 characters at `POST /tools/ask` with the website session and CSRF header. Try “Economic overview”, “Health vs education”, “Magkano ang pondo sa edukasyon?”, “NCR inflation April 2026”, “GCash fees” or “USD to PHP”. Laravel reads the latest matching published records on each request and returns up to four dated source cards. The overview brings together headline inflation, unemployment, GDP growth and the BSP USD reference rate. Regional inflation uses the same month one year earlier. Headlines are retrieved separately. Missing periods and actual disbursements are never inferred.
 
 For optional summaries, set `GROQ_API_KEY` in `apps/laravel/.env` or in the hosting provider’s secret settings. Ask uses the existing Python environment and pinned HTTPX and Pydantic dependencies. On Linux or macOS, set `SAHOD_PYTHON` to the virtual environment’s Python executable. The defaults are `ASK_GROQ_ENABLED=true`, `ASK_GROQ_MODEL=qwen/qwen3.8-27b` and `ASK_GROQ_DAILY_CALLS=100` across the application per Manila calendar day. Set the limit to zero to stop new calls, or disable the feature to hide summaries entirely. The weekly extraction settings are independent.
 
 Only the requested language, task and up to four public facts of 240 characters each are sent to Groq. Raw questions, links, documents, salary inputs and history stay out of the prompt. Each completion is capped at 128 tokens. The one-day cache is keyed by model, task, language and matched facts, so a changed value or period selects a new entry immediately. Simple English lookups, stale records, legal wage categories, headlines and missing matches skip generation. If the key, Python, Groq or validation is unavailable, the source cards still work. AI summaries can misinterpret a record. Verify important figures with the linked publication.
+
+## Public website and private integration API
+
+The public homepage introduces everyday tools, dated exchange-rate context and topic navigation without an account. Pages and CSV downloads are public. Interactive tools use the session and request-forgery protection on `POST /tools/ask`, `/tools/taxes/calculate`, `/tools/location/map` and `/tools/location/device`. These remain anonymous public tools with input validation and per-IP limits. Browser requests are inspectable; CSRF is not user authentication.
+
+All `/api/*` routes require `Authorization: Bearer <token>`. Set `PESOLENS_API_TOKEN` to a securely generated value of at least 32 characters in server secret settings only. An unset or short value disables API access. Missing, invalid and query-string credentials receive a generic 404. Never put this token in Blade, JavaScript, Vite variables, a mobile build or a URL. The Android WebView continues to use the public website session and needs no integration credential.
+
+API and website limits share buckets for the same tool. HTML and tool responses are not stored in shared caches. Response middleware adds a Content Security Policy, frame restrictions, MIME protection and referrer/permission policies. These controls do not make published information private: figures, original source links and CSV exports are intentionally public.
 
 ## Pages
 
@@ -116,9 +124,9 @@ The Philippine news registry in services/ingestion/news_sources.json covers 36 n
 
 Coverage is broad, not every public record, bank product, fee channel or perk. Senate/ABS-CBN/BusinessMirror/Panay News/Maya restrictions and the Pag-IBIG circular challenge are visible; missing rates are not guessed. The calculator labels its Pag-IBIG assumption and changed legal sources require review. Treasury auction yields are linked only. Some official sites restrict image retrieval; unavailable logos keep labelled initials. Browser permission decisions cannot be forced to re-prompt. Reference FX excludes retail spreads; older DOE reports are dated; forecasts are not implemented price changes.
 
-[ARCHITECTURE.md](ARCHITECTURE.md) provides CLI/database/source contracts, privacy, schedules and the Android client. Public JSON/CSV exports and the original all-region XLSX are under outputs. GitHub runs bounded code checks for relevant changes. Its scheduled refresh updates Neon, commits validated snapshot exports on applicable refresh modes, and requests a verified Render deployment. Neon retains data across restarts.
+[ARCHITECTURE.md](ARCHITECTURE.md) provides CLI/database/source contracts, privacy, schedules and the Android client. Public JSON/CSV exports and the original all-region XLSX are under outputs. GitHub runs bounded code checks for relevant changes and verifies Render deployments. Scheduled freshness checks wake Render and authenticate to its private status endpoint; the hosted worker updates Neon and retries temporary feed failures once after five minutes. Neon retains data across restarts.
 
-The GitHub source refresh remains scheduled, while Docker verification and Android delivery are manual. See [deployment and CI](DEPLOYMENT.md) for workflow time limits, permissions and recovery.
+The GitHub freshness monitor runs hourly and after daily, news, FX and weekly slots, while Docker verification and Android delivery are manual. It needs the same server API token as Render and never receives database credentials or publishes snapshots. See [deployment and CI](DEPLOYMENT.md) for workflow time limits, permissions and recovery.
 
 ## Local backups
 

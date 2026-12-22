@@ -13,7 +13,7 @@ class DashboardController extends Controller
     public function __invoke(Request $request, Affordability $calculator)
     {
         $version = DB::table('dataset_versions')->first();
-        abort_unless($version, 503, 'Run php artisan sahod:import first.');
+        abort_unless($version, 503, 'Regional wage information is temporarily unavailable. Please try again later.');
         $regions = DB::table('wage_rates')->distinct()->pluck('region')->all();
         $regionNames = ['NCR' => 'Metro Manila', 'CAR' => 'Cordillera', 'I' => 'Ilocos Region', 'II' => 'Cagayan Valley', 'III' => 'Central Luzon', 'IV-A' => 'CALABARZON', 'IV-B' => 'MIMAROPA', 'V' => 'Bicol Region', 'VI' => 'Western Visayas', 'NIR' => 'Negros Island', 'VII' => 'Central Visayas', 'VIII' => 'Eastern Visayas', 'IX' => 'Zamboanga Peninsula', 'X' => 'Northern Mindanao', 'XI' => 'Davao Region', 'XII' => 'SOCCSKSARGEN', 'CARAGA' => 'Caraga', 'BARMM' => 'Bangsamoro'];
         $regions = array_values(array_filter(array_keys($regionNames), fn ($r) => in_array($r, $regions)));

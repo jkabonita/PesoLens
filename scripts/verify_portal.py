@@ -2,6 +2,7 @@
 from pathlib import Path
 from collections import Counter
 import json
+import os
 import hashlib
 import sqlite3
 from datetime import datetime, timedelta, timezone
@@ -14,28 +15,32 @@ pages=['/','/wages','/economy','/exchange','/budgets','/banks','/fuel','/news','
 routes=pages+['/api/v1/money','/api/v1/dashboard?region=I','/exports/money.csv','/exports/regional-data.csv','/up']
 report={'checked_on':datetime.now(timezone(timedelta(hours=8))).date().isoformat(),'routes':{}}
 navigation=None
-with httpx.Client(base_url='http://127.0.0.1:8000',timeout=30) as client:
+api_token=os.environ.get('PESOLENS_API_TOKEN', '')
+with httpx.Client(base_url=os.environ.get('PESOLENS_BASE_URL', 'http://127.0.0.1:8000'),timeout=30) as client:
  for path in routes:
-  response=client.get(path)
+  headers={'Authorization': 'Bearer ' + api_token} if api_token and path.startswith('/api/') else {}
+  response=client.get(path,headers=headers)
   report['routes'][path]=response.status_code
-  assert response.status_code==200,(path,response.status_code)
+  expected=404 if path.startswith('/api/') and not api_token else 200
+  assert response.status_code==expected,(path,response.status_code)
   if path in pages:
    page=BeautifulSoup(response.content,'lxml');assert page.find('h1'),path
+   csrf=page.select_one('meta[name=csrf-token]')['content']
+   assert not page.select('a[href^="/api/"]'),path
    current=[(a.get('href'),a.get_text(strip=True)) for a in page.select('nav[aria-label="Main navigation"] a')]
    if navigation is None:navigation=current
-   assert current==navigation and len(current)==9,('shared navigation',path)
+   assert current==navigation and len(current)>=9,('shared navigation',path)
    assert page.select_one('a[href="/about"]'),path
    assert len(page.select('main'))==1 and len(page.select('footer'))==1,path
    assert all(img['src'].startswith('/assets/') for img in page.select('[data-source-logo]')),path
- data=client.get('/api/v1/money').json()
- report['latest_view_counts']={key:len(data[key]) for key in ['fx','economy','budgets','bank_fees','institutions','transfers','savings','fuel','fuel_news','news','documents','sources']}
- report['publisher_connections']=len(data['publishers'])
+ if api_token:
+  data=client.get('/api/v1/money',headers={'Authorization': 'Bearer ' + api_token}).json()
+  report['latest_view_counts']={key:len(data[key]) for key in ['fx','economy','budgets','bank_fees','institutions','transfers','savings','fuel','fuel_news','news','documents','sources']}
  report['shared_navigation']=f'passed on all {len(pages)} pages'
- report['source_issues']=[{'name':r['name'],'status':r['status'],'url':r['url']} for r in data['sources'] if r['status']!='ok']
- report['fx_bulletin']=data['fx_date']
- report['fuel_latest']=max((r['period'] for r in data['fuel']),default=None)
- report['schedule']=data['schedule']
- result=client.post('/api/v1/taxes/calculate',json={'gross':30000,'basic':30000})
+ report['anonymous_api_access']='denied'
+ assert client.get('/api/v1/money').status_code==404
+ client.headers.update({'Accept':'application/json','X-CSRF-TOKEN':csrf})
+ result=client.post('/tools/taxes/calculate',json={'gross':30000,'basic':30000})
  assert result.status_code==200
  assert result.json()['amounts']['take_home']==26542.45
  report['tax_30000_monthly_take_home']=result.json()['amounts']['take_home']

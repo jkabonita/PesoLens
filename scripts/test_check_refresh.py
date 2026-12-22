@@ -9,11 +9,16 @@ sys.path.insert(0, str(Path(__file__).parent))
 import check_refresh
 
 
+@pytest.fixture(autouse=True)
+def private_api_token(monkeypatch):
+    monkeypatch.setenv('PESOLENS_API_TOKEN', 'test-server-token-' * 4)
+
+
 def response(states, enabled=True):
     return io.BytesIO(json.dumps({'enabled': enabled, 'jobs': {key: {'state': state} for key, state in states.items()}}).encode())
 
 
-def test_daily_check_waits_for_all_related_modes_and_uses_only_public_status(monkeypatch):
+def test_daily_check_waits_for_all_related_modes_and_authenticates_private_status(monkeypatch):
     monkeypatch.setenv('DEPLOYMENT_URL', 'https://example.test/')
     replies = iter([response({'daily': 'ok', 'context': 'running', 'fuel': 'ok'}),
                     response({'daily': 'ok', 'context': 'ok', 'fuel': 'ok'})])
@@ -25,7 +30,8 @@ def test_daily_check_waits_for_all_related_modes_and_uses_only_public_status(mon
     monkeypatch.setattr(check_refresh.time, 'sleep', lambda seconds: None)
     check_refresh.check('daily', wait=120)
     assert len(calls) == 2
-    assert all(url == 'https://example.test/api/v1/refresh-status' and 0 < timeout <= 30 for url, timeout in calls)
+    assert all(request.full_url == 'https://example.test/api/v1/refresh-status' and 0 < timeout <= 30 for request, timeout in calls)
+    assert all(request.get_header('Authorization') == 'Bearer ' + 'test-server-token-' * 4 for request, _ in calls)
 
 
 def test_hosted_schedule_still_selects_mode_without_arguments(monkeypatch):
@@ -33,6 +39,27 @@ def test_hosted_schedule_still_selects_mode_without_arguments(monkeypatch):
     monkeypatch.setenv('CI_PIPELINE_SCHEDULE_DESCRIPTION', 'News and confirmed fuel reports')
     monkeypatch.setattr(check_refresh, 'urlopen', lambda *a, **kw: response({'news': 'ok'}))
     check_refresh.check()
+
+
+def test_all_jobs_are_checked_after_waking_a_sleeping_service(monkeypatch):
+    monkeypatch.setenv('DEPLOYMENT_URL', 'https://example.test')
+    replies = iter([response({key: ('retrying' if key == 'daily' else 'ok') for key in check_refresh.JOBS}),
+                    response({key: 'ok' for key in check_refresh.JOBS})])
+    monkeypatch.setattr(check_refresh, 'urlopen', lambda *a, **kw: next(replies))
+    monkeypatch.setattr(check_refresh.time, 'sleep', lambda seconds: None)
+    check_refresh.check('all', wait=120)
+    with pytest.raises(StopIteration):
+        next(replies)
+
+
+@pytest.mark.parametrize('payload', [[], {}, {'enabled': 'true', 'jobs': {}},
+                                     {'enabled': True, 'jobs': {}},
+                                     {'enabled': True, 'jobs': {'news': {'state': 'unknown'}}}])
+def test_incomplete_or_invalid_status_cannot_pass(monkeypatch, payload):
+    monkeypatch.setenv('DEPLOYMENT_URL', 'https://example.test')
+    monkeypatch.setattr(check_refresh, 'urlopen', lambda *a, **kw: io.BytesIO(json.dumps(payload).encode()))
+    with pytest.raises(SystemExit, match='Invalid'):
+        check_refresh.check('news', wait=0)
 
 
 @pytest.mark.parametrize('mode', ['context', 'fuel'])
@@ -63,3 +90,34 @@ def test_network_or_json_failure_stays_within_wait_budget(monkeypatch, failure):
     monkeypatch.setattr(check_refresh, 'urlopen', fetch)
     with pytest.raises(SystemExit, match='Timed out'):
         check_refresh.check('news', wait=0)
+
+
+def test_missing_api_credential_fails_before_network_access(monkeypatch):
+    monkeypatch.setenv('DEPLOYMENT_URL', 'https://example.test')
+    monkeypatch.delenv('PESOLENS_API_TOKEN')
+    monkeypatch.setattr(check_refresh, 'urlopen', lambda *a, **kw: pytest.fail('Unexpected network access'))
+    with pytest.raises(SystemExit, match='PESOLENS_API_TOKEN'):
+        check_refresh.check('news', wait=0)
+
+
+def test_invalid_api_credential_fails_without_retry_or_secret_output(monkeypatch):
+    from urllib.error import HTTPError
+    monkeypatch.setenv('DEPLOYMENT_URL', 'https://example.test')
+    def denied(*args, **kwargs):
+        raise HTTPError('https://example.test/api/v1/refresh-status', 404, 'Not found', {}, None)
+    monkeypatch.setattr(check_refresh, 'urlopen', denied)
+    monkeypatch.setattr(check_refresh.time, 'sleep', lambda seconds: pytest.fail('Should not retry denied credentials'))
+    with pytest.raises(SystemExit, match='Private status access denied'):
+        check_refresh.check('news', wait=120)
+
+
+def test_status_credential_is_not_forwarded_on_redirect(monkeypatch):
+    from urllib.request import HTTPRedirectHandler
+    monkeypatch.setenv('DEPLOYMENT_URL', 'https://example.test')
+    def fetch(request, timeout):
+        assert request.get_header('Authorization') == 'Bearer ' + 'test-server-token-' * 4
+        redirected = HTTPRedirectHandler().redirect_request(request, None, 302, 'Found', {}, 'https://other.test/status')
+        assert redirected.get_header('Authorization') is None
+        return response({'news': 'ok'})
+    monkeypatch.setattr(check_refresh, 'urlopen', fetch)
+    check_refresh.check('news', wait=0)

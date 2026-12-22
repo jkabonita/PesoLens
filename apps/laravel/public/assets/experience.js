@@ -37,7 +37,10 @@
   });
   query?.addEventListener('input', filter);
   query?.addEventListener('keydown', event => {
-    if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      dialog.close();
+    } else if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
       event.preventDefault();
       const count = visible().length;
       selected = count ? (selected + (event.key === 'ArrowDown' ? 1 : -1) + count) % count : 0;

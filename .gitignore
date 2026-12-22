@@ -38,3 +38,5 @@ apps/android/local.properties
 apps/android/**/signing.json
 apps/android/.kotlin/
 .env.local
+
+.token-savior-cache.json

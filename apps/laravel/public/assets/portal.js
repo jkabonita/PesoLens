@@ -70,7 +70,8 @@
         error.textContent = ''; button.disabled = true;
         const payload = Object.fromEntries([...new FormData(form)].filter(([,value]) => value !== '').map(([key,value]) => [key,Number(value)]));
         try {
-            const response = await fetch('/api/v1/taxes/calculate',{method:'POST',headers:{'Accept':'application/json','Content-Type':'application/json'},body:JSON.stringify(payload),signal:AbortSignal.timeout(15000)});
+            const response = await fetch('/tools/taxes/calculate',{method:'POST',credentials:'same-origin',headers:{'X-CSRF-TOKEN':document.querySelector('meta[name=csrf-token]').content,'Accept':'application/json','Content-Type':'application/json'},body:JSON.stringify(payload),signal:AbortSignal.timeout(15000)});
+            if (response.status === 419) throw new Error('Your session expired. Reload the page and try again.');
             const result = await response.json();
             if (!response.ok) throw new Error(Object.values(result.errors || {}).flat().join(' ') || result.message || 'Calculation failed.');
             document.querySelectorAll('[data-tax]').forEach(el => { el.textContent = php(result.amounts[el.dataset.tax]); });

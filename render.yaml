@@ -11,6 +11,14 @@ services:
     autoDeployTrigger: checksPass
     healthCheckPath: /healthz
     envVars:
+      - key: APP_DEBUG
+        value: "false"
+      - key: SESSION_SECURE_COOKIE
+        value: "true"
+      - key: SESSION_ENCRYPT
+        value: "true"
+      - key: PESOLENS_API_TOKEN
+        sync: false
       - key: APP_URL
         value: https://pesolens-neon-render.onrender.com
       - key: DB_CONNECTION

@@ -1,17 +1,19 @@
-"""Check scheduled work without sending database credentials to the runner."""
+"""Check scheduled work using a server-to-server API credential."""
 import argparse
 import json
 import os
 import time
-from urllib.request import urlopen
+from urllib.request import Request, urlopen
+from urllib.error import HTTPError
 
 
-MODES = ('weekly', 'daily', 'fx', 'news', 'crypto', 'context', 'fuel')
+JOBS = ('weekly', 'daily', 'fx', 'news', 'crypto', 'context', 'fuel')
+MODES = ('all', *JOBS)
 
 
 def check(mode=None, wait=2400):
     mode = mode or os.environ.get('CI_PIPELINE_SCHEDULE_DESCRIPTION', '').split(' ')[0].lower()
-    modes = [mode, 'context', 'fuel'] if mode == 'daily' else [mode]
+    modes = list(JOBS) if mode == 'all' else ([mode, 'context', 'fuel'] if mode == 'daily' else [mode])
     if mode not in MODES:
         raise SystemExit('Unknown refresh schedule: ' + mode)
     if not 0 <= wait <= 2400:
@@ -19,17 +21,31 @@ def check(mode=None, wait=2400):
     url = os.environ.get('DEPLOYMENT_URL', '').rstrip('/')
     if not url.startswith('https://'):
         raise SystemExit('DEPLOYMENT_URL must be an HTTPS URL')
+    token = os.environ.get('PESOLENS_API_TOKEN', '')
+    if len(token) < 32:
+        raise SystemExit('PESOLENS_API_TOKEN must contain at least 32 characters for private status access')
+    request = Request(url + '/api/v1/refresh-status', headers={'Accept': 'application/json'})
+    # Never forward the credential if the deployment URL redirects to another origin.
+    request.add_unredirected_header('Authorization', 'Bearer ' + token)
     deadline = time.monotonic() + wait
     while True:
         try:
-            with urlopen(url + '/api/v1/refresh-status', timeout=min(30, max(1, deadline - time.monotonic()))) as response:
+            with urlopen(request, timeout=min(30, max(1, deadline - time.monotonic()))) as response:
                 data = json.load(response)
+        except HTTPError as exc:
+            if exc.code in (401, 403, 404):
+                raise SystemExit('Private status access denied. Check the server and runner API credentials.') from None
+            print('Waiting for the web service:', type(exc).__name__, flush=True)
         except (OSError, ValueError) as exc:
             print('Waiting for the web service:', type(exc).__name__, flush=True)
         else:
+            if not isinstance(data, dict) or not isinstance(data.get('enabled'), bool) or not isinstance(data.get('jobs'), dict):
+                raise SystemExit('Invalid private refresh status response')
             if not data['enabled']:
                 raise SystemExit('Hosted refresh is disabled')
-            states = [data['jobs'][key] for key in modes]
+            states = [data['jobs'].get(key) for key in modes]
+            if any(not isinstance(job, dict) or job.get('state') not in ('pending', 'running', 'retrying', 'ok', 'failed') for job in states):
+                raise SystemExit('Invalid or missing scheduled job status')
             print(dict(zip(modes, states)), flush=True)
             if all(job['state'] == 'ok' for job in states):
                 return
