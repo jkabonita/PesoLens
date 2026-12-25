@@ -52,7 +52,7 @@ flowchart LR
 - **Keep estimates explainable.** Label calculator assumptions and distinguish an estimate from an official rate or measured outcome.
 - **Keep useful records during outages.** Retain validated observations and show when each source was last checked.
 - **Keep AI optional and bounded.** Question matching uses saved records; optional summaries do not replace citations or numeric validation. Important figures should be checked against the linked publication.
-- **Respect user choice.** Location lookup is opt-in, and a workplace region can be selected manually.
+- **Respect user choice.** PesoLens requests location automatically and falls back to a rate-limited IP estimate. A manual workplace selection or saved opt-out takes precedence.
 
 ## Boundaries and interpretation
 

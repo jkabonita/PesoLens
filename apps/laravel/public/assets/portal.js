@@ -80,14 +80,4 @@
     }
     form?.addEventListener('submit',event => { event.preventDefault(); if (form.reportValidity()) calculate(); });
     calculate();
-    const toggle = document.getElementById('auto-location');
-    let enabled = false;
-    try { enabled = localStorage.getItem('pesolens-location-off') === 'false'; } catch (_) {}
-    if (toggle) toggle.checked = enabled;
-    if (enabled && window.pesolensLocate) window.pesolensLocate(true);
-    toggle?.addEventListener('change',() => {
-        try { localStorage.setItem('pesolens-location-off',String(!toggle.checked)); } catch (_) {}
-        if (toggle.checked) window.pesolensLocate?.(true);
-        else { window.pesolensStopLocation?.(); const status = document.getElementById('location-status'); if (status) status.textContent = 'Location is off. Choose a region manually.'; }
-    });
 })();

@@ -1,1 +1,23 @@
-<section class="location-section"><div><span class="eyebrow">CLOSER TO HOME</span><h1 class="page-title">Your region.<br><em>Your starting point.</em></h1><p>Choose a workplace region below or turn on automatic location for future visits. Your browser controls the permission prompt. If device permission is denied or unavailable, an approximate IP lookup can suggest your Philippine region.</p><p class="location-consent">Device coordinates are rounded before reverse geocoding with OpenStreetMap Nominatim. The IP fallback contacts IPWhois directly and shares your public IP with that provider. VPNs and mobile networks can report another city. Neither establishes your exact address or workplace.</p></div><div class="location-box"><label><input type="checkbox" id="auto-location"> Automatic location</label><p class="small-print">Saved browser permission can allow or deny later lookups without another prompt. PesoLens cannot reset that choice; use your browser's site permissions to change it.</p><label for="location-region">Confirm your workplace region</label><select id="location-region"><option value="">Select your region</option>@foreach($regionNames as $code=>$label)<option value="{{ $code }}">{{ $label }} ({{ $code }})</option>@endforeach</select><p id="location-status" role="status">Checking location permission…</p><a class="button primary" id="region-link" href="/wages#calculator">Open regional wage calculator ↗</a><button type="button" class="text-link" id="clear-location">Forget my region & turn off</button><small>No raw IP or precise coordinates are saved by PesoLens. Your chosen region is stored on this device. Manual selection always remains available. Map data © OpenStreetMap contributors.</small></div></section>
+<section class="location-section">
+    <div>
+        <span class="eyebrow">CLOSER TO HOME</span>
+        <h1 class="page-title">Your region.<br><em>Your starting point.</em></h1>
+        <p>PesoLens asks your browser for your location automatically. If you decline or your device can’t provide a location, we send your public IP address to IPWhois to estimate your region.</p>
+        <p class="location-consent">VPNs and mobile networks can make this estimate inaccurate. If you work in a different region, select it here to save it on this device.</p>
+    </div>
+    <div class="location-box">
+        <label for="location-region">Confirm your workplace region</label>
+        <select id="location-region" aria-describedby="location-status">
+            <option value="">Select your region</option>
+            @foreach($regionNames as $code => $label)
+                <option value="{{ $code }}">{{ $label }} ({{ $code }})</option>
+            @endforeach
+        </select>
+        <p id="location-status" role="status">Checking location permission…</p>
+        <a class="button primary" id="region-link" href="/wages#calculator">Open regional wage calculator ↗</a>
+        <button type="button" class="text-link" id="resume-location" hidden>Detect my region automatically</button>
+        <button type="button" class="text-link" id="clear-location">Forget my region &amp; turn off</button>
+        <p class="small-print">You can change location permission in your browser’s site settings. IP estimates are reused for up to an hour.</p>
+        <small>We round device coordinates to two decimal places before sending them to OpenStreetMap Nominatim. Location lookups save no precise coordinates or raw IP addresses. Map data © OpenStreetMap contributors.</small>
+    </div>
+</section>

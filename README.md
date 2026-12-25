@@ -68,7 +68,7 @@ Open http://127.0.0.1:8000. Setup imports bundled public snapshots. No Node buil
 
 ## Overview and public questions
 
-The overview compares DBM priority allocations with the enacted national total, with a separate executive proposal on /budgets. Economic trends use the latest 6, 12 or 36 saved monthly observations. Motion can be paused and location lookup is opt-in.
+The overview compares DBM priority allocations with the enacted national total, with a separate executive proposal on /budgets. Economic trends use the latest 6, 12 or 36 saved monthly observations. Motion can be paused. PesoLens requests device location automatically. If permission is denied or unavailable, it uses a rate-limited IPWhois estimate. Choose a workplace region or turn off detection on `/location`.
 
 Ask PesoLens accepts a JSON `question` field of 2–180 characters at `POST /tools/ask` with the website session and CSRF header. Try “Economic overview”, “Health vs education”, “Magkano ang pondo sa edukasyon?”, “NCR inflation April 2026”, “GCash fees” or “USD to PHP”. Laravel reads the latest matching published records on each request and returns up to four dated source cards. The overview brings together headline inflation, unemployment, GDP growth and the BSP USD reference rate. Regional inflation uses the same month one year earlier. Headlines are retrieved separately. Missing periods and actual disbursements are never inferred.
 
@@ -78,7 +78,7 @@ Only the requested language, task and up to four public facts of 240 characters 
 
 ## Public website and private integration API
 
-The public homepage introduces everyday tools, dated exchange-rate context and topic navigation without an account. Pages and CSV downloads are public. Interactive tools use the session and request-forgery protection on `POST /tools/ask`, `/tools/taxes/calculate`, `/tools/location/map` and `/tools/location/device`. These remain anonymous public tools with input validation and per-IP limits. Browser requests are inspectable; CSRF is not user authentication.
+The public homepage introduces everyday tools, dated exchange-rate context and topic navigation without an account. Pages and CSV downloads are public. Interactive tools use the session and request-forgery protection on `POST /tools/ask`, `/tools/taxes/calculate`, `/tools/location/map`, `/tools/location/device` and `/tools/location/ip`. These remain anonymous public tools with input validation and per-IP limits. Browser requests are inspectable; CSRF is not user authentication.
 
 All `/api/*` routes require `Authorization: Bearer <token>`. Set `PESOLENS_API_TOKEN` to a securely generated value of at least 32 characters in server secret settings only. An unset or short value disables API access. Missing, invalid and query-string credentials receive a generic 404. Never put this token in Blade, JavaScript, Vite variables, a mobile build or a URL. The Android WebView continues to use the public website session and needs no integration credential.
 
@@ -148,6 +148,8 @@ Set-Location apps/laravel
 php artisan test
 php vendor/bin/pint --test
 ~~~
+
+With the local site running and Playwright Chromium available, run `.venv/Scripts/python.exe scripts/verify_location.py` from the repository root. It simulates permission approval, denial and throttling without contacting location providers.
 
 From root, scripts/package_pesolens.py builds the credential-free archive and scripts/verify_pesolens_setup.py verifies a fresh SQLite setup without scraping.
 

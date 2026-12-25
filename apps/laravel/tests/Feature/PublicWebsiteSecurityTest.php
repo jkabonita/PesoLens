@@ -65,7 +65,7 @@ class PublicWebsiteSecurityTest extends TestCase
         // Exercise the actual middleware rather than Laravel's unit-test CSRF bypass.
         $this->app['env'] = 'local';
         $token = str_repeat('session-token-', 4);
-        foreach (['ask', 'taxes/calculate', 'location/map', 'location/device'] as $path) {
+        foreach (['ask', 'taxes/calculate', 'location/map', 'location/device', 'location/ip'] as $path) {
             $this->postJson('/tools/'.$path, [])->assertStatus(419);
         }
         $this->withSession(['_token' => $token])->withHeader('X-CSRF-TOKEN', 'wrong')

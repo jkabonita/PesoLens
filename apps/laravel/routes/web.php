@@ -37,5 +37,6 @@ Route::prefix('tools')->group(function () {
     Route::post('/ask', AskController::class)->middleware('throttle:30,1,ask');
     Route::post('/taxes/calculate', TaxController::class)->middleware('throttle:30,1,taxes');
     Route::post('/location/map', [LocationController::class, 'map'])->middleware('throttle:10,1,location-map');
+    Route::post('/location/ip', [LocationController::class, 'ip'])->middleware('throttle:5,1,location-ip');
     Route::post('/location/device', [LocationController::class, 'device'])->middleware('throttle:5,1,location-device');
 });
