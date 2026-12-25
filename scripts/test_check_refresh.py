@@ -34,6 +34,17 @@ def test_daily_check_waits_for_all_related_modes_and_authenticates_private_statu
     assert all(request.get_header('Authorization') == 'Bearer ' + 'test-server-token-' * 4 for request, _ in calls)
 
 
+def test_failed_news_does_not_abandon_inflight_jobs_or_hide_failure(monkeypatch, capsys):
+    monkeypatch.setenv('DEPLOYMENT_URL', 'https://example.test')
+    jobs = {key: 'ok' for key in check_refresh.JOBS}
+    replies = iter([response({**jobs, 'news': 'failed', 'crypto': state}) for state in ('running', 'ok')])
+    monkeypatch.setattr(check_refresh, 'urlopen', lambda *a, **kw: next(replies))
+    monkeypatch.setattr(check_refresh.time, 'sleep', lambda seconds: None)
+    with pytest.raises(SystemExit, match='Source refresh failed: news'):
+        check_refresh.check('all', wait=120)
+    assert len(capsys.readouterr().out.splitlines()) == 2
+
+
 def test_hosted_schedule_still_selects_mode_without_arguments(monkeypatch):
     monkeypatch.setenv('DEPLOYMENT_URL', 'https://example.test')
     monkeypatch.setenv('CI_PIPELINE_SCHEDULE_DESCRIPTION', 'News and confirmed fuel reports')

@@ -72,8 +72,34 @@ class MoneyRefreshTest extends TestCase
         $this->assertEquals(64, json_decode(DB::table('money_records')->first()->payload, true)['value']);
     }
 
+    public function test_news_isolates_invalid_publishers_and_requires_a_usable_headline(): void
+    {
+        $checked = now()->toIso8601String();
+        $checks = $records = [];
+        foreach (['Good headlines', 'Bad headlines', 'BSP inflation'] as $i => $name) {
+            $url = 'https://example.org/feed/'.$i;
+            $checks[] = ['name' => $name, 'url' => $url, 'status' => 'ok', 'cadence' => 'hourly',
+                'checked_at' => $checked, 'next_check_at' => now()->addHours(3)->toIso8601String(), 'cached' => false];
+            $records[] = ['kind' => $i === 2 ? 'economy' : 'news', 'key' => 'entry'.$i, 'title' => 'Inflation report',
+                'source_name' => $name, 'source_url' => $i === 1 ? $url.' invalid' : $url, 'period' => '2026-12', 'value' => 2];
+        }
+        $path = $this->temporaryStorage.'/app/private/money-news.json';
+        file_put_contents($path, json_encode(compact('checks', 'records')));
+        $this->artisan('pesolens:refresh', ['--news' => true, '--direct-news' => true])->assertSuccessful();
+        Process::assertRan(fn ($process) => in_array('--direct-news', $process->command, true));
+        $this->assertDatabaseHas('money_sources', ['name' => 'Bad headlines', 'status' => 'review']);
+        $this->assertDatabaseMissing('money_records', ['source_name' => 'Bad headlines']);
+        $this->assertDatabaseHas('money_records', ['source_name' => 'Good headlines']);
+
+        $checks[0]['status'] = 'failed';
+        file_put_contents($path, json_encode(compact('checks', 'records')));
+        $this->artisan('pesolens:refresh', ['--news' => true])->expectsOutput('Refresh failed: no usable sources')->assertFailed();
+        $this->assertDatabaseHas('money_records', ['source_name' => 'Good headlines']);
+    }
+
     public function test_mutually_exclusive_modes_do_not_run_python(): void
     {
+        $this->artisan('pesolens:refresh', ['--fx' => true, '--direct-news' => true])->assertFailed();
         $this->artisan('pesolens:refresh', ['--fx' => true, '--news' => true])->assertFailed();
         Process::assertNothingRan();
     }

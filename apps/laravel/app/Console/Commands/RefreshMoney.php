@@ -13,7 +13,7 @@ use Illuminate\Support\Facades\Validator;
 
 class RefreshMoney extends Command
 {
-    protected $signature = 'pesolens:refresh {--fx : Check only daily official exchange rates} {--news : Three-hour publisher headlines and confirmed fuel reports} {--crypto : Hourly indicative cryptocurrency quotes} {--context : Official source context for all sections} {--daily : Daily official economy, budget, bank and energy sources} {--fuel : DOE oil monitor reports only}';
+    protected $signature = 'pesolens:refresh {--fx : Check only daily official exchange rates} {--news : Three-hour publisher headlines and confirmed fuel reports} {--direct-news : Retry news without cached or metered sources} {--crypto : Hourly indicative cryptocurrency quotes} {--context : Official source context for all sections} {--daily : Daily official economy, budget, bank and energy sources} {--fuel : DOE oil monitor reports only}';
 
     protected $description = 'Refresh cached economy, budgets, banks, energy news or daily BSP rates';
 
@@ -26,39 +26,56 @@ class RefreshMoney extends Command
             return self::FAILURE;
         }
         $mode = $modes[0] ?? 'weekly';
+        if ($this->option('direct-news') && $mode !== 'news') {
+            $this->error('--direct-news requires --news.');
+
+            return self::FAILURE;
+        }
         $lock = Cache::lock('pesolens-money-'.$mode, 2400);
         if (! $lock->get()) {
-            $this->warn('This refresh is already running.');
+            $this->warn('Refresh failed: busy');
 
-            return self::SUCCESS;
+            return self::FAILURE;
         }
+        $stage = 'collector';
         try {
             $output = storage_path('app/private/money-'.$mode.'.json');
             $result = Process::timeout(1800)->env(array_merge(config('sahodcheck.crawl4ai'), config('sahodcheck.llamaparse'), ['PYTHONUTF8' => '1']))->run([
                 config('sahodcheck.python'), base_path('../../services/ingestion/money.py'), '--mode', $mode,
                 ...($mode === 'daily' && config('sahodcheck.hosted_refresh') ? ['--skip-oil-monitor'] : []),
+                ...($this->option('direct-news') ? ['--direct-news'] : []),
                 '--output', $output, '--cache', storage_path('app/private/money-cache'),
             ]);
             if (! $result->successful()) {
                 throw new \RuntimeException('Ingestion process failed. Published data retained.');
             }
+            $stage = 'validation';
             $data = json_decode(file_get_contents($output), true, 512, JSON_THROW_ON_ERROR);
             Validator::make($data, [
                 'records' => 'present|array|max:3000', 'checks' => 'required|array|max:160',
+                'checks.*.name' => 'required|string|max:200',
+                'checks.*.status' => 'required|in:ok,review,failed', 'checks.*.url' => 'required|url:https',
+                'checks.*.checked_at' => 'required|date', 'checks.*.next_check_at' => 'required|date',
+            ])->validate();
+            $rules = [
                 'records.*.kind' => 'required|in:fx,economy,budget,bank_transfer,bank_savings,bank_fee,institution,fuel,fuel_news,news,document,tax_rule,crypto,crypto_history,source_context',
                 'records.*.key' => 'required|string|max:200', 'records.*.title' => 'required|string|max:500',
                 'records.*.source_url' => 'required|url:https', 'records.*.source_name' => 'required|string|max:200',
                 'records.*.period' => 'nullable|string|max:60', 'records.*.value' => 'nullable|numeric|between:-100000000000000,100000000000000',
                 'records.*.stage' => 'sometimes|in:proposal,house_approved,senate_approved,bicameral,enacted',
-                'checks.*.status' => 'required|in:ok,review,failed', 'checks.*.url' => 'required|url:https',
-                'checks.*.checked_at' => 'required|date', 'checks.*.next_check_at' => 'required|date',
-            ])->validate();
+            ];
+            if ($mode === 'news') {
+                $data = $this->validateNews($data, $rules);
+            } else {
+                Validator::make($data, $rules)->validate();
+            }
             foreach ($data['records'] as $record) {
                 if ($record['kind'] === 'source_context') {
                     SectionContext::validateRecord($record);
                 }
             }
-            DB::transaction(function () use ($data) {
+            $stage = 'database';
+            $newsPublished = DB::transaction(function () use ($data) {
                 foreach ($data['checks'] as $check) {
                     $rows = collect($data['records'])->where('source_name', $check['name'])->values()->all();
                     usort($rows, fn ($a, $b) => strcmp(($a['kind'] ?? '').($a['key'] ?? '').($a['period'] ?? ''), ($b['kind'] ?? '').($b['key'] ?? '').($b['period'] ?? '')));
@@ -108,17 +125,48 @@ class RefreshMoney extends Command
                 if (collect($records)->contains(fn ($row) => $row['kind'] === 'crypto')) {
                     DB::table('money_records')->where('kind', 'crypto')->where('checked_at', '<', now()->subDays(7))->delete();
                 }
+
+                return collect($records)->contains('kind', 'news');
             });
             $issues = collect($data['checks'])->where('status', '!=', 'ok')->count();
             $this->info(count($data['records']).' records processed; '.$issues.' sources unavailable or awaiting parser review.');
 
-            return $issues === count($data['checks']) ? self::FAILURE : self::SUCCESS;
-        } catch (\Throwable $e) {
-            $this->error('Refresh failed. '.$e->getMessage());
+            if ($issues === count($data['checks']) || ($mode === 'news' && ! $newsPublished)) {
+                $this->error('Refresh failed: no usable sources');
+
+                return self::FAILURE;
+            }
+
+            return self::SUCCESS;
+        } catch (\Throwable) {
+            $this->error('Refresh failed: '.$stage);
 
             return self::FAILURE;
         } finally {
             $lock->release();
         }
+    }
+
+    private function validateNews(array $data, array $rules): array
+    {
+        // Validate publishers independently so one malformed batch cannot block every feed.
+        $rules['records.*.kind'] = 'required|in:news,fuel_news,economy';
+        $groups = collect($data['records'])->groupBy('source_name');
+        $data['records'] = [];
+        foreach ($data['checks'] as $i => $check) {
+            $rows = $groups->get($check['name']);
+            if (! $rows || $check['status'] !== 'ok') {
+                continue;
+            }
+            if (Validator::make(['records' => $rows->all()], $rules)->fails()) {
+                $data['checks'][$i]['status'] = 'review';
+                $data['checks'][$i]['message'] = 'Publisher records failed validation.';
+
+                continue;
+            }
+            array_push($data['records'], ...$rows->all());
+        }
+
+        return $data;
     }
 }

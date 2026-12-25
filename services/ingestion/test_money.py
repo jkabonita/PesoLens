@@ -48,6 +48,30 @@ def test_weekly_cache_and_failure_cache_prevent_repeated_requests(tmp_path):
     f.client=httpx.Client(transport=httpx.MockTransport(lambda r:pytest.fail('Cached failure must not contact source')))
     with pytest.raises(ValueError):f.get('blocked',bad)
 
+def test_direct_news_retry_uses_fresh_publishers_without_spending_or_erasing_cache(monkeypatch,tmp_path):
+    import expansion
+    url='https://www.philstar.com/rss/business'
+    monkeypatch.setattr(expansion,'FEEDS',[('Philstar',url,{'www.philstar.com'})])
+    calls=[]
+    def send(client,request,**kwargs):
+        calls.append(str(request.url))
+        assert str(request.url)==url
+        return httpx.Response(503 if len(calls)==1 else 200,request=request,content=b'''
+            <rss><channel><item><title>Philippine inflation report</title>
+            <link>https://www.philstar.com/business/report</link></item></channel></rss>''')
+    monkeypatch.setattr(httpx.Client,'send',send)
+    cache=tmp_path/'cache'
+    first=money.Fetcher(cache)
+    with pytest.raises(httpx.HTTPStatusError):first.get('Philstar headlines',url,True,ttl_seconds=9000)
+    meta=next(cache.glob('*.json'));before=meta.read_bytes()
+    monkeypatch.setenv('CRAWL4AI_ENABLED','true');monkeypatch.setenv('CRAWL4AI_API_KEY','test-only')
+    monkeypatch.setenv('LLAMAPARSE_ENABLED','true');monkeypatch.setenv('LLAMA_CLOUD_API_KEY','test-only')
+    report=money.run(tmp_path/'report.json',cache,'news',direct_news=True)
+    assert calls==[url,url] and meta.read_bytes()==before
+    assert report['checks'][0]['cached'] is False and report['records'][0]['kind']=='news'
+    assert report['crawl4ai']['requests']==report['llamaparse']['requests']==0
+
+
 def test_http_validators_and_daily_interval(tmp_path):
     f=money.Fetcher(tmp_path);url=money.FX
     f.client=httpx.Client(transport=httpx.MockTransport(lambda r:httpx.Response(200,content=b'old',headers={'ETag':'"v1"'})))

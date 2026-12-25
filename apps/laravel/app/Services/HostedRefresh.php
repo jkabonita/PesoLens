@@ -71,6 +71,10 @@ class HostedRefresh
                     'last_success' => $job['last_success'],
                 ];
                 Cache::forever('hosted-refresh-results', $results);
+                if ($mode === 'news' && $results[$mode]['attempts'] > 1) {
+                    // The first pass may have cached the same failed response for 150 minutes.
+                    $command .= ' --direct-news';
+                }
                 $success = $run($command);
                 $results[$mode]['state'] = $success ? 'ok' : 'failed';
                 if ($success) {

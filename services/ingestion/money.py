@@ -2,7 +2,7 @@
 from __future__ import annotations
 import argparse, hashlib, io, json, re, time
 from concurrent.futures import ThreadPoolExecutor
-from tempfile import NamedTemporaryFile
+from tempfile import NamedTemporaryFile, TemporaryDirectory
 from contextlib import closing
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -320,8 +320,19 @@ def parse_budget(content,year,stage):
    result.append({'key':f'{year}-{stage}-'+name.lower().replace(' ','-'),'title':name,'period':str(year),'fiscal_year':year,'stage':stage,'value':float(amount)*(1e12 if unit=='T' else 1e9),'unit':'PHP','basis':'DBM priority-sector presentation; categories are not exhaustive and are not a complete spending decomposition.'})
  return result
 
-def run(output,cache,mode,skip_oil_monitor=False):
+def run(output,cache,mode,skip_oil_monitor=False,direct_news=False):
+ if direct_news:
+  if mode!='news':raise ValueError('Direct publisher recovery requires news mode')
+  # Use a clean cache for this pass only. Do not erase normal validators or paid-provider cooldowns.
+  with TemporaryDirectory(prefix='pesolens-news-') as fresh:
+   return _run(output,Path(fresh),mode,skip_oil_monitor,True)
+ return _run(output,cache,mode,skip_oil_monitor,False)
+
+def _run(output,cache,mode,skip_oil_monitor,direct_news):
  f=Fetcher(cache/'context' if mode=='context' else cache,default_ttl=79200 if mode in ('daily','fx','fuel') else None);records=[];output.parent.mkdir(parents=True,exist_ok=True)
+ if direct_news:
+  f.crawler.enabled=False
+  f.fallback.enabled=False
  def ingest(name,url,kind,parser,daily=False):
   try:
    content=f.get(name,url,daily)
@@ -345,7 +356,7 @@ def run(output,cache,mode,skip_oil_monitor=False):
  elif mode=='news':
   from expansion import collect_news
   collect_news(f,records)
-  ingest('BSP inflation',BSP+'/Statistics/Prices/tab34_inf_2018.aspx','economy',parse_inflation,True)
+  if not direct_news:ingest('BSP inflation',BSP+'/Statistics/Prices/tab34_inf_2018.aspx','economy',parse_inflation,True)
  elif mode=='crypto':
   from crypto import collect_crypto
   collect_crypto(f,records)
@@ -426,4 +437,8 @@ def run(output,cache,mode,skip_oil_monitor=False):
  output.write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf-8');print(json.dumps({'records':len(records),'checks':len(f.checks),'issues':sum(r['status']!='ok' for r in f.checks),'output':str(output)}));return report
 
 if __name__=='__main__':
- p=argparse.ArgumentParser();p.add_argument('--mode',choices=['weekly','daily','fx','news','crypto','context','fuel'],required=True);p.add_argument('--skip-oil-monitor',action='store_true');p.add_argument('--output',type=Path,required=True);p.add_argument('--cache',type=Path,required=True);a=p.parse_args();run(a.output,a.cache,a.mode,a.skip_oil_monitor)
+ p=argparse.ArgumentParser();p.add_argument('--mode',choices=['weekly','daily','fx','news','crypto','context','fuel'],required=True);p.add_argument('--skip-oil-monitor',action='store_true');p.add_argument('--output',type=Path,required=True);p.add_argument('--cache',type=Path,required=True)
+ p.add_argument('--direct-news',action='store_true',help='Retry publishers without cached responses or metered services')
+ a=p.parse_args()
+ if a.direct_news and a.mode!='news':p.error('--direct-news requires --mode news')
+ run(a.output,a.cache,a.mode,a.skip_oil_monitor,a.direct_news)

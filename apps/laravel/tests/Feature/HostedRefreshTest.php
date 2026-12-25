@@ -5,10 +5,45 @@ namespace Tests\Feature;
 use App\Services\HostedRefresh;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Process;
 use Tests\TestCase;
 
 class HostedRefreshTest extends TestCase
 {
+    public function test_worker_reports_only_the_failure_category(): void
+    {
+        config(['sahodcheck.hosted_refresh' => true]);
+        $this->travelTo(Carbon::parse('2026-12-23 08:17', 'Asia/Manila'));
+        Process::fake(['*' => Process::result(output: "private details\nRefresh failed: validation\n", errorOutput: 'sensitive data', exitCode: 1)]);
+        $this->artisan('pesolens:hosted-refresh')
+            ->expectsOutput('Failed pesolens:refresh --news (validation; retaining prior observations)')
+            ->doesntExpectOutputToContain('private details')
+            ->doesntExpectOutputToContain('sensitive data')
+            ->assertSuccessful();
+        $this->assertSame('retrying', (new HostedRefresh)->status()['news']['state']);
+    }
+
+    public function test_news_retries_directly_once_and_returns_to_normal_next_slot(): void
+    {
+        $this->travelTo(Carbon::parse('2026-12-23 08:17', 'Asia/Manila'));
+        $refresh = new HostedRefresh;
+        $refresh->runDue(fn ($command) => $command !== 'pesolens:refresh --news');
+        $this->travel(299)->seconds();
+        $refresh->runDue(fn () => $this->fail('Retry before cooldown'));
+        $this->travel(1)->seconds();
+        $refresh->runDue(function ($command) {
+            $this->assertSame('pesolens:refresh --news --direct-news', $command);
+
+            return false;
+        });
+        $this->assertSame('failed', $refresh->status()['news']['state']);
+        $this->travel(6)->minutes();
+        $refresh->runDue(fn () => $this->fail('Third attempt in one slot'));
+        $this->travelTo(Carbon::parse('2026-12-23 11:17', 'Asia/Manila'));
+        $refresh->runDue(fn ($command) => ! str_contains($command, '--direct-news'));
+        $this->assertSame('ok', $refresh->status()['news']['state']);
+    }
+
     public function test_missed_windows_are_coalesced_and_weekends_keep_friday_fx(): void
     {
         $this->travelTo(Carbon::parse('2026-12-13 09:03:11', 'Asia/Manila'));

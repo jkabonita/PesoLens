@@ -46,11 +46,14 @@ def check(mode=None, wait=2400):
             states = [data['jobs'].get(key) for key in modes]
             if any(not isinstance(job, dict) or job.get('state') not in ('pending', 'running', 'retrying', 'ok', 'failed') for job in states):
                 raise SystemExit('Invalid or missing scheduled job status')
-            print(dict(zip(modes, states)), flush=True)
+            jobs = dict(zip(modes, states))
+            print({key: {field: job.get(field) for field in ('due', 'state', 'last_success')}
+                   for key, job in jobs.items()}, flush=True)
             if all(job['state'] == 'ok' for job in states):
                 return
-            if any(job['state'] == 'failed' for job in states):
-                raise SystemExit('Source refresh failed. Check Render logs and /sources.')
+            failed = [key for key, job in jobs.items() if job['state'] == 'failed']
+            if failed and all(job['state'] in ('ok', 'failed') for job in states):
+                raise SystemExit('Source refresh failed: ' + ', '.join(failed) + '. Check Render logs and /sources.')
         remaining = deadline - time.monotonic()
         if remaining <= 0:
             break

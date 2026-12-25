@@ -31,6 +31,7 @@ class HostedRefreshWorker extends Command
         }
         $refresh->runDue(function (string $command) {
             $this->info('Checking '.$command);
+            $reason = 'worker';
             try {
                 $result = Process::timeout(1950)->path(base_path())->run([
                     PHP_BINARY, 'artisan', ...explode(' ', $command), '--no-interaction',
@@ -40,10 +41,14 @@ class HostedRefreshWorker extends Command
 
                     return true;
                 }
+                $reason = 'exit '.$result->exitCode();
+                if (preg_match('/^Refresh failed: (busy|collector|validation|database|no usable sources)$/m', $result->output(), $match)) {
+                    $reason = $match[1];
+                }
             } catch (\Throwable) {
                 // Never expose process environment or database errors in logs or the API.
             }
-            $this->error('Failed '.$command.' (retaining prior observations)');
+            $this->error('Failed '.$command.' ('.$reason.'; retaining prior observations)');
 
             return false;
         });
