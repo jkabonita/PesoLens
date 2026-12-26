@@ -17,7 +17,9 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->append(SecurityHeaders::class);
         $middleware->api(prepend: ['throttle:120,1', RequirePrivateApiToken::class]);
         if (env('TRUST_PROXIES', false)) {
-            $middleware->trustProxies(at: '*');
+            // Render can forward through multiple internal hops. Resolve the same
+            // nearest public address for both request throttling and IP location.
+            $middleware->trustProxies(at: ['REMOTE_ADDR', 'PRIVATE_SUBNETS']);
         }
     })
     ->withExceptions(function (Exceptions $exceptions): void {

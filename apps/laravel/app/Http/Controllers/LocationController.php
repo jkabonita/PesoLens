@@ -41,7 +41,7 @@ class LocationController extends Controller
         $ip = $request->ip();
         $unavailable = ['message' => 'Approximate IP location is unavailable. Choose your region manually.'];
         if (! filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_GLOBAL_RANGE)) {
-            return response()->json($unavailable, 503);
+            return response()->json(['message' => 'No public IP address is available. Choose your region manually.'], 503);
         }
 
         $key = 'location:ip:'.hash_hmac('sha256', $ip, config('app.key'));
