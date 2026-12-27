@@ -47,6 +47,20 @@ class LocationTest extends TestCase
         Http::assertSentCount(2);
     }
 
+    public function test_ip_provider_region_designations_map_only_known_philippine_names(): void
+    {
+        Http::fake(['ipwho.is/*' => Http::response([
+            'success' => true, 'country_code' => 'PH', 'region' => 'Calabarzon (Region IV-A)',
+        ])]);
+        $this->postJson('/tools/location/ip')->assertOk()->assertJsonPath('region', 'IV-A');
+        foreach (['Bicol Region (Region V)' => 'V', 'Central Visayas (Region VII)' => 'VII',
+            'National Capital Region (NCR)' => 'NCR', 'Caraga (Region XIII)' => 'CARAGA',
+            'Unknown (Region V)' => null] as $name => $code) {
+            $this->postJson('/tools/location/map', ['country_code' => 'PH', 'region' => $name])
+                ->assertOk()->assertJsonPath('region', $code);
+        }
+    }
+
     public function test_hosted_lookup_and_limits_follow_the_visitor_across_internal_proxies(): void
     {
         TrustProxies::at(require base_path('bootstrap/trusted-proxies.php'));

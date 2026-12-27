@@ -6,7 +6,7 @@
     const resume = document.getElementById('resume-location');
     const clear = document.getElementById('clear-location');
     const wages = location.pathname === '/wages';
-    const cacheKey = 'pesolens-location-result';
+    const cacheKey = 'pesolens-location-result-v2';
     let lookup = 0;
 
     function preference(key) {
@@ -58,6 +58,7 @@
         remember('location-mode', null);
         try {
             sessionStorage.removeItem(cacheKey);
+            sessionStorage.removeItem('pesolens-location-result');
             sessionStorage.removeItem('pesolens-ip-location');
         } catch (_) {}
         pause(null);

@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="{{ asset('assets/website.css') }}?v=1">
 <script src="{{ asset('assets/civic.js') }}?v=3" defer></script>
 <script src="{{ asset('assets/dashboard.js') }}?v=4" defer></script><script src="{{ asset('assets/money.js') }}?v=4" defer></script>
-<script src="{{ asset('assets/location.js') }}?v=1" defer></script>
+<script src="{{ asset('assets/location.js') }}?v=2" defer></script>
 </head><body class="money-page experience public-site {{ $bodyClass ?? '' }}">
 @php
     $navigation = [

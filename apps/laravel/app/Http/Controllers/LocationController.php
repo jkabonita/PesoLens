@@ -44,7 +44,7 @@ class LocationController extends Controller
             return response()->json(['message' => 'No public IP address is available. Choose your region manually.'], 503);
         }
 
-        $key = 'location:ip:'.hash_hmac('sha256', $ip, config('app.key'));
+        $key = 'location:ip:v2:'.hash_hmac('sha256', $ip, config('app.key'));
         if ($place = Cache::get($key)) {
             return response()->json($place);
         }

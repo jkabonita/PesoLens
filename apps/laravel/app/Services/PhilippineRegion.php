@@ -17,7 +17,10 @@ class PhilippineRegion
         if (preg_match('/negros (occidental|oriental)|siquijor/', $province.' '.$city.' '.strtolower($address['region'] ?? ''))) {
             return 'NIR';
         }
-        $label = strtolower($address['region'] ?? $address['state'] ?? '');
+        $label = strtolower(trim($address['region'] ?? $address['state'] ?? ''));
+        // IPWhois appends a designation, e.g. "Calabarzon (Region IV-A)".
+        // Match the remaining place name against the same explicit aliases.
+        $label = preg_replace('/\s*\((?:region\s+[ivx]+(?:-?[ab])?|ncr|car|barmm|nir)\)$/', '', $label);
         $aliases = [
             'NCR' => ['metro manila', 'national capital region'], 'CAR' => ['cordillera administrative region', 'cordillera'],
             'I' => ['ilocos region', 'ilocos'], 'II' => ['cagayan valley'], 'III' => ['central luzon'],
