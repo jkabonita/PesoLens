@@ -49,16 +49,16 @@ class LocationTest extends TestCase
 
     public function test_hosted_lookup_and_limits_follow_the_visitor_across_internal_proxies(): void
     {
-        TrustProxies::at(['REMOTE_ADDR', 'PRIVATE_SUBNETS']);
+        TrustProxies::at(require base_path('bootstrap/trusted-proxies.php'));
         Http::fake(['ipwho.is/*' => Http::response(['success' => true, 'country_code' => 'PH', 'region' => 'Bicol'])]);
         $this->withServerVariables(['REMOTE_ADDR' => '10.0.0.2']);
-        $this->withHeader('X-Forwarded-For', '8.8.4.4, 10.0.0.1')->postJson('/tools/location/ip')
+        $this->withHeader('X-Forwarded-For', '8.8.4.4, 172.64.1.2, 10.0.0.1')->postJson('/tools/location/ip')
             ->assertOk()->assertJsonPath('region', 'V')->assertHeader('X-RateLimit-Remaining', '4');
-        $this->withHeader('X-Forwarded-For', '8.8.4.4, 192.168.0.1')->postJson('/tools/location/ip')
+        $this->withHeader('X-Forwarded-For', '8.8.4.4, 2606:4700::123, 192.168.0.1')->postJson('/tools/location/ip')
             ->assertOk()->assertHeader('X-RateLimit-Remaining', '3');
         Http::assertSentCount(1);
         Http::assertSent(fn ($request) => str_starts_with($request->url(), 'https://ipwho.is/8.8.4.4?'));
-        $this->withHeader('X-Forwarded-For', '1.1.1.1, 10.0.0.1')->postJson('/tools/location/ip')
+        $this->withHeader('X-Forwarded-For', '1.1.1.1, 172.64.1.2, 10.0.0.1')->postJson('/tools/location/ip')
             ->assertOk()->assertHeader('X-RateLimit-Remaining', '4');
         Http::assertSentCount(2);
     }
