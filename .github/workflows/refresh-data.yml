@@ -24,7 +24,7 @@ jobs:
   refresh:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 43
+    timeout-minutes: 53
     steps:
       - uses: actions/checkout@v4
         with:
@@ -37,4 +37,4 @@ jobs:
           DEPLOYMENT_URL: ${{ vars.DEPLOYMENT_URL || 'https://pesolens-neon-render.onrender.com' }}
           PESOLENS_API_TOKEN: ${{ secrets.PESOLENS_API_TOKEN }}
           REFRESH_MODE: ${{ inputs.mode || 'all' }}
-        run: python scripts/check_refresh.py --mode "$REFRESH_MODE" --wait 2400
+        run: python scripts/check_refresh.py --mode "$REFRESH_MODE"

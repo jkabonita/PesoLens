@@ -29,7 +29,7 @@ class HostedRefreshWorker extends Command
         if (! config('sahodcheck.hosted_refresh')) {
             return self::SUCCESS;
         }
-        $refresh->runDue(function (string $command) {
+        $refresh->runDue(function (string $command): ?bool {
             $this->info('Checking '.$command);
             $reason = 'worker';
             try {
@@ -42,8 +42,13 @@ class HostedRefreshWorker extends Command
                     return true;
                 }
                 $reason = 'exit '.$result->exitCode();
-                if (preg_match('/^Refresh failed: (busy|collector|validation|database|no usable sources)$/m', $result->output(), $match)) {
+                if (preg_match('/^Refresh failed: (busy|collector|validation|database|no usable sources)\r?$/m', $result->output(), $match)) {
                     $reason = $match[1];
+                    if ($reason === 'busy') {
+                        $this->warn('Deferred '.$command.' (busy)');
+
+                        return null;
+                    }
                 }
             } catch (\Throwable) {
                 // Never expose process environment or database errors in logs or the API.

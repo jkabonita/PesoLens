@@ -45,6 +45,9 @@ class HostedRefresh
         return $status;
     }
 
+    /**
+     * @param  callable(string): ?bool  $run  Returns null if a busy lock prevented execution.
+     */
     public function runDue(callable $run): void
     {
         foreach ($this->status() as $mode => $candidate) {
@@ -76,6 +79,11 @@ class HostedRefresh
                     $command .= ' --direct-news';
                 }
                 $success = $run($command);
+                if ($success === null) {
+                    // After a restart the feed lock can outlive the worker lock by five minutes.
+                    // Keep the cooldown, but only count attempts that actually ran.
+                    $results[$mode]['attempts']--;
+                }
                 $results[$mode]['state'] = $success ? 'ok' : 'failed';
                 if ($success) {
                     $results[$mode]['last_success'] = now('Asia/Manila')->toIso8601String();

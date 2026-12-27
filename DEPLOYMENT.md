@@ -10,7 +10,7 @@ Only application verification starts automatically on relevant main pushes or pu
 | --- | --- | --- | --- |
 | Verify application and deployment | Relevant main pushes, pull requests, or manual | 10 minutes | Python tests, public snapshot validation and Laravel tests |
 | Optional production-container check | Manual verification with container_smoke enabled | 15 minutes | Docker startup, PostgreSQL and hosted worker dependency checks |
-| Check hosted data freshness | Hourly and after news, daily, FX and weekly slots; or manual | 43 minutes | Wake Render and verify all due worker jobs through the private status endpoint, with at most 40 minutes of polling |
+| Check hosted data freshness | Hourly and after news, daily, FX and weekly slots; or manual | 53 minutes | Wake Render and verify all due worker jobs through the private status endpoint, with at most 50 minutes of polling |
 | Verify live Render deployment | Manual | 6 minutes | Check public pages, APIs, exports, assets and optional deployed commit |
 | Verify Crawl4AI cloud integration | Manual | 5 minutes | One metered publisher check using the configured read key |
 | Build Android application | Manual | 25 minutes | Build and lint APKs, with an explicit option to publish a signed release |
@@ -42,6 +42,8 @@ The supervised worker checks due jobs every 45 seconds and serializes ingestion 
 | Wage and statistics review | Tuesday 08:00 |
 
 The private /api/v1/refresh-status endpoint requires a server-held PESOLENS_API_TOKEN (at least 32 securely generated characters) in an Authorization: Bearer header and reports pending, running, retrying, ok or failed for each mode. Every failed feed gets one retry after five minutes in the same slot. A successful mode can still include unavailable individual sources. /sources shows those results. Previously validated observations remain available during outages. Wage changes remain candidates for review.
+
+After a restart, the 40-minute feed lock can outlast the 35-minute worker lock. If the feed is busy, the worker waits five minutes before trying again and preserves the remaining attempts and last successful timestamp. The checker allows up to 50 minutes for the lock to expire and the recovery pass to finish.
 
 News requires at least one validated headline written in the current run. A malformed publisher batch goes to review without blocking other publishers. On retry the worker runs pesolens:refresh --news --direct-news with a temporary cache so the normal 150-minute feed cache cannot replay a failed response. This pass skips Google News discovery, paid crawlers and the supplemental BSP inflation check. Render logs report the failure stage without forwarding raw process output. The freshness check waits for other active jobs to finish before reporting failed feeds by name.
 

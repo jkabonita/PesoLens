@@ -45,6 +45,27 @@ def test_failed_news_does_not_abandon_inflight_jobs_or_hide_failure(monkeypatch,
     assert len(capsys.readouterr().out.splitlines()) == 2
 
 
+def test_default_wait_covers_news_recovery_after_feed_lock_expires(monkeypatch):
+    monkeypatch.setenv('DEPLOYMENT_URL', 'https://example.test')
+    elapsed = 0
+
+    def advance(seconds):
+        nonlocal elapsed
+        elapsed += seconds
+
+    def fetch(*args, **kwargs):
+        state = 'retrying' if elapsed < 2400 else 'running' if elapsed < 2550 else 'ok'
+        return response({'news': state})
+
+    monkeypatch.setattr(check_refresh.time, 'monotonic', lambda: elapsed)
+    monkeypatch.setattr(check_refresh.time, 'sleep', advance)
+    monkeypatch.setattr(check_refresh, 'urlopen', fetch)
+    check_refresh.check('news')
+    assert elapsed == 2550
+    with pytest.raises(SystemExit, match='Wait must be between'):
+        check_refresh.check('news', wait=3001)
+
+
 def test_hosted_schedule_still_selects_mode_without_arguments(monkeypatch):
     monkeypatch.setenv('DEPLOYMENT_URL', 'https://example.test')
     monkeypatch.setenv('CI_PIPELINE_SCHEDULE_DESCRIPTION', 'News and confirmed fuel reports')
