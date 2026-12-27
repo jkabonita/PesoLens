@@ -23,6 +23,55 @@ class HostedRefreshTest extends TestCase
         $this->assertSame('retrying', (new HostedRefresh)->status()['news']['state']);
     }
 
+    public function test_busy_news_lock_after_worker_restart_preserves_the_direct_retry(): void
+    {
+        config(['sahodcheck.hosted_refresh' => true]);
+        $this->travelTo(Carbon::parse('2026-12-27 14:50:41', 'Asia/Manila'));
+        $refresh = new HostedRefresh;
+        $refresh->runDue(fn () => true);
+        $results = Cache::get('hosted-refresh-results');
+        $results['news']['state'] = 'running';
+        $results['news']['last_success'] = '2026-12-27T13:57:32+08:00';
+        Cache::forever('hosted-refresh-results', $results);
+
+        // The worker lock expired after 35 minutes, but the news lock lasts 40.
+        Process::fake(['*' => Process::result(output: "Refresh failed: busy\n", exitCode: 1)]);
+        $this->artisan('pesolens:hosted-refresh')
+            ->expectsOutput('Deferred pesolens:refresh --news --direct-news (busy)')
+            ->assertSuccessful();
+        $this->assertSame('retrying', $refresh->status()['news']['state']);
+        $this->assertSame('2026-12-27T13:57:32+08:00', $refresh->status()['news']['last_success']);
+        $this->assertSame(1, Cache::get('hosted-refresh-results')['news']['attempts']);
+        $this->travel(299)->seconds();
+        $refresh->runDue(fn () => $this->fail('Retry before lock cooldown'));
+        $this->travel(1)->seconds();
+        $refresh->runDue(function ($command) {
+            $this->assertSame('pesolens:refresh --news --direct-news', $command);
+
+            return true;
+        });
+        $this->assertSame('ok', $refresh->status()['news']['state']);
+        $this->assertSame(2, Cache::get('hosted-refresh-results')['news']['attempts']);
+    }
+
+    public function test_busy_first_attempt_does_not_skip_the_normal_news_pass(): void
+    {
+        $this->travelTo(Carbon::parse('2026-12-27 14:17', 'Asia/Manila'));
+        $refresh = new HostedRefresh;
+        $refresh->runDue(fn ($command) => $command === 'pesolens:refresh --news' ? null : true);
+        $this->assertSame('retrying', $refresh->status()['news']['state']);
+        $this->travel(5)->minutes();
+        $refresh->runDue(function ($command) {
+            $this->assertSame('pesolens:refresh --news', $command);
+
+            return false;
+        });
+        $this->assertSame('retrying', $refresh->status()['news']['state']);
+        $this->travel(5)->minutes();
+        $refresh->runDue(fn () => false);
+        $this->assertSame('failed', $refresh->status()['news']['state']);
+    }
+
     public function test_news_retries_directly_once_and_returns_to_normal_next_slot(): void
     {
         $this->travelTo(Carbon::parse('2026-12-23 08:17', 'Asia/Manila'));

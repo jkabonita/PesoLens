@@ -9,15 +9,16 @@ from urllib.error import HTTPError
 
 JOBS = ('weekly', 'daily', 'fx', 'news', 'crypto', 'context', 'fuel')
 MODES = ('all', *JOBS)
+MAX_WAIT = 3000  # Allow the 40-minute feed lock to expire and a recovery pass to finish.
 
 
-def check(mode=None, wait=2400):
+def check(mode=None, wait=MAX_WAIT):
     mode = mode or os.environ.get('CI_PIPELINE_SCHEDULE_DESCRIPTION', '').split(' ')[0].lower()
     modes = list(JOBS) if mode == 'all' else ([mode, 'context', 'fuel'] if mode == 'daily' else [mode])
     if mode not in MODES:
         raise SystemExit('Unknown refresh schedule: ' + mode)
-    if not 0 <= wait <= 2400:
-        raise SystemExit('Wait must be between 0 and 2400 seconds')
+    if not 0 <= wait <= MAX_WAIT:
+        raise SystemExit(f'Wait must be between 0 and {MAX_WAIT} seconds')
     url = os.environ.get('DEPLOYMENT_URL', '').rstrip('/')
     if not url.startswith('https://'):
         raise SystemExit('DEPLOYMENT_URL must be an HTTPS URL')
@@ -64,6 +65,6 @@ def check(mode=None, wait=2400):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--mode', choices=MODES, help='Defaults to the hosted schedule description')
-    parser.add_argument('--wait', type=int, default=2400, help='Maximum polling time in seconds, 0 to 2400')
+    parser.add_argument('--wait', type=int, default=MAX_WAIT, help=f'Maximum polling time in seconds, 0 to {MAX_WAIT}')
     args = parser.parse_args()
     check(args.mode, args.wait)
